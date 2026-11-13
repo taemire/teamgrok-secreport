@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>팀그록 보안 동향 리포트</title>
+<meta name="description" content="팀그록 매일 보안 동향 웹리포트. 공개된 보안 뉴스와 공식 권고만 정리합니다.">
+<style>
+:root{
+  --teal:#0F766E;--teal2:#14B8A6;--teal-ink:#115E59;--teal-soft:#F0FDFA;--teal-line:#99F6E4;
+  --ink:#1E293B;--muted:#64748B;--faint:#94A3B8;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,118,110,.06);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{
+  font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.65;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  font-size:16px;
+}
+a{color:var(--teal);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline;color:var(--teal-ink)}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 16px 48px}
+.hero{
+  background:linear-gradient(160deg,#0F766E 0%,#0D9488 55%,#14B8A6 100%);
+  color:#fff;padding:28px 16px 36px;margin:0 -16px 24px;position:relative;overflow:hidden;
+}
+.hero svg.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:18px;display:block}
+.kicker{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;opacity:.9;margin-bottom:10px}
+.mark{width:22px;height:22px;flex:0 0 22px}
+h1{font-size:1.28rem;line-height:1.35;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+.hero .meta{margin-top:10px;font-size:.78rem;line-height:1.55;opacity:.92;font-weight:500}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{
+  display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 16px 14px;box-shadow:var(--shadow);color:inherit;text-decoration:none;
+}
+.item:hover{border-color:var(--teal-line);text-decoration:none;box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 28px rgba(15,118,110,.12)}
+.item .date{font-size:1.02rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.item .sum{margin-top:4px;font-size:.85rem;color:var(--muted);font-weight:600;word-break:keep-all}
+.item .go{margin-top:8px;font-size:.8rem;font-weight:800;color:var(--teal)}
+.note{margin-top:28px;font-size:.75rem;color:var(--faint);line-height:1.55}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      팀그록 · DAILY BRIEFING
+    </div>
+    <h1>팀그록 보안 동향 리포트</h1>
+    <p class="meta">공개된 보안 뉴스와 공식 권고만 정리한 매일 웹리포트입니다. 최신순.</p>
+    <svg class="wave" viewBox="0 0 720 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q180 18 360 8 T720 10 V18 H0Z" fill="#F8FAFC"/></svg>
+  </header>
+
+  <div class="list">
+    <!-- REPORTS: newest first. Add a new <a class="item"> block at the top of this list. -->
+    <a class="item" href="2026/11/13/">
+      <div class="date">2026-11-13 (금)</div>
+      <div class="sum">KEV 조치기한 오늘 2건 · 긴급 취약점 5건 · 침해사고 6건 · 국내 소식 5건</div>
+      <div class="go">전체 보기 →</div>
+    </a>
+  </div>
+
+  <p class="note">본문은 공개된 보안 뉴스와 공식 권고의 사실·출처만 정리합니다.</p>
+</div>
+</body>
+</html>
