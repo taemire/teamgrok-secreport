@@ -8,7 +8,7 @@
 <style>
 :root{
   --teal:#0F766E;--teal2:#14B8A6;--teal-ink:#115E59;--teal-soft:#F0FDFA;--teal-line:#99F6E4;
-  --ink:#1E293B;--muted:#64748B;--faint:#94A3B8;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;
+  --ink:#1E293B;--muted:#475569;--faint:#475569;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;
   --crit:#BE123C;--crit-bg:#FFF1F2;--warn:#B45309;--warn-bg:#FFFBEB;--ok:#0F766E;--ok-bg:#F0FDFA;
   --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,118,110,.06);
   --radius:14px;
@@ -212,7 +212,7 @@ nav.toc a{
     </div>
   </div>
 
-  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a><a href="#s5">5 시사점</a></nav>
+  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a><a href="#impl">5 시사점</a></nav>
 
   <h2 class="sec" id="s1"><span class="num">1</span> 취약점 (KEV·긴급)</h2>
   <details class="item reveal" open>
@@ -389,15 +389,15 @@ nav.toc a{
     </div>
   </details>
 
-  <h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+  <h2 class="sec" id="impl"><span class="num">5</span> 시사점</h2>
   <details class="item reveal" open><summary>자동 대응 중심으로</summary><div class="body"><p>Amazon은 AI 에이전트가 제로데이를 11분 만에 찾아 악용한 사례를 들며 수동 분석보다 고신뢰 탐지와 자동 대응을 권고했고, 금감원도 외부 접점 원점 점검을 주문했습니다. 외부 접점을 먼저 찾아 재현·검증하세요.</p></div></details>
-  <details class="item reveal" open><summary>위탁업체까지 점검 범위로</summary><div class="body"><p>저축은행·보험·신협 모두 교육·청구 앱·모바일뱅킹 공급사(KG에듀원·AMC air·Wellington IT)에서 직원·고객 정보가 나갔습니다. 위탁업체의 접근통제와 파일 반출을 점검하고 사칭에 대비하세요.</p></div></details>
+  <details class="item reveal" open><summary>위탁업체까지 점검 범위로</summary><div class="body"><p>저축은행·보험·신협 모두 교육·청구 앱·모바일뱅킹 공급사(KG에듀원·AMC air·Wellington IT)에서 직원·이용자 정보가 나갔습니다. 위탁업체의 접근통제와 파일 반출을 점검하고 사칭에 대비하세요.</p></div></details>
   <details class="item reveal" open><summary>벤더 통합 흐름</summary><div class="body"><p>CrowdStrike가 Zscaler 인수를 협상 중이라는 Bloomberg 보도(양사 미확인)가 나왔습니다. 성사되면 EDR과 SASE/제로트러스트가 한 회사로 묶이므로, 쓰고 있는 보안 제품의 계약·구성에 줄 영향을 미리 살펴 두세요.</p></div></details>
   <details class="item reveal" open><summary>Cairn 작전 지표 확인</summary><div class="body"><p>Unit 42도 Cairn으로 19곳 이상을 노린 작전(CL-STA-1238)을 분석했습니다. 공개된 지표로 탐지 여부를 확인하세요.</p></div></details>
 
   <footer class="foot">
     [팀그록-보안 동향 리포트] 2026-11-21(토) · 기준 2026-11-20 07:00 ~ 2026-11-21 07:00 KST<br>
-    KEV는 CISA 카탈로그 2026.11.20판(11/21 02:48 KST 공개) 기준이며 기간 내 신규 등재 4건(dateAdded 2026-11-20)입니다. CVSS는 NVD에 게시된 CNA·벤더 점수(괄호 안은 제공 주체)이며 4건 모두 NVD 분석은 끝났지만 NVD 자체 점수는 없습니다. EPSS는 FIRST 2026-11-20 산출값(괄호는 백분위)입니다. ATT&amp;CK 기법 ID는 보도된 공격 경로를 기준으로 매핑했고 (추정) 표시는 보도 내용에 따른 추정입니다. 출처 링크는 발송 전에 열리는지 확인했습니다.
+    KEV는 CISA 카탈로그 2026.11.20판(11/21 02:48 KST 공개) 기준이며 기간 내 신규 등재 4건(dateAdded 2026-11-20)입니다. CVSS는 NVD에 게시된 CNA·벤더 점수(괄호 안은 제공 주체)이며 4건 모두 NVD 분석은 끝났지만 NVD 자체 점수는 없습니다. EPSS는 FIRST 2026-11-20 산출값(괄호는 백분위)입니다. ATT&amp;CK 기법 ID는 보도된 공격 경로를 기준으로 매핑했고 (추정) 표시는 보도 내용에 따른 추정입니다. 출처 링크는 게시 시점에 열리는지 확인했습니다.
   </footer>
 </div>
 <script>document.documentElement.classList.add("js");</script><script>

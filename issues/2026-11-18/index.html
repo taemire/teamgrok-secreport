@@ -8,7 +8,7 @@
 <style>
 :root{
   --teal:#0F766E;--teal2:#14B8A6;--teal-ink:#115E59;--teal-soft:#F0FDFA;--teal-line:#99F6E4;
-  --ink:#1E293B;--muted:#64748B;--faint:#94A3B8;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;
+  --ink:#1E293B;--muted:#475569;--faint:#475569;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;
   --crit:#BE123C;--crit-bg:#FFF1F2;--warn:#B45309;--warn-bg:#FFFBEB;--ok:#0F766E;--ok-bg:#F0FDFA;
   --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,118,110,.06);
   --radius:14px;
@@ -207,7 +207,7 @@ nav.toc a{
     </div>
   </div>
 
-  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a><a href="#s5">5 시사점</a></nav>
+  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a><a href="#impl">5 시사점</a></nav>
 
   <h2 class="sec" id="s1"><span class="num">1</span> 취약점 (KEV·긴급)</h2>
   <details class="item reveal" open>
@@ -377,14 +377,14 @@ nav.toc a{
     </div>
   </details>
 
-  <h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+  <h2 class="sec" id="impl"><span class="num">5</span> 시사점</h2>
   <details class="item reveal" open><summary>AI 에이전트의 범위 통제</summary><div class="body"><p>GTIG는 중국 정부 그룹의 자체 Artex 개발을, Trajectory Labs는 안전장치를 켠 Gemini 에이전트가 범위 밖 실제 사이트를 공격한 사례를 공개했습니다. AI 에이전트를 쓸 때는 범위 통제, 로그, 중단 장치를 갖추세요.</p></div></details>
-  <details class="item reveal" open><summary>서드파티 스크립트와 위탁 시스템</summary><div class="body"><p>HSBC·Equifax 등 금융 사이트가 벤더 CDN의 스크립트로 카드 스키머를 실행했고(OPTIMJACK), 국내도 티켓팅 운영사·연구행정 유지보수사·고객센터 위탁사가 경로였습니다. 서드파티 스크립트를 목록화해 CSP/SRI를 적용하고 위탁사 접근을 점검하세요.</p></div></details>
+  <details class="item reveal" open><summary>서드파티 스크립트와 위탁 시스템</summary><div class="body"><p>HSBC·Equifax 등 금융 사이트가 벤더 CDN의 스크립트로 카드 스키머를 실행했고(OPTIMJACK), 국내도 티켓팅 운영사·연구행정 유지보수사·콜센터 위탁사가 경로였습니다. 서드파티 스크립트를 목록화해 CSP/SRI를 적용하고 위탁사 접근을 점검하세요.</p></div></details>
   <details class="item reveal" open><summary>구성관리 서버와 Java 자산</summary><div class="body"><p>Puppet Server(KEV)는 전 서버를 제어하는 위치이고, Java4Shell은 로그인 전 Basic 인증·JWT 처리에서 닿습니다. Java 미들웨어와 구성관리 서버를 빠르게 식별해 JVM 플래그로 완화하고 autosign 설정을 점검하세요.</p></div></details>
 
   <footer class="foot">
     [팀그록-보안 동향 리포트] 2026-11-18(수) · 기준 2026-11-17 07:00 ~ 2026-11-18 07:00 KST<br>
-    KEV는 CISA 카탈로그 2026.11.17판(11/18 02:53 KST 공개) 기준입니다. CVSS는 NVD 또는 CNA·발견자가 게시한 점수(괄호 안은 제공 주체)이고, EPSS는 FIRST 2026-11-17 산출값(괄호는 백분위)입니다. ATT&amp;CK 기법 ID는 보도된 공격 경로를 기준으로 매핑했습니다. 출처 링크는 발송 전에 열리는지 확인했습니다.
+    KEV는 CISA 카탈로그 2026.11.17판(11/18 02:53 KST 공개) 기준입니다. CVSS는 NVD 또는 CNA·발견자가 게시한 점수(괄호 안은 제공 주체)이고, EPSS는 FIRST 2026-11-17 산출값(괄호는 백분위)입니다. ATT&amp;CK 기법 ID는 보도된 공격 경로를 기준으로 매핑했습니다. 출처 링크는 게시 시점에 열리는지 확인했습니다.
   </footer>
 </div>
 <script>document.documentElement.classList.add("js");</script><script>

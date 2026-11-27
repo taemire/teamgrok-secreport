@@ -81,10 +81,13 @@
     }
   }
 
+  var wired = false;
   function ready(data){
     index = data || [];
     byId = {};
     for (var i=0;i<index.length;i++) byId[index[i].id] = index[i];
+    if (wired){ apply(); return; }   /* inline index + fetch both call ready(): wire listeners once */
+    wired = true;
     if (input) input.addEventListener('input', apply);
     for (var b=0;b<buttons.length;b++){
       buttons[b].addEventListener('click', function(){
@@ -102,6 +105,7 @@
       : 'search-index.json';
     if (typeof window.SEARCH_INDEX !== 'undefined'){
       ready(window.SEARCH_INDEX);
+      return;                          /* inline index is the same data; skip the fetch */
     }
     if (url && typeof fetch === 'function'){
       fetch(url).then(function(r){ return r.ok ? r.json() : Promise.reject(); })

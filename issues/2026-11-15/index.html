@@ -8,7 +8,7 @@
 <style>
 :root{
   --teal:#0F766E;--teal2:#14B8A6;--teal-ink:#115E59;--teal-soft:#F0FDFA;--teal-line:#99F6E4;
-  --ink:#1E293B;--muted:#64748B;--faint:#94A3B8;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;
+  --ink:#1E293B;--muted:#475569;--faint:#475569;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;
   --crit:#BE123C;--crit-bg:#FFF1F2;--warn:#B45309;--warn-bg:#FFFBEB;--ok:#0F766E;--ok-bg:#F0FDFA;
   --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,118,110,.06);
   --radius:14px;
@@ -239,9 +239,9 @@ nav.toc a{
     <a href="#s1">1 취약점</a>
     <a href="#s2">2 침해사고</a>
     <a href="#s3">3 국내 소식</a>
-    <a href="#s4">4 엔드포인트·AI</a><a href="#s5">5 시사점</a>
+    <a href="#s4">4 엔드포인트·AI</a>
     
-  </nav>
+  <a href="#impl">5 시사점</a></nav>
 
   <h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
   <p class="note" style="margin:0 0 8px;font-weight:800;color:var(--teal-ink)">CISA KEV: 지난 24시간 신규 등재 없음 (카탈로그 11/14 05:24 KST판, 총 1,781건)</p>
@@ -403,7 +403,7 @@ nav.toc a{
     </div>
   </details>
 
-  <h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+  <h2 class="sec" id="impl"><span class="num">5</span> 시사점</h2>
   <details class="item reveal" open><summary>일 단위 패치 검증</summary><div class="body"><p>Cairn 사례는 AI 모의해킹 도구가 실제 침해 10건에 쓰였음을 보여 줬고, AI가 찾은 결함은 공개 하루 만에 악용됐습니다. 연 1회 점검이 아니라 일 단위로 패치 적용을 확인하세요.</p></div></details>
   <details class="item reveal" open><summary>접근통제 완화와 API 키</summary><div class="body"><p>금보원은 편의를 위해 다시 열어 둔 유동 IP 접속과 SMS 인증 우회로, 두레이는 API 키 비정상 호출로 침해됐습니다. 외부 접속 IP 제한을 다시 점검하고, 협업·SaaS API 키를 목록화해 주기적으로 폐기하고, 관리자 기능 권한 검증을 점검하세요.</p></div></details>
   <details class="item reveal" open><summary>Cairn IOC와 노출 장비</summary><div class="body"><p>Unit 42가 공개한 Cairn 인프라 IOC가 차단돼 있는지 확인하세요. N-central(최신 HF2도 뚫림)·NetScaler처럼 외부에 노출된 관리·게이트웨이 장비의 노출 현황과 이상 행위도 점검하세요.</p></div></details>
@@ -411,7 +411,7 @@ nav.toc a{
 
   <footer class="foot">
     [팀그록-보안 동향 리포트] 2026-11-15(일) · 기준 2026-11-14 07:00 ~ 2026-11-15 07:00 KST<br>
-    CVSS는 CNA·CISA-ADP가 게시한 점수이며(괄호 안은 제공 주체), NVD 자체 분석은 모두 대기 중입니다. EPSS는 FIRST 2026-11-14 산출값(괄호는 백분위)입니다. KEV는 CISA 카탈로그 11/14 05:24 KST판 기준이며 이후 신규 등재는 없습니다. 주말 특성상 11/12~13 발표 중 어제 호에 빠진 주요 건을 함께 담았습니다. 출처 링크는 발송 전에 열리는지 확인했습니다.
+    CVSS는 CNA·CISA-ADP가 게시한 점수이며(괄호 안은 제공 주체), NVD 자체 분석은 모두 대기 중입니다. EPSS는 FIRST 2026-11-14 산출값(괄호는 백분위)입니다. KEV는 CISA 카탈로그 11/14 05:24 KST판 기준이며 이후 신규 등재는 없습니다. 주말 특성상 11/12~13 발표 중 어제 호에 빠진 주요 건을 함께 담았습니다. 출처 링크는 게시 시점에 열리는지 확인했습니다.
   </footer>
 </div>
 <script>

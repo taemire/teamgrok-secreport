@@ -8,7 +8,7 @@
 <style>
 :root{
   --teal:#0F766E;--teal2:#14B8A6;--teal-ink:#115E59;--teal-soft:#F0FDFA;--teal-line:#99F6E4;
-  --ink:#1E293B;--muted:#64748B;--faint:#94A3B8;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;
+  --ink:#1E293B;--muted:#475569;--faint:#475569;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;
   --crit:#BE123C;--crit-bg:#FFF1F2;--warn:#B45309;--warn-bg:#FFFBEB;--ok:#0F766E;--ok-bg:#F0FDFA;
   --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,118,110,.06);
   --radius:14px;
@@ -217,7 +217,7 @@ nav.toc a{
     </div>
   </div>
 
-  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a><a href="#s5">5 시사점</a></nav>
+  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a><a href="#impl">5 시사점</a></nav>
 
   <h2 class="sec" id="s1"><span class="num">1</span> 취약점 (KEV·긴급)</h2>
   <details class="item reveal" open>
@@ -413,14 +413,14 @@ nav.toc a{
     </div>
   </details>
 
-  <h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+  <h2 class="sec" id="impl"><span class="num">5</span> 시사점</h2>
   <details class="item reveal" open><summary>짧은 주기의 노출면 검증</summary><div class="body"><p>Microsoft는 국가 배후 조직까지 ARTEX로 정찰~침투를 자동화한다고 밝혔고, 이탈리아·스위스는 AI 에이전트 공격이 실제 침해로 이어졌다고 경보를 냈습니다. 노출 웹·관리면 전체를 짧은 주기로 점검하세요. 금융권은 ECB 사례처럼 AI 위협 대응의 증거를 요구받을 수 있습니다.</p></div></details>
   <details class="item reveal" open><summary>모바일 웹·가맹점 서버·업로드 기능</summary><div class="body"><p>한국투자저축은행(8만6,433명, 모바일 홈페이지)과 KICC(가맹점 서버)가 잇따라 침해됐고, 한국생산성본부는 파일 업로드 취약점으로 뚫렸습니다. 모바일 웹 비정상 거래 탐지, 가맹점·관리자 서버 접근통제, 업로드 기능을 점검하세요.</p></div></details>
   <details class="item reveal" open><summary>관리 인터페이스 노출 차단</summary><div class="body"><p>PANW가 PAN-OS Fragnesia 수정판을 내며 관리 인터페이스 인터넷 노출 차단을 다시 권고했고, KEV에는 Xen Orchestra·Juniper Conductor·MiCollab 같은 관리·협업 장비가 대거 올랐습니다. 관리 인터페이스를 인터넷에서 차단하고 핫픽스를 적용한 뒤 침해 흔적을 점검하세요.</p></div></details>
 
   <footer class="foot">
     [팀그록-보안 동향 리포트] 2026-11-26(목) · 기준 2026-11-25 07:00 ~ 2026-11-26 07:00 KST<br>
-    KEV는 CISA 카탈로그 2026.11.25판(11/26 04:48 KST 공개) 기준이며 기간 내 신규 등재는 10건입니다(dateAdded 2026-11-25 확인). CVSS는 NVD 점수 또는 NVD·CVE.org에 게시된 CNA 점수(괄호 안은 제공 주체)이며, GeoServer CVE-2026-120705·129243과 Drupal CVE-2026-132165는 NVD·CVE.org 레코드가 없어 GHSA·벤더 정보를 썼습니다. EPSS는 FIRST 2026-11-25 산출값(괄호는 백분위)입니다. ATT&amp;CK 기법 ID는 보도된 공격 경로 기준이고 (추정)은 보도 내용에 따른 추정, (관련 기법)은 사건 성격에 대응하는 기법입니다. 출처 링크는 발송 전에 열리는지 확인했습니다.
+    KEV는 CISA 카탈로그 2026.11.25판(11/26 04:48 KST 공개) 기준이며 기간 내 신규 등재는 10건입니다(dateAdded 2026-11-25 확인). CVSS는 NVD 점수 또는 NVD·CVE.org에 게시된 CNA 점수(괄호 안은 제공 주체)이며, GeoServer CVE-2026-120705·129243과 Drupal CVE-2026-132165는 NVD·CVE.org 레코드가 없어 GHSA·벤더 정보를 썼습니다. EPSS는 FIRST 2026-11-25 산출값(괄호는 백분위)입니다. ATT&amp;CK 기법 ID는 보도된 공격 경로 기준이고 (추정)은 보도 내용에 따른 추정, (관련 기법)은 사건 성격에 대응하는 기법입니다. 출처 링크는 게시 시점에 열리는지 확인했습니다.
   </footer>
 </div>
 <script>document.documentElement.classList.add("js");</script><script>
