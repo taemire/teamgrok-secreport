@@ -1,9 +1,9 @@
-# 팀그록 보안 동향 리포트
+# 팀그록 보안 동향
 
-매일 보안 동향을 휴대폰에서도 보기 쉽게 정리한 웹리포트입니다.
-내용은 공개된 보안 뉴스와 공식 권고만 담습니다.
+공개된 보안 뉴스와 공식 권고만 정리한 매일 보안 브리핑입니다.
 
-- 목록: 이 저장소의 GitHub Pages 루트
-- 일자별 페이지: `/YYYY/MM/DD/`
+- 사이트: https://taemire.github.io/teamgrok-secreport/
+- 아카이브·검색: https://taemire.github.io/teamgrok-secreport/archive.html
+- RSS: https://taemire.github.io/teamgrok-secreport/rss.xml
 
-새 일자를 올리는 방법은 운영 안내(`PUBLISH.md`, 로컬 작업 폴더)를 따릅니다.
+이 저장소는 생성된 정적 페이지만 담고 있습니다.

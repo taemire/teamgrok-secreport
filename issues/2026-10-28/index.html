@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-10-28(수) · 팀그록 보안 동향</title>
+<meta name="description" content="CISA KEV 신규 등재 (10/27, 2건, 조치기한 11/10) CVE-2026-111497 Google Brotli 디코더 Out-of-Bounds Write (우선순위 1) NVD 분석 대기 (CNA Google 제공 CVSS 4.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-10-28/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[팀그록-보안 동향 리포트] 2026-10-28(수) · 팀그록 보안 동향">
+<meta property="og:description" content="CISA KEV 신규 등재 (10/27, 2건, 조치기한 11/10) CVE-2026-111497 Google Brotli 디코더 Out-of-Bounds Write (우선순위 1) NVD 분석 대기 (CNA Google 제공 CVSS 4.">
+<meta property="og:url" content="https://taemire.github.io/teamgrok-secreport/issues/2026-10-28/">
+<meta property="og:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[팀그록-보안 동향 리포트] 2026-10-28(수) · 팀그록 보안 동향">
+<meta name="twitter:description" content="CISA KEV 신규 등재 (10/27, 2건, 조치기한 11/10) CVE-2026-111497 Google Brotli 디코더 Out-of-Bounds Write (우선순위 1) NVD 분석 대기 (CNA Google 제공 CVSS 4.">
+<meta name="twitter:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
+<div class="wrap">
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제1호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-10-28(수)</h1><p class="issue-meta">제1호 · 2026-10-28(수) · 읽는 시간 약 7분<br>기준: 10/27 07:00 ~ 10/28 07:00 KST</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CISA KEV 신규 등재 (10/27, 2건, 조치기한 11/10) CVE-2026-111497 Google Brotli 디코더 Out-of-Bounds Write · CVE-2026-48356 Adobe Commerce/Magento 위험 파일 무제한 업로드 (CWE-434) · Apple CVE-2026-86950 CoreGraphics OOB Write (실제 악용) 외 19건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="lead"><strong>CISA KEV 신규 등재 (10/27, 2건, 조치기한 11/10)</strong></p>
+<article class="card reveal">
+<h3>CVE-2026-111497 Google Brotli 디코더 Out-of-Bounds Write</h3>
+<div class="tags"><span class="tag cve">CVE-2026-111497</span></div>
+<p>(우선순위 1)</p><p>NVD 분석 대기 (CNA Google 제공 CVSS 4.0 9.2) · EPSS 0.555 (상위 1%)</p><p>조작된 Brotli 압축 스트림으로 원격 비인증 메모리 손상·정보 노출·DoS, 코드 실행 가능. 여러 제품에 내장되는 오픈소스 라이브러리라 v1.2.1 업데이트와 함께 Node.js·PHP(Windows)·Python·프록시 등 번들 구성요소 점검 필요.</p>
+<p class="sources"><a href="https://www.cve.org/CVERecord?id=CVE-2026-111497" rel="noopener noreferrer">CVE.org</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-111497" rel="noopener noreferrer">NVD</a> · <a href="https://github.com/google/brotli/releases/tag/v1.2.1" rel="noopener noreferrer">Brotli v1.2.1</a> · <a href="https://thehackernews.com/2026/10/php-issues-second-windows-security.html" rel="noopener noreferrer">THN: PHP Windows 2차 긴급 업데이트</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209049" rel="noopener noreferrer">데일리시큐: 브로틀리 쓰는 파이썬·프록시도 점검</a></p>
+</article>
+<article class="card reveal">
+<h3>CVE-2026-48356 Adobe Commerce/Magento 위험 파일 무제한 업로드 (CWE-434)</h3>
+<div class="tags"><span class="tag cve">CVE-2026-48356</span><span class="tag cve">CVE-2026-109618</span><span class="tag cve">CVE-2026-109619</span></div>
+<p>(우선순위 2)</p><p>NVD CVSS 3.1 9.3 Critical · EPSS 0.306 (상위 2%)</p><p>임의 코드 실행 가능. 같은 시기 Magento 중심 953개 쇼핑몰 스키머 감염 보도도 있어 커머스 운영사 즉시 패치 권고.</p><p><strong>참고: 직전 KEV(10/26) PHP2Shell 조치기한 내일(10/29)</strong></p><p>CVE-2026-109618(NVD 9.8, EPSS 0.99999), CVE-2026-109619(NVD 8.1, EPSS 0.99999) 실제 원격 명령 실행 확인. <a href="https://thehackernews.com/2026/10/cisa-confirms-active-exploitation-of.html" rel="noopener noreferrer">THN</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209079" rel="noopener noreferrer">데일리시큐</a></p><p><strong>KEV 외 주요 취약점</strong></p>
+<p class="sources"><a href="https://www.cve.org/CVERecord?id=CVE-2026-48356" rel="noopener noreferrer">CVE.org</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-48356" rel="noopener noreferrer">NVD</a> · <a href="https://www.adobe.com/trust/security/products/commerce/apsb26-73.html" rel="noopener noreferrer">Adobe APSB26-73</a> · <a href="https://thehackernews.com/2026/10/hackers-infect-953-online-stores-with.html" rel="noopener noreferrer">THN: Magento 스키머</a></p>
+</article>
+<article class="card reveal">
+<h3>Apple CVE-2026-86950 CoreGraphics OOB Write (실제 악용)</h3>
+<div class="tags"><span class="tag cve">CVE-2026-86950</span></div>
+<p>NVD 게재 CVSS 8.8 · EPSS 0.262. 구형 기기용 iOS/iPadOS 18.7.11로 백포트(KEV 9/29 등재). iOS 27.2 등 대규모 업데이트도 함께 배포. <a href="https://thehackernews.com/2026/10/apple-backports-fix-for-exploited.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<article class="card reveal">
+<h3>Microsoft Authenticator(Android) CVE-2026-80097</h3>
+<div class="tags"><span class="tag cve">CVE-2026-80097</span></div>
+<p>CVSS 8.6(MS) · EPSS 0.005. 권한 없는 앱이 Teams 등으로 위장해 업무 계정 토큰 탈취 가능, 6.2606.4246에서 수정. MS는 실제 악용 없다고 밝힘. <a href="https://thehackernews.com/2026/10/microsoft-authenticator-flaw-let.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<article class="card reveal">
+<h3>GoAhead 웹서버 TLS 결함(폐기 인증서 수용·세션 복호화 가능). <a href="https://thehackernews.com/2026/10/goahead-tls-flaws-allow-revoked-client.html" rel="noopener noreferrer">THN</a></h3>
+
+
+
+</article>
+<h2 class="sec" id="s2"><span class="num">2</span> 침해사고</h2>
+<article class="card reveal">
+<h3>Teams 외부 채팅 악용 IT지원 사칭 캠페인</h3>
+<div class="tags"><span class="tag attack">T1566.003</span><span class="tag attack">T1656</span><span class="tag attack">T1219</span></div>
+<p>Arctic Wolf가 400건 이상 사고에서 메일 폭탄 후 &#x27;IT Support (Internal)&#x27; 이름으로 접근해 원격접속 도구 설치 유도, 15분 내 페이로드 실행 패턴 확인. Black Basta 연관 가능성. [T1566.003, T1656, T1219] <a href="https://www.darkreading.com/cloud-security/email-bombing-external-teams-chats-repeatable-access-path" rel="noopener noreferrer">Dark Reading</a></p>
+
+</article>
+<article class="card reveal">
+<h3>미국 UNM 헬스시스템 사이버공격</h3>
+
+<p>약 2시간 구급차 우회, 당일 외래 수술·진료 중단 후 복구. 공격 유형은 미공개. <a href="https://therecord.media/university-of-new-mexico-hospital-diverts-cyber-incident" rel="noopener noreferrer">The Record</a></p>
+
+</article>
+<article class="card reveal">
+<h3>영국 경찰 데이터 보유 공급업체 반복 침해</h3>
+<div class="tags"><span class="tag attack">T1199</span></div>
+<p>감독기관 보고서. [T1199] <a href="https://therecord.media/uk-police-data-breached-from-suppliers-watchdog-report" rel="noopener noreferrer">The Record</a></p>
+
+</article>
+<article class="card reveal">
+<h3>호주, Amadey 악성코드 백엔드 장악</h3>
+
+<p>해 감염 PC 18만 대 접근 차단. <a href="https://thehackernews.com/2026/10/australia-gets-into-amadey-malware.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<article class="card reveal">
+<h3>Keystone, 기기 검증 키 탈취로 하드웨어 지갑 18,835대 폐기. <a href="https://thehackernews.com/2026/10/keystone-to-destroy-18835-hardware.html" rel="noopener noreferrer">THN</a></h3>
+
+
+
+</article>
+<article class="card reveal">
+<h3>Nefilim·Hive 랜섬웨어 운영자 70개월 형. <a href="https://therecord.media/nefilim-hive-ransomware-operator-70-months-prison" rel="noopener noreferrer">The Record</a></h3>
+
+
+
+</article>
+<h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+<article class="card reveal">
+<h3>Lazarus &#x27;Operation FlashHole&#x27;</h3>
+<div class="tags"><span class="tag attack">T1566.002</span><span class="tag attack">T1203</span><span class="tag attack">T1574.002</span></div>
+<p>(Kaspersky): 국내 건설·SW·유선통신장비 제조사 최소 3곳 대상. 맞춤형 이력서 사이트로 유도하는 스피어피싱 후 이니텍 INISAFE CrossWeb EX를 악용해 fsquirt.exe로 악성 DLL 사이드로딩. [T1566.002, T1203, T1574.002] <a href="https://thehackernews.com/2026/10/lazarus-abuses-south-korean-security.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<article class="card reveal">
+<h3>AI 해킹 조직 검거</h3>
+<div class="tags"><span class="tag attack">T1190</span><span class="tag attack">T1657</span></div>
+<p>국내 90여 곳 침입, 약 820만 건 탈취, 38곳 협박(요구액 3억6천만원). 8월 말부터 AI 자율 침투 도구 ARTEX 사용, 44일간 약 60곳 해킹. 경찰은 생성형 AI 악용 해킹의 국내 첫 검거 사례로 설명. [T1190, T1657] <a href="https://www.dailysecu.com/news/articleView.html?idxno=209080" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>KB국민은행 유출 인원 119명에서 2,210명으로 확대</h3>
+
+<p>재검증에서 고객 1,631명·임직원 460명 추가, 계좌번호·예금잔액·대출내역·신용등급까지 포함. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209078" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>미래에셋생명 침해사고</h3>
+
+<p>10/25 인지, 10/26 개인·신용정보 유출 확인, 규모·경로 조사 중. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209077" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>KISA, 선박 사이버 침해 대응 성능 시험장 공개. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209091" rel="noopener noreferrer">데일리시큐</a></h3>
+
+
+
+</article>
+<article class="card reveal">
+<h3>PHP2Shell·Node2Shell 대응 가이드와 점검 스크립트 배포 잇따름(포티넷, 엔키화이트햇). <a href="https://www.dailysecu.com/news/articleView.html?idxno=209087" rel="noopener noreferrer">포티넷</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209084" rel="noopener noreferrer">엔키화이트햇</a></h3>
+
+
+
+</article>
+<h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI</h2>
+<article class="card reveal">
+<h3>CyberStrikeAI 44개 AI 에이전트로 일본 공격 자동화</h3>
+<div class="tags"><span class="tag attack">T1595</span><span class="tag attack">T1190</span></div>
+<p>(TrendAI): 정찰부터 C2·유출·보고까지 자동화, 일본어 가짜 로그인 페이지 생성, 19개 이상 조직 검증 대상. [T1595, T1190] <a href="https://thehackernews.com/2026/10/cyberstrikeai-uses-44-ai-agents-to.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<article class="card reveal">
+<h3>&#x27;Aokigahara&#x27; 스틸러, 개발자 키링과 AI 어시스턴트 정조준. <a href="https://www.darkreading.com/endpoint-security/aokigahara-stealer-developer-keyrings-ai-assistants" rel="noopener noreferrer">Dark Reading</a></h3>
+
+
+
+</article>
+<article class="card reveal">
+<h3>OpenAI 컨텍스트 압축 결함으로 숨겨진 추론 보호 우회. <a href="https://thehackernews.com/2026/10/openai-compaction-flaw-let-researchers.html" rel="noopener noreferrer">THN</a></h3>
+
+
+
+</article>
+<article class="card reveal">
+<h3>AI 생성 가짜 로그인 페이지로 계정 탈취 쉬워져. <a href="https://thehackernews.com/2026/10/ai-generated-fake-login-pages-are.html" rel="noopener noreferrer">THN</a></h3>
+
+
+
+</article>
+<article class="card reveal">
+<h3>기업 AI 에이전트 76%가 두 달 미사용에도 접근권한 유지. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209082" rel="noopener noreferrer">데일리시큐</a></h3>
+
+
+
+</article><nav class="issue-nav"><span></span><a href="../../archive.html">아카이브</a><a href="../2026-10-29/index.html">다음 · 제2호 2026-10-29</a></nav>
+</div>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

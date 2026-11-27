@@ -1,71 +1,59 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>document.documentElement.classList.add("js");</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>팀그록 보안 동향 리포트</title>
-<meta name="description" content="팀그록 매일 보안 동향 웹리포트. 공개된 보안 뉴스와 공식 권고만 정리합니다.">
-<style>
-:root{
-  --teal:#0F766E;--teal2:#14B8A6;--teal-ink:#115E59;--teal-soft:#F0FDFA;--teal-line:#99F6E4;
-  --ink:#1E293B;--muted:#64748B;--faint:#94A3B8;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;
-  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,118,110,.06);
-  --radius:14px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{max-width:100%;overflow-x:hidden}
-body{
-  font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
-  color:var(--ink);background:var(--bg);line-height:1.65;
-  -webkit-text-size-adjust:100%;text-size-adjust:100%;
-  font-size:16px;
-}
-a{color:var(--teal);text-decoration:none;font-weight:600}
-a:hover{text-decoration:underline;color:var(--teal-ink)}
-.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 16px 48px}
-.hero{
-  background:linear-gradient(160deg,#0F766E 0%,#0D9488 55%,#14B8A6 100%);
-  color:#fff;padding:28px 16px 36px;margin:0 -16px 24px;position:relative;overflow:hidden;
-}
-.hero svg.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:18px;display:block}
-.kicker{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;opacity:.9;margin-bottom:10px}
-.mark{width:22px;height:22px;flex:0 0 22px}
-h1{font-size:1.28rem;line-height:1.35;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
-.hero .meta{margin-top:10px;font-size:.78rem;line-height:1.55;opacity:.92;font-weight:500}
-.list{display:flex;flex-direction:column;gap:10px}
-.item{
-  display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:16px 16px 14px;box-shadow:var(--shadow);color:inherit;text-decoration:none;
-}
-.item:hover{border-color:var(--teal-line);text-decoration:none;box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 28px rgba(15,118,110,.12)}
-.item .date{font-size:1.02rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
-.item .sum{margin-top:4px;font-size:.85rem;color:var(--muted);font-weight:600;word-break:keep-all}
-.item .go{margin-top:8px;font-size:.8rem;font-weight:800;color:var(--teal)}
-.note{margin-top:28px;font-size:.75rem;color:var(--faint);line-height:1.55}
-</style>
+<title>팀그록 보안 동향 · 공개 출처 기반 매일 보안 브리핑</title>
+<meta name="description" content="공개 출처 기반 매일 보안 브리핑">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="팀그록 보안 동향 · 공개 출처 기반 매일 보안 브리핑">
+<meta property="og:description" content="공개 출처 기반 매일 보안 브리핑">
+<meta property="og:url" content="https://taemire.github.io/teamgrok-secreport/">
+<meta property="og:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="팀그록 보안 동향 · 공개 출처 기반 매일 보안 브리핑">
+<meta name="twitter:description" content="공개 출처 기반 매일 보안 브리핑">
+<meta name="twitter:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<link rel="stylesheet" href="assets/site.css">
+
 </head>
 <body>
-<div class="wrap">
-  <header class="hero">
-    <div class="kicker">
-      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      팀그록 · DAILY BRIEFING
-    </div>
-    <h1>팀그록 보안 동향 리포트</h1>
-    <p class="meta">공개된 보안 뉴스와 공식 권고만 정리한 매일 웹리포트입니다. 최신순.</p>
-    <svg class="wave" viewBox="0 0 720 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q180 18 360 8 T720 10 V18 H0Z" fill="#F8FAFC"/></svg>
-  </header>
-
-  <div class="list">
-    <!-- REPORTS: newest first. Add a new <a class="item"> block at the top of this list. -->
-    <a class="item" href="2026/11/13/">
-      <div class="date">2026-11-13 (금)</div>
-      <div class="sum">KEV 조치기한 오늘 2건 · 긴급 취약점 5건 · 침해사고 6건 · 국내 소식 5건</div>
-      <div class="go">전체 보기 →</div>
-    </a>
-  </div>
-
-  <p class="note">본문은 공개된 보안 뉴스와 공식 권고의 사실·출처만 정리합니다.</p>
+<div class="mast"><div class="mast-inner"><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="index.html" aria-current="page">홈</a><a href="archive.html">아카이브</a><a href="rss.xml">RSS</a></nav></div></div>
+<div class="wrap wrap-wide">
+<p class="home-intro">공개 출처 기반 매일 보안 브리핑. 공개된 보안 뉴스와 공식 권고만 정리합니다.</p><a class="featured reveal" href="issues/2026-11-27/index.html"><div class="feat-top"><div class="kicker">최신호 · 제29호 · 2026-11-27(금)</div><h2>[팀그록-보안 동향 리포트] 2026-11-27(금)</h2><p class="sum">CISA KEV는 기간 내 신규 등재가 없었습니다. Drupal은 지난주 설치 프로그램 패치가 막지 못한 상태를 노린 CVE-2026-136716 악용을 확인하고 11.4.14·11.3.23·10.6.23을 냈습니다. 인증 없이 TCP 2049로 root를 얻는 Linux nfsd 결함은 주요 배포판 패치가 늦어지고 있습니다. 국내는 다나와 장시간 중단, 올리브영 유출, 한국투자저축은행 추가 유출이 이어졌습니다.</p></div><div class="feat-bot"><div class="tags"><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><span class="go">이번호 읽기 →</span></div></a><p class="sec-label">지난 호</p><div class="grid"><a class="icard reveal" data-issue="2026-11-26" href="issues/2026-11-26/index.html"><div class="meta">제28호 · 2026-11-26(목)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-26(목)</div><p class="sum">KEV 신규 10건(Mitel MiCollab 5·Juniper·Xen Orchestra·Danfoss 3, 대부분 기한 11/28) · Hex.pm RCE 실제 악용 · PAN-OS Fragnesia 패치</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-25" href="issues/2026-11-25/index.html"><div class="meta">제27호 · 2026-11-25(수)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-25(수)</div><p class="sum">KEV 신규 3건(Drupal·Idunno.AntiCsrf·Optimizely, 기한 11/27) · Drupal 실제 악용 · vCenter 인증 우회 9.8 패치</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-24" href="issues/2026-11-24/index.html"><div class="meta">제26호 · 2026-11-24(화)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-24(화)</div><p class="sum">KEV 신규 2건(MONAI Label·N-able MailAssure, 기한 11/26) · Outlook 스푸핑 오늘 기한 · Azure APIM 자격증명 탈취</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-23" href="issues/2026-11-23/index.html"><div class="meta">제25호 · 2026-11-23(월)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-23(월)</div><p class="sum">KEV 신규 없음 · 오늘(11/23) 기한 4건 · 한전 152만 명 유출 · GL.iNet 클라우드 경유 기기 감염</p><div class="tags"><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-22" href="issues/2026-11-22/index.html"><div class="meta">제24호 · 2026-11-22(일)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-22(일)</div><p class="sum">KEV 신규 없음 · 11/23(월) 기한 4건 EPSS 급등 · Entra 테넌트 정보 유출 · GPGME 긴급 패치</p><div class="tags"><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-21" href="issues/2026-11-21/index.html"><div class="meta">제23호 · 2026-11-21(토)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-21(토)</div><p class="sum">KEV 신규 4건(기한 11/23) · AI 에이전트가 찾은 제로데이 · 금융 협력사 연쇄 유출</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-20" href="issues/2026-11-20/index.html"><div class="meta">제22호 · 2026-11-20(금)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-20(금)</div><p class="sum">KEV 신규 0건 · VMware vCenter 제로데이(중국 연계 APT) · PHP·Drupal 치명 패치</p><div class="tags"><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-19" href="issues/2026-11-19/index.html"><div class="meta">제21호 · 2026-11-19(목)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-19(목)</div><p class="sum">KEV 신규 4건(REDCap·LiteLLM·Synology·Apache Axis) · NGINX 「nginx2root」 · Apache Roller 악용</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-18" href="issues/2026-11-18/index.html"><div class="meta">제20호 · 2026-11-18(수)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-18(수)</div><p class="sum">KEV 신규 1건(Puppet Enterprise) · Java4Shell 패치 · OPTIMJACK 공급망 공격</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-17" href="issues/2026-11-17/index.html"><div class="meta">제19호 · 2026-11-17(화)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-17(화)</div><p class="sum">KEV 신규 없음 · AI 자율 공격이 실제 침해로</p><div class="tags"><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-16" href="issues/2026-11-16/index.html"><div class="meta">제18호 · 2026-11-16(월)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-16(월)</div><p class="sum">KEV 신규 없음 · 오늘(11/16) 조치기한 2건</p><div class="tags"><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-15" href="issues/2026-11-15/index.html"><div class="meta">제17호 · 2026-11-15(일)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-15(일)</div><p class="sum">KEV 신규 없음 · 기존 2건 조치기한 11/16(월)</p><div class="tags"><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-14" href="issues/2026-11-14/index.html"><div class="meta">제16호 · 2026-11-14(토)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-14(토)</div><p class="sum">CISA KEV 신규 2건: Check Point Gaia OS 권한 상승 제로데이 CVE-2026-123039(실제 악용)와 UnrealIRCd 서버 명령 주입 CVE-2026-114713. 조치기한은 11/16입니다.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-13" href="issues/2026-11-13/index.html"><div class="meta">제15호 · 2026-11-13(금)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-13(금)</div><p class="sum">CISA KEV 신규 등재: 지난 24시간 없음 (최신 카탈로그 갱신 11/11 04:03 KST). Barracuda ESG 2건(CVE-2026-116606·CVE-2026-111560)의 KEV 조치기한이 오늘(11/13)이니 확인하시기 바랍니다.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-12" href="issues/2026-11-12/index.html"><div class="meta">제14호 · 2026-11-12(목)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-12(목)</div><p class="sum">CISA KEV 신규 등재: 지난 24시간 없음 (최신 카탈로그 갱신 11/11 04:03 KST, 어제 리포트에서 6건 다룸). Barracuda ESG 2건(CVE-2026-116606·111560)의 KEV 조치기한이 내일(11/13)입니다.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-11" href="issues/2026-11-11/index.html"><div class="meta">제13호 · 2026-11-11(수)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-11(수)</div><p class="sum">CISA KEV 신규 6건 (11/10 등재) Barracuda ESG 인증 우회 CVE-2026-116606 + 명령 주입 CVE-2026-111560 (ESG·ADC·BMA·WCC·WAF·WSG) — CVSS 4.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-10" href="issues/2026-11-10/index.html"><div class="meta">제12호 · 2026-11-10(화)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-10(화)</div><p class="sum">CISA KEV 신규 4건 (11/9 등재, 조치기한 11/12) *※ CVSS는 NVD에 게재된 CNA 제공 점수, EPSS는 FIRST 11/9 기준* CVE-2026-116779 SignalWire FreeSWITCH 코드 인젝션 CVSS 9.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-09" href="issues/2026-11-09/index.html"><div class="meta">제11호 · 2026-11-09(월)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-09(월)</div><p class="sum">CISA KEV 신규 등재는 없습니다. 가장 최근 등재는 11/6(미국 기준)입니다.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-08" href="issues/2026-11-08/index.html"><div class="meta">제10호 · 2026-11-08(일)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-08(일)</div><p class="sum">CISA KEV: 지난 24시간 신규 등재 없음. 가장 최근 등재는 11/6 SonicWall SonicOS SSLVPN CVE-2026-19868(SAML·MFA 우회, 조치기한 11/20) — NVD 분석 중(CNA CVSS 7.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-07" href="issues/2026-11-07/index.html"><div class="meta">제9호 · 2026-11-07(토)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-07(토)</div><p class="sum">CISA KEV 신규] CVE-2026-19868 — SonicWall SonicOS SSLVPN Use of Single-factor Authentication Vulnerability 대체 인증 수단의 유효 자격증명으로 SAML·SAML 강제 MFA를 우회할 수 있는 인증 강제 결함(CWE-308).</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-06" href="issues/2026-11-06/index.html"><div class="meta">제8호 · 2026-11-06(금)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-06(금)</div><p class="sum">CISA KEV 신규 등재: 지난 24시간 없음. 최신 KEV 카탈로그(11/5 05:00 KST 갱신)의 마지막 추가 항목은 Apple CVE-2024-27834(포인터 인증 우회, NVD CVSS 5.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-05" href="issues/2026-11-05/index.html"><div class="meta">제7호 · 2026-11-05(목)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-05(목)</div><p class="sum">CISA KEV 신규 등재 11/4] CVE-2024-27834 Apple 다중 제품(iOS·iPadOS·macOS·Safari·tvOS·watchOS) 부적절한 인증(CWE-287). 임의 읽기·쓰기 능력을 가진 공격자가 포인터 인증(PAC)을 우회할 수 있음.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-04" href="issues/2026-11-04/index.html"><div class="meta">제6호 · 2026-11-04(수)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-04(수)</div><p class="sum">CISA KEV 11/3 등재, 조치기한 11/6로 매우 짧고 포렌식 트리아지 대상으로 지정됨. 7.1.4로 업데이트 필요.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-11-01" href="issues/2026-11-01/index.html"><div class="meta">제5호 · 2026-11-01(일)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-11-01(일)</div><p class="sum">CISA KEV 신규 등재: 지난 24시간 없음(마지막 등재 10/30, 미국 시간). 직전 등재된 Ivanti 2건은 공격 체인 세부가 새로 공개돼 다시 짚습니다.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-10-31" href="issues/2026-10-31/index.html"><div class="meta">제4호 · 2026-10-31(토)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-10-31(토)</div><p class="sum">CISA KEV 신규 등재 (10-30) CVE-2026-111357 Ivanti Connect Secure 인증 누락(권한상승) : CVSS 7. 0(NVD 레코드), EPSS 0.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-10-30" href="issues/2026-10-30/index.html"><div class="meta">제3호 · 2026-10-30(금)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-10-30(금)</div><p class="sum">CISA KEV 신규 등재 우선) CVE-2026-97229 GitLab CE/EE 원격 코드 실행 (KEV 10/29, 조치기한 11/1) CVSS 10. 0 (GitLab 제공, NVD 분석 중) · EPSS 0.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-10-29" href="issues/2026-10-29/index.html"><div class="meta">제2호 · 2026-10-29(목)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-10-29(목)</div><p class="sum">CISA KEV 신규 등재 (10/28, 2건) CVE-2026-46300 Linux Kernel 변수 초기화 누락 (skbuff 공유 프래그먼트 마커 미보존) · NVD CVSS 7. 8(HIGH) · EPSS 0.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a>
+<a class="icard reveal" data-issue="2026-10-28" href="issues/2026-10-28/index.html"><div class="meta">제1호 · 2026-10-28(수)</div><div class="ttl">[팀그록-보안 동향 리포트] 2026-10-28(수)</div><p class="sum">CISA KEV 신규 등재 (10/27, 2건, 조치기한 11/10) CVE-2026-111497 Google Brotli 디코더 Out-of-Bounds Write (우선순위 1) NVD 분석 대기 (CNA Google 제공 CVSS 4.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div><div class="go">전체 보기 →</div></a></div><p style="margin-top:22px"><a href="archive.html"><strong>아카이브에서 검색 · 전체 보기 →</strong></a></p>
 </div>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

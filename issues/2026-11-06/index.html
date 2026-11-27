@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-11-06(금) · 팀그록 보안 동향</title>
+<meta name="description" content="CISA KEV 신규 등재: 지난 24시간 없음. 최신 KEV 카탈로그(11/5 05:00 KST 갱신)의 마지막 추가 항목은 Apple CVE-2024-27834(포인터 인증 우회, NVD CVSS 5.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-11-06/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[팀그록-보안 동향 리포트] 2026-11-06(금) · 팀그록 보안 동향">
+<meta property="og:description" content="CISA KEV 신규 등재: 지난 24시간 없음. 최신 KEV 카탈로그(11/5 05:00 KST 갱신)의 마지막 추가 항목은 Apple CVE-2024-27834(포인터 인증 우회, NVD CVSS 5.">
+<meta property="og:url" content="https://taemire.github.io/teamgrok-secreport/issues/2026-11-06/">
+<meta property="og:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[팀그록-보안 동향 리포트] 2026-11-06(금) · 팀그록 보안 동향">
+<meta name="twitter:description" content="CISA KEV 신규 등재: 지난 24시간 없음. 최신 KEV 카탈로그(11/5 05:00 KST 갱신)의 마지막 추가 항목은 Apple CVE-2024-27834(포인터 인증 우회, NVD CVSS 5.">
+<meta name="twitter:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
+<div class="wrap">
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제8호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-06(금)</h1><p class="issue-meta">제8호 · 2026-11-06(금) · 읽는 시간 약 6분<br>기준: 11/5 07:00 ~ 11/6 07:00 KST</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>최신 KEV 카탈로그(11/5 05:00 KST 갱신)의 마지막 추가 항목은 Apple CVE-2024-27834(포인터 인증 우회, NVD CVSS 5.5 / EPSS 1.41%, 상위 27%)입니다. 이후 APT29가 이 취약점을 iOS 공격 체인에 쓴 정황이 보도돼 iOS 17.5·macOS 14.5 이전 기기 점검이 필요합니다(패치 기한 11/18). THN 기사 · NVD CISA KEV 신규 등재: 지난 24시간 없음. · [최우선] Zyxel GS1900 스위치 패치 우회 제로데이 · OpenSSH 긴급 패치(10.6p2) 외 14건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<article class="card reveal">
+<h3>CISA KEV 신규 등재: 지난 24시간 없음.</h3>
+<div class="tags"><span class="tag cve">CVE-2024-27834</span></div>
+<p>최신 KEV 카탈로그(11/5 05:00 KST 갱신)의 마지막 추가 항목은 Apple <a href="https://www.cve.org/CVERecord?id=CVE-2024-27834" rel="noopener noreferrer">CVE-2024-27834</a>(포인터 인증 우회, NVD CVSS 5.5 / EPSS 1.41%, 상위 27%)입니다. 이후 APT29가 이 취약점을 iOS 공격 체인에 쓴 정황이 보도돼 iOS 17.5·macOS 14.5 이전 기기 점검이 필요합니다(패치 기한 11/18). <a href="https://thehackernews.com/2026/11/hackers-exploit-patched-apple-flaw-to.html" rel="noopener noreferrer">THN 기사</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-27834" rel="noopener noreferrer">NVD</a></p>
+
+</article>
+<article class="card reveal">
+<h3>[최우선] Zyxel GS1900 스위치 패치 우회 제로데이</h3>
+<div class="tags"><span class="tag cve">CVE-2026-7273</span><span class="tag cve">CVE-2026-107441</span></div>
+<p>실제 악용된 <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-7273" rel="noopener noreferrer">CVE-2026-7273</a>(KEV 등재, CVSS 8.8 / EPSS 2.78%, 상위 14%)의 기존 패치(2.90 Patch 2)로는 막히지 않는 별도 결함 <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107441" rel="noopener noreferrer">CVE-2026-107441</a>(벤더 CVSS 8.8, NVD 분석 대기 / EPSS 0.29%)를 Binarly가 확인했습니다. 인증 없이 웹 관리 화면으로 root 명령 실행이 가능하며, 10개 모델에 2.90 Patch 3가 나왔습니다. <a href="https://thehackernews.com/2026/11/zyxel-gs1900-patch-fails-to-block-zero.html" rel="noopener noreferrer">THN 기사</a></p>
+
+</article>
+<article class="card reveal">
+<h3>OpenSSH 긴급 패치(10.6p2)</h3>
+
+<p>Alpine Linux(musl, PAM 미사용, 비밀번호 로그인 허용) 환경에서 257~1,024바이트 긴 비밀번호로 비밀번호 없는 계정에 로그인되는 치명적 결함입니다. glibc·PAM 사용 시스템은 영향이 없고 악용 보고는 아직 없습니다. 기사에 CVE 번호는 없었습니다. 당장은 PasswordAuthentication=no가 권고됩니다. <a href="https://thehackernews.com/2026/11/openssh-issues-emergency-fix-for-flaw.html" rel="noopener noreferrer">THN 기사</a></p>
+
+</article>
+<article class="card reveal">
+<h3>Apache OFBiz 24.09.08</h3>
+<div class="tags"><span class="tag cve">CVE-2026-68524</span><span class="tag cve">CVE-2026-109928</span></div>
+<p>사전 인증 RCE <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-68524" rel="noopener noreferrer">CVE-2026-68524</a>와 계정 탈취 <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-109928" rel="noopener noreferrer">CVE-2026-109928</a> 등 46건을 수정했습니다(둘 다 NVD 분석 대기, EPSS 미산출). <a href="https://thehackernews.com/2026/11/threatsday-apache-ofbiz-rce-dreamhost.html" rel="noopener noreferrer">THN 주간 요약</a></p>
+
+</article>
+<h2 class="sec" id="s2"><span class="num">2</span> 침해사고</h2>
+<article class="card reveal">
+<h3>APT29, 모바일 제로클릭 워터링홀</h3>
+<div class="tags"><span class="tag attack">T1189</span><span class="tag attack">T1195.002</span></div>
+<p>Sekoia에 따르면 정상 사이트 변조, 가짜 사이트(America250 등), 우크라이나 웹분석 스크립트(Plerdy) 공급망 감염으로 iPhone·Android의 비밀번호·메시지·쿠키를 탈취했습니다. 기법은 T1189, T1195.002, T1539입니다. <a href="https://therecord.media/russia-hackers-smartphone-cyberattacks" rel="noopener noreferrer">The Record 기사</a></p>
+
+</article>
+<article class="card reveal">
+<h3>Chainalysis 침해 확대</h3>
+<div class="tags"><span class="tag attack">T1550.001</span></div>
+<p>전체 사용자의 이름, 사용자명, 비밀번호 해시와 유효 토큰이 노출됐다고 정정 공지했습니다. 회사는 공격자가 &#x27;공격형 에이전트 기법&#x27;을 썼다고 밝혔지만 침투 경로는 공개하지 않았습니다. 탈취 토큰 재사용(T1550.001) 대비가 필요합니다. <a href="https://therecord.media/chainalysis-all-users-hit-by-agentic-cyberattack" rel="noopener noreferrer">The Record 기사</a></p>
+
+</article>
+<article class="card reveal">
+<h3>DreamHost 유출</h3>
+<div class="tags"><span class="tag attack">T1190</span></div>
+<p>웹 파일매니저 취약점이 악용돼(T1190) 8월부터 10/23 사이 로그인한 사용자의 FTP/SFTP 계정·비밀번호가 노출됐습니다. <a href="https://thehackernews.com/2026/11/threatsday-apache-ofbiz-rce-dreamhost.html" rel="noopener noreferrer">THN 주간 요약</a></p>
+
+</article>
+<article class="card reveal">
+<h3>CISA·FBI 냉각설비 경고</h3>
+<div class="tags"><span class="tag attack">T0836</span></div>
+<p>유럽 슈퍼마켓 냉장고 원격 조작과 프랑스 혈액원 3곳 냉동설비 조작 이후, 인터넷에 노출된 컨트롤러의 설정 변조(ICS T0836)를 경고했습니다. <a href="https://therecord.media/cyberattacks-refrigeration-cisa-fbi" rel="noopener noreferrer">The Record 기사</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209327" rel="noopener noreferrer">데일리시큐(프랑스 혈액원)</a></p>
+
+</article>
+<h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+<article class="card reveal">
+<h3>금융권 침해사고 종합</h3>
+
+<p>최근 한 달여 사이 금융권 37개사에서 침해사고 40건이 신고됐고, 개인정보 약 47만3천 건 유출과 약 10억 원의 자금 탈취가 있었습니다. 금융당국은 약 580개사 보안 전수점검에 나섭니다. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209324" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>금융보안원 CSP 안전성평가 개편</h3>
+
+<p>외부 노출 공격표면 점검과 AI 자동화를 도입해 2027년부터 적용합니다. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209319" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>랜섬웨어 &#x27;OBSOFT&#x27;, 국내 의료기관 5곳 협박 정황</h3>
+<div class="tags"><span class="tag attack">T1657</span></div>
+<p>약 90TB 탈취를 주장하고 있지만 실제 침해 여부는 확인되지 않았습니다(협박 T1657). <a href="https://www.dailysecu.com/news/articleView.html?idxno=209331" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>정부 정보공개포털 개인정보 노출</h3>
+
+<p>주민번호·암 진단서 등이 노출돼 행안부가 원문 다운로드를 중단하고 공공기관 전수점검을 지시했습니다. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209329" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>&#x27;승리의 여신: 니케&#x27; PC 런처 악성코드 유포</h3>
+<div class="tags"><span class="tag attack">T1584.001</span><span class="tag attack">T1195.002</span></div>
+<p>탈취된 도메인과 변조된 CDN 스크립트를 통한 공급망 공격입니다(T1584.001, T1195.002). 계정 비밀번호와 가상자산 지갑이 노려졌습니다. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209328" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI</h2>
+<article class="card reveal">
+<h3>OpenAI, AI 파이프라인으로 리눅스 LPE 익스플로잇 948개 생성</h3>
+
+<p>30시간 동안 취약점 1,724건을 재현했고 API 비용은 약 121만 달러, 익스플로잇 1개당 약 1,279달러였습니다. <a href="https://thehackernews.com/2026/11/openai-ai-pipeline-generates-948-linux.html" rel="noopener noreferrer">THN 기사</a></p>
+
+</article>
+<article class="card reveal">
+<h3>ChatGPT Lockdown Mode 우회(패치됨)</h3>
+
+<p>Check Point가 HTML 미리보기 샌드박스의 팝업을 이용해 데스크톱 앱에서 제로클릭으로 대화를 빼낼 수 있음을 공개했습니다. <a href="https://thehackernews.com/2026/11/researchers-bypass-chatgpt-lockdown.html" rel="noopener noreferrer">THN 기사</a></p>
+
+</article>
+<article class="card reveal">
+<h3>Meta AI 개발환경 취약점</h3>
+
+<p>내부 대화와 인증 토큰이 노출될 수 있는 결함으로 30만 달러의 버그바운티가 지급됐습니다. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209330" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>CrowdStrike, AI 에이전트 보안 신제품</h3>
+
+<p>Falcon에 Agent Insider Threat Detection과 Agentic Adversary Emulation(자율 공격 경로 시뮬레이션, 얼리액세스)을 추가했습니다. <a href="https://securitybrief.com.au/story/crowdstrike-launches-tools-to-detect-risky-ai-agents" rel="noopener noreferrer">SecurityBrief 기사</a></p>
+
+</article><nav class="issue-nav"><a href="../2026-11-05/index.html">이전 · 제7호 2026-11-05</a><a href="../../archive.html">아카이브</a><a href="../2026-11-07/index.html">다음 · 제9호 2026-11-07</a></nav>
+</div>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

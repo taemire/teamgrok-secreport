@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-11-12(목) · 팀그록 보안 동향</title>
+<meta name="description" content="CISA KEV 신규 등재: 지난 24시간 없음 (최신 카탈로그 갱신 11/11 04:03 KST, 어제 리포트에서 6건 다룸). Barracuda ESG 2건(CVE-2026-116606·111560)의 KEV 조치기한이 내일(11/13)입니다.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-11-12/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[팀그록-보안 동향 리포트] 2026-11-12(목) · 팀그록 보안 동향">
+<meta property="og:description" content="CISA KEV 신규 등재: 지난 24시간 없음 (최신 카탈로그 갱신 11/11 04:03 KST, 어제 리포트에서 6건 다룸). Barracuda ESG 2건(CVE-2026-116606·111560)의 KEV 조치기한이 내일(11/13)입니다.">
+<meta property="og:url" content="https://taemire.github.io/teamgrok-secreport/issues/2026-11-12/">
+<meta property="og:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[팀그록-보안 동향 리포트] 2026-11-12(목) · 팀그록 보안 동향">
+<meta name="twitter:description" content="CISA KEV 신규 등재: 지난 24시간 없음 (최신 카탈로그 갱신 11/11 04:03 KST, 어제 리포트에서 6건 다룸). Barracuda ESG 2건(CVE-2026-116606·111560)의 KEV 조치기한이 내일(11/13)입니다.">
+<meta name="twitter:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
+<div class="wrap">
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제14호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-12(목)</h1><p class="issue-meta">제14호 · 2026-11-12(목) · 읽는 시간 약 10분<br>기준: 2026-11-11 07:00 ~ 2026-11-12 07:00 KST · 점수는 NVD 게시 CVSS(괄호 안은 점수 제공 주체) / FIRST EPSS</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CISA KEV 신규 등재: 지난 24시간 없음 (최신 카탈로그 갱신 11/11 04:03 KST, 어제 리포트에서 6건 다룸). Barracuda ESG 2건(CVE-2026-116606·111560)의 KEV 조치기한이 내일(11/13)입니다. 어제 등재된 Cisco BroadWorks·Openwave는 패치가 나왔는데도 실제 악용이 이어지고 있다는 후속 보도가 있었습니다. Xen Orchestra 인증 우회 + 제로데이, 실제 악용 · N-able N-central(RMM) 제로데이 공개 후 스캐닝 관측 · Ivanti EPM SQLi→비인증 RCE CVE-2026-121653 외 21건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="lead"><strong>CISA KEV 신규 등재: 지난 24시간 없음</strong> (최신 카탈로그 갱신 11/11 04:03 KST, 어제 리포트에서 6건 다룸). Barracuda ESG 2건(CVE-2026-116606·111560)의 <strong>KEV 조치기한이 내일(11/13)</strong>입니다. 어제 등재된 Cisco BroadWorks·Openwave는 패치가 나왔는데도 실제 악용이 이어지고 있다는 후속 보도가 있었습니다.</p>
+<p class="lead"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA KEV</a> · <a href="https://www.bleepingcomputer.com/news/security/cisa-flags-cisco-broadworks-flaw-as-actively-exploited-in-attacks/" rel="noopener noreferrer">BleepingComputer</a></p>
+<p class="lead"><strong>KEV 외 긴급 (우선순위순)</strong></p>
+<article class="card reveal">
+<h3>Xen Orchestra 인증 우회 + 제로데이, 실제 악용</h3>
+<div class="tags"><span class="tag attack">T1190</span><span class="tag attack">T1078</span></div>
+<p>CVE 미할당이라 CVSS/EPSS 없음. REST 인증 토큰 처리 결함으로 비인증 관리자 권한 획득, 같은 공격자가 관리자 권한이 필요한 VM 가져오기 제로데이(패치 개발 중)도 악용 → XCP-ng 호스트 root 장악 가능. 6.9.2(stable)/6.10.1에서 인증 우회 수정, 침해가 확인되면 재설치를 권고합니다. T1190, T1078</p>
+<p class="sources"><a href="https://www.securityweek.com/critical-xen-orchestra-flaws-exploited-in-attacks/" rel="noopener noreferrer">SecurityWeek</a> · <a href="https://thehackernews.com/2026/11/hackers-exploit-critical-xen-orchestra.html" rel="noopener noreferrer">The Hacker News</a></p>
+</article>
+<article class="card reveal">
+<h3>N-able N-central(RMM) 제로데이 공개 후 스캐닝 관측</h3>
+<div class="tags"><span class="tag cve">CVE-2026-125882</span><span class="tag cve">CVE-2026-125878</span><span class="tag attack">T1190</span><span class="tag attack">T1595</span></div>
+<p>파일 저장소 경로 조작 RCE <strong>CVE-2026-125882</strong> CVSS 4.0 8.6, OGNL 인젝션 <strong>CVE-2026-125878</strong> CVSS 4.0 8.7(N-able CNA, NVD 분석 대기) · EPSS 미산정. 연구자가 비책임 공개하자 N-able이 호스팅 환경을 오프라인으로 전환했고, 2026.4 HF2로 핫픽스를 냈습니다. 악용은 아직 확인되지 않았지만 Defused가 취약 서버 탐색을 관측했습니다. 온프레미스는 즉시 업그레이드해야 합니다. T1190, T1595</p>
+<p class="sources"><a href="https://www.bleepingcomputer.com/news/security/n-able-releases-security-hotfixes-for-zero-day-vulnerabilities/" rel="noopener noreferrer">BleepingComputer</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125882" rel="noopener noreferrer">NVD-125882</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125878" rel="noopener noreferrer">NVD-125878</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-125882" rel="noopener noreferrer">CVE.org</a></p>
+</article>
+<article class="card reveal">
+<h3>Ivanti EPM SQLi→비인증 RCE CVE-2026-121653</h3>
+<div class="tags"><span class="tag cve">CVE-2026-121653</span><span class="tag cve">CVE-2026-121683</span></div>
+<p>CVSS 3.1 9.8 · <strong>Ivanti CSA 인증 누락 CVE-2026-121683</strong> 9.4(Ivanti CNA, NVD 분석 대기) · EPSS 미산정. EPM 2024 SU8, CSA 5.0.8.1에서 수정. Ivanti는 악용 증거가 없다고 밝혔습니다. 같은 날 Citrix도 6건을 패치했습니다.</p>
+<p class="sources"><a href="https://www.securityweek.com/citrix-ivanti-patch-critical-and-high-severity-vulnerabilities/" rel="noopener noreferrer">SecurityWeek</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-121653" rel="noopener noreferrer">NVD-121653</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-121683" rel="noopener noreferrer">NVD-121683</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-121653" rel="noopener noreferrer">CVE.org</a></p>
+</article>
+<article class="card reveal">
+<h3>Zoom Workplace for Windows 권한 상승 CVE-2026-108186</h3>
+<div class="tags"><span class="tag cve">CVE-2026-108186</span><span class="tag cve">CVE-2026-108187</span></div>
+<p>CVSS 3.1 9.6 / <strong>CVE-2026-108187</strong> 8.1(Zoom CNA, NVD 분석 대기) · EPSS 미산정. 비인증 원격 권한 상승(사용자 상호작용 필요). 7.1.8 이상으로 업데이트해야 하며, 악용 언급은 없습니다.</p>
+<p class="sources"><a href="https://thehackernews.com/2026/11/critical-zoom-workplace-flaw-could.html" rel="noopener noreferrer">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-108186" rel="noopener noreferrer">NVD-108186</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-108187" rel="noopener noreferrer">NVD-108187</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-108186" rel="noopener noreferrer">CVE.org</a></p>
+</article>
+<article class="card reveal">
+<h3>Fortinet 권고 89건·취약점 약 100개</h3>
+
+<p>치명 등급 약 17개(FortiMail 최다, FortiAuthenticator·FortiOS·FortiManager·FortiAnalyzer·FortiClient 포함). Fortinet은 프런티어 AI 모델을 제품 보안 테스트에 넣은 뒤 대량 발견이 늘었다고 설명합니다.</p>
+<p class="sources"><a href="https://www.securityweek.com/fortinet-patches-nearly-100-vulnerabilities/" rel="noopener noreferrer">SecurityWeek</a></p>
+</article>
+<h2 class="sec" id="s2"><span class="num">2</span> 침해사고</h2>
+<article class="card reveal">
+<h3>AntiFox(AI 모의해킹 플랫폼) 악용 AWS 시크릿 탈취</h3>
+<div class="tags"><span class="tag attack">T1190</span><span class="tag attack">T1505.003</span><span class="tag attack">T1078.004</span><span class="tag attack">T1552</span></div>
+<p>Arctic Wolf에 따르면 Artex 포크인 AntiFox를 Alibaba Cloud에 띄워 IIS에 ASPX 웹셸을 심고, 유효한 IAM·EC2 역할로 30분에 수백 건의 API를 호출해 일부 운영 시크릿을 확보했습니다. 다른 사례에서는 S3 객체를 읽고 복사하고 삭제했습니다. T1190, T1505.003, T1078.004, T1552</p>
+<p class="sources"><a href="https://www.bleepingcomputer.com/news/security/hackers-use-antifox-ai-agents-in-aws-credential-theft-attacks/" rel="noopener noreferrer">BleepingComputer</a> · <a href="https://thehackernews.com/2026/11/antifox-ai-pentesting-platform-linked.html" rel="noopener noreferrer">The Hacker News</a></p>
+</article>
+<article class="card reveal">
+<h3>Maersk, 인수 자회사 레거시 시스템 침해 확인</h3>
+<div class="tags"><span class="tag attack">T1657</span><span class="tag attack">T1567</span></div>
+<p>WhiteArmor 랜섬웨어가 약 100GB 탈취를 주장하며 500만 달러를 요구했습니다. Maersk는 &quot;로컬 시스템에 국한, 민감정보 공개 없음&quot;이라는 입장입니다. T1657, T1567(유출 주장)</p>
+<p class="sources"><a href="https://www.bleepingcomputer.com/news/security/maersk-confirms-data-breach-as-whitearmor-ransomware-demands-5-million/" rel="noopener noreferrer">BleepingComputer</a></p>
+</article>
+<article class="card reveal">
+<h3>Notion, 3자 AI 인프라(Fireworks AI) 침해로 AI 채팅 기록 노출</h3>
+<div class="tags"><span class="tag attack">T1199</span></div>
+<p>Insights 기능용 데이터셋에 든 일부 워크스페이스의 대화 기록이 노출됐습니다(대부분 작성자·워크스페이스 식별 불가). 해당 기능은 비활성화됐습니다. T1199</p>
+<p class="sources"><a href="https://www.bleepingcomputer.com/news/security/notion-says-fireworks-breach-exposed-customer-ai-chat-transcripts/" rel="noopener noreferrer">BleepingComputer</a></p>
+</article>
+<article class="card reveal">
+<h3>Qlik Sense 서버 표적 공격</h3>
+<div class="tags"><span class="tag attack">T1190</span><span class="tag attack">T1059.001</span></div>
+<p>(Cynet) — EU 고객 대상으로 PowerShell 리버스셸을 시도했고(차단됨), 이후 ActiveMQ·Veeam 익스플로잇을 준비한 정황이 있습니다. 2023년 CACTUS 수법과 유사합니다. T1190, T1059.001</p>
+<p class="sources"><a href="https://thehackernews.com/2026/11/hackers-target-qlik-sense-servers-with.html" rel="noopener noreferrer">The Hacker News</a></p>
+</article>
+<article class="card reveal">
+<h3>Citrus 랜섬웨어</h3>
+<div class="tags"><span class="tag attack">T1199</span><span class="tag attack">T1572</span><span class="tag attack">T1486</span></div>
+<p>(Kaspersky) — 협력업체를 거쳐 최초 침투하고, LLM 보조, Xray(VLESS) 터널, Sn00py 암호화 모듈을 썼습니다. Toy Ghouls와의 연관성도 분석됐습니다. T1199, T1572, T1486</p>
+<p class="sources"><a href="https://securelist.com/citrus-ransomware/121879/" rel="noopener noreferrer">Securelist</a></p>
+</article>
+<article class="card reveal">
+<h3>Unit 42, 브라우저 기반 C2 &#x27;Falcon(XG)&#x27;</h3>
+<div class="tags"><span class="tag attack">T1189</span><span class="tag attack">T1176</span><span class="tag attack">T1539</span><span class="tag attack">T1102</span></div>
+<p>정부 웹메일·웹앱에 악성 JS를 심어 방문자 브라우저를 장악하고, 악성 크롬 확장 설치, 비밀번호·세션 쿠키 탈취, OneDrive를 C2로 쓰는 Antino 임플란트를 배포했습니다. 중동 1개국, 동남아 4개국 정부가 피해를 입었습니다. T1189, T1176, T1539, T1102</p>
+<p class="sources"><a href="https://unit42.paloaltonetworks.com/falcon-c2-browser-compromise/" rel="noopener noreferrer">Unit 42</a></p>
+</article>
+<article class="card reveal">
+<h3>폴란드 전자정부 플랫폼 ePUAP 공격 후 예방적 중단</h3>
+
+<p>공격은 탐지·차단됐고, 수법·배후는 공개되지 않았습니다.</p>
+<p class="sources"><a href="https://therecord.media/poland-shuts-down-government-services-platform-cyberattack" rel="noopener noreferrer">The Record</a></p>
+</article>
+<h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+<article class="card reveal">
+<h3>금융보안원 해킹 수법 윤곽</h3>
+<div class="tags"><span class="tag attack">T1136</span><span class="tag attack">T1190</span></div>
+<p>시스템 취약점으로 금감원 권한을 가진 &#x27;허위 계정&#x27;을 만들어 침투했습니다(금감원 자격증명 유출은 아님). SMS 인증 장애에 대비한 임시 페이지를 노렸다는 주장도 나왔지만, 금보원은 &quot;추가 조사 필요&quot;라는 입장입니다. 소규모 금융사가 마스킹하지 않고 제출한 자료가 있어 평문 개인정보가 노출됐을 가능성도 있습니다. T1136, T1190</p>
+<p class="sources"><a href="https://www.boannews.com/news/articleView.html?idxno=147183" rel="noopener noreferrer">보안뉴스</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209444" rel="noopener noreferrer">데일리시큐</a></p>
+</article>
+<article class="card reveal">
+<h3>KISA 대민 웹서비스 7곳 긴급 보안점검으로 접속 불가</h3>
+
+<p>ISMS-P 누리집, 개인정보침해 신고센터 등이 닫혔습니다. KISA는 금보원 사고 후 자체 취약점 점검이며 외부 공격 때문은 아니라고 밝혔습니다.</p>
+<p class="sources"><a href="https://www.boannews.com/news/articleView.html?idxno=147162" rel="noopener noreferrer">보안뉴스</a></p>
+</article>
+<article class="card reveal">
+<h3>GS건설 &#x27;자이&#x27; 입주민 정보 유출, 정부 직권조사</h3>
+
+<p>기업이 자체 조사를 고집했으나, 침해사고 조사 심의위원회 심의를 거쳐 직권조사를 결정한 첫 사례입니다.</p>
+<p class="sources"><a href="https://www.boannews.com/news/articleView.html?idxno=147194" rel="noopener noreferrer">보안뉴스</a></p>
+</article>
+<article class="card reveal">
+<h3>조달청, 평가위원 189명 얼굴 사진 ChatGPT로 전송</h3>
+
+<p>7~10월 AI 프로그램을 개발하는 과정에서 실제 데이터가 외부 생성형 AI로 넘어갔고, 관계기관에 신고했습니다.</p>
+<p class="sources"><a href="https://www.boannews.com/news/articleView.html?idxno=147168" rel="noopener noreferrer">보안뉴스</a></p>
+</article>
+<article class="card reveal">
+<h3>과기정통부, 국내 콜드체인 업계 보안 점검</h3>
+
+<p>유럽 슈퍼마켓 냉장설비 해킹을 계기로 CISO 간담회를 열고 긴급 보안대책을 권고했습니다.</p>
+<p class="sources"><a href="https://www.boannews.com/news/articleView.html?idxno=147186" rel="noopener noreferrer">보안뉴스</a></p>
+</article>
+<h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI</h2>
+<article class="card reveal">
+<h3>Grok으로 만든 앱 35,578개 로그인 없이 공개</h3>
+
+<p>(Claroc 조사, 37,571개 중) — 약 10%에 내부 업무·개인 데이터가 있었고, 평문 비밀번호와 환자 브리핑까지 노출됐습니다. Fortune 500 기업 6곳의 데이터도 포함됐습니다.</p>
+<p class="sources"><a href="https://thehackernews.com/2026/11/over-35000-grok-built-apps-exposed.html" rel="noopener noreferrer">The Hacker News</a></p>
+</article>
+<article class="card reveal">
+<h3>Railway, 탈취된 고객 AI 키로 약 74만 달러 무단 사용 추정</h3>
+<div class="tags"><span class="tag attack">T1552</span></div>
+<p>AI API 키 유출이 곧바로 금전 피해로 이어진 사례입니다. T1552</p>
+<p class="sources"><a href="https://www.bleepingcomputer.com/news/apple/railway-breach-leads-to-740-000-in-fraudulent-ai-charges/" rel="noopener noreferrer">BleepingComputer</a></p>
+</article>
+<article class="card reveal">
+<h3>Microsoft 연구진, 뉴런 10개 미만 수정으로 AI 에이전트 백도어 가능 입증</h3>
+
+<p>모델 가중치 공급망 검증의 필요성을 보여줍니다.</p><p>• 엔드포인트 관점에서는 위 1번의 <strong>N-able N-central(RMM)</strong>·<strong>Zoom Windows 클라이언트</strong>·<strong>Ivanti EPM</strong> 패치를 우선 적용해야 합니다.</p>
+<p class="sources"><a href="https://thehackernews.com/2026/11/microsoft-researchers-show-ai-agents.html" rel="noopener noreferrer">The Hacker News</a></p>
+</article><nav class="issue-nav"><a href="../2026-11-11/index.html">이전 · 제13호 2026-11-11</a><a href="../../archive.html">아카이브</a><a href="../2026-11-13/index.html">다음 · 제15호 2026-11-13</a></nav>
+</div>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

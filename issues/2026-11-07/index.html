@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-11-07(토) · 팀그록 보안 동향</title>
+<meta name="description" content="CISA KEV 신규] CVE-2026-19868 — SonicWall SonicOS SSLVPN Use of Single-factor Authentication Vulnerability 대체 인증 수단의 유효 자격증명으로 SAML·SAML 강제 MFA를 우회할 수 있는 인증 강제 결함(CWE-308).">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-11-07/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[팀그록-보안 동향 리포트] 2026-11-07(토) · 팀그록 보안 동향">
+<meta property="og:description" content="CISA KEV 신규] CVE-2026-19868 — SonicWall SonicOS SSLVPN Use of Single-factor Authentication Vulnerability 대체 인증 수단의 유효 자격증명으로 SAML·SAML 강제 MFA를 우회할 수 있는 인증 강제 결함(CWE-308).">
+<meta property="og:url" content="https://taemire.github.io/teamgrok-secreport/issues/2026-11-07/">
+<meta property="og:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[팀그록-보안 동향 리포트] 2026-11-07(토) · 팀그록 보안 동향">
+<meta name="twitter:description" content="CISA KEV 신규] CVE-2026-19868 — SonicWall SonicOS SSLVPN Use of Single-factor Authentication Vulnerability 대체 인증 수단의 유효 자격증명으로 SAML·SAML 강제 MFA를 우회할 수 있는 인증 강제 결함(CWE-308).">
+<meta name="twitter:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
+<div class="wrap">
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제9호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-07(토)</h1><p class="issue-meta">제9호 · 2026-11-07(토) · 읽는 시간 약 6분<br>수집 구간: 2026-11-06 07:00 ~ 2026-11-07 07:00 (KST) 전후 · 확인된 사실만 정리했습니다.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CVE-2026-19868 — SonicWall SonicOS SSLVPN Use of Single-factor Authentication Vulnerability [CISA KEV 신규] · [긴급·비KEV] · N0n 외 8건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<article class="card reveal">
+<h3>[CISA KEV 신규]</h3>
+<div class="tags"><span class="tag cve">CVE-2026-19868</span></div>
+<p><a href="https://www.cve.org/CVERecord?id=CVE-2026-19868" rel="noopener noreferrer">CVE-2026-19868</a> — SonicWall SonicOS SSLVPN Use of Single-factor Authentication Vulnerability</p><p>대체 인증 수단의 유효 자격증명으로 SAML·SAML 강제 MFA를 우회할 수 있는 인증 강제 결함(CWE-308). CISA가 2026-11-06 KEV에 등재, 연방 완화 기한 2026-11-20.</p><p>NVD CVSS 3.1: <strong>7.5 HIGH</strong> · FIRST EPSS: <strong>데이터 미제공</strong>(API 조회 시점 점수 없음)</p>
+<p class="sources">출처: <a href="https://www.cisa.gov/news-events/alerts/2026/11/06/cisa-adds-one-known-exploited-vulnerability-catalog" rel="noopener noreferrer">CISA 알림</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19868" rel="noopener noreferrer">NVD</a> · <a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0014" rel="noopener noreferrer">SonicWall SNWLID-2026-0014</a></p>
+</article>
+<article class="card reveal">
+<h3>[긴급·비KEV]</h3>
+<div class="tags"><span class="tag cve">CVE-2026-123158</span></div>
+<p><a href="https://www.cve.org/CVERecord?id=CVE-2026-123158" rel="noopener noreferrer">CVE-2026-123158</a> — OpenSSH(sshd) 비밀번호 인증 우회 (musl libc·PAM 비활성 환경)</p><p>OpenSSH 10.6p2 미만, Alpine 등 musl 기반에서 특정 계정 조건 시 256~1024자 비밀번호로 인증 우회 가능. OpenSSH 10.6p2 및 Alpine 보안 패키지 적용·sshd 재시작 권고.</p><p>NVD CVSS 3.1: <strong>8.1 HIGH</strong> · FIRST EPSS(2026-11-06): <strong>0.98%</strong> (percentile 약 62.3%)</p>
+<p class="sources">출처: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123158" rel="noopener noreferrer">NVD</a> · <a href="https://github.com/advisories/GHSA-4fcc-vm97-gx3x" rel="noopener noreferrer">GitHub Advisory</a> · <a href="https://www.openssh.org/releasenotes.html#10.6p2" rel="noopener noreferrer">OpenSSH 10.6p2 릴리즈노트</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209336" rel="noopener noreferrer">데일리시큐</a></p>
+</article>
+<h2 class="sec" id="s2"><span class="num">2</span> 침해사고</h2>
+<article class="card reveal">
+<h3>N0n</h3>
+<div class="tags"><span class="tag attack">T1486</span><span class="tag attack">T1567</span><span class="tag attack">T1530</span></div>
+<p>, 이탈리아 제약 Dompé Farmaceutici의 미국 안과사업 claims 데이터 창고 유출을 주장·게시(2026-11-06). 환자·처방·진단·플랜 차원 데이터 포함 주장. ATT&amp;CK: <strong>T1486</strong>(Data Encrypted for Impact·협박)·<strong>T1567</strong>(Exfiltration Over Web Service)·민감 저장소 접근 <strong>T1530</strong>.</p>
+<p class="sources"><a href="https://qpulse.quasarcybertech.com/news/7934/ransomware-group-n0n-claims-data-exfiltration-from-domp-farmaceutici-s-p-a" rel="noopener noreferrer">QPulse 요약</a> · <a href="https://ransomnews.com/ransomware-attacks-today/" rel="noopener noreferrer">Ransomnews(11/6 유출사이트 집계)</a></p>
+</article>
+<article class="card reveal">
+<h3>N0n</h3>
+<div class="tags"><span class="tag attack">T1195</span><span class="tag attack">T1567</span></div>
+<p>, AI·데이터 분석사 Scry Analytics 고객사 데이터(미 프라이빗뱅킹 고객·서명자 기록, 보험 법인식별 약 7,904건, 콜센터 녹취 등) 유출 주장(2026-11-06). 금융·보험 공급망 리스크. ATT&amp;CK: <strong>T1195</strong>(Supply Chain Compromise 관점)·<strong>T1567</strong>.</p>
+<p class="sources"><a href="https://qpulse.quasarcybertech.com/news/7924/ransomware-group-n0n-leaks-sensitive-client-data-stolen-from-scry-analytics" rel="noopener noreferrer">QPulse 요약</a></p>
+</article>
+<article class="card reveal">
+<h3>Anubis(Hawkmoth)</h3>
+<div class="tags"><span class="tag attack">T1068</span><span class="tag attack">T1562.001</span><span class="tag attack">T1219</span><span class="tag attack">T1136</span></div>
+<p>Symantec(Security.com) 분석: 미국 조직 대상 침입에서 신규 백도어 <em>Backdoor.Lindnor</em>, BYOVD 보안제품 무력화 도구 13개+, AnyDesk·Safe Mode 유지, 암호화 페이로드는 차단되어 암호화 실패(침입 시점은 2026-10, 분석 공개는 최근). ATT&amp;CK: <strong>T1068</strong>(Exploitation for Privilege Escalation)·<strong>T1562.001</strong>(Impair Defenses: Disable or Modify Tools)·<strong>T1219</strong>(Remote Access Software)·<strong>T1136</strong>(Create Account).</p>
+<p class="sources"><a href="https://www.security.com/threat-intelligence/lindnor-new-backdoor-anubis-ransomware" rel="noopener noreferrer">Security.com(Symantec) 분석</a></p>
+</article>
+<h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+<article class="card reveal">
+<h3>자비스(Jobis)</h3>
+
+<p>기업용 AI 세무·경리 서비스 — 운영사 세무법인 에스브이가 외부 불법 접근으로 고객 개인·급여·결제(빌링키)·공동인증서 등 유출(또는 유출 가능성)을 확인·통지(공지 기준 11/6). 2~5일 사이 접근, PG사 협의 빌링키 폐기. 삼쩜삼과는 무관하다고 밝힘.</p>
+<p class="sources"><a href="https://www.boannews.com/news/articleView.html?idxno=147080" rel="noopener noreferrer">보안뉴스</a></p>
+</article>
+<article class="card reveal">
+<h3>이토마토</h3>
+
+<p>계열사 뉴스토마토·토마토TV 로그인 취약점을 악용해 회원 DB 조회, 이름·휴대전화(아이디)·이메일·주소 등 유출. 7·9월 공격 정황, 11/3 확인·11/6 회원 통지. KISA·개인정보위 신고.</p>
+<p class="sources"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209348" rel="noopener noreferrer">데일리시큐</a></p>
+</article>
+<article class="card reveal">
+<h3>전남정보문화산업진흥원</h3>
+
+<p>11/6 홈페이지에 개인정보 유출 가능성·침해사고 안내. 더존비즈온 APO 백업서버 침해(암호화 데이터 일부 반출 정황, 키 유출은 미확인) 여파로 다수 기관 안내가 이어지는 맥락.</p>
+<p class="sources"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209350" rel="noopener noreferrer">데일리시큐(진흥원)</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209050" rel="noopener noreferrer">데일리시큐(더존 APO)</a></p>
+</article>
+<article class="card reveal">
+<h3>CWPdoor</h3>
+
+<p>Control Web Panel(cwpsrv) 변조 백도어. 특수 HTTP로 원격 명령·로그 은폐. 인터넷 노출 CWP 34만+ 관측(감염 수≠노출 수). 국내 감염은 미확인.</p>
+<p class="sources"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209337" rel="noopener noreferrer">데일리시큐</a></p>
+</article>
+<h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI</h2>
+<p class="lead">엔드포인트: Anubis의 Lindnor+BYOVD·Safe Mode AnyDesk 조합은 EDR 무력화·이중 원격접근이 랜섬웨어 표준 플레이북으로 자리 잡았음을 재확인. <a href="https://www.security.com/threat-intelligence/lindnor-new-backdoor-anubis-ransomware" rel="noopener noreferrer">Symantec 분석</a></p>
+<article class="card reveal">
+<h3>인프라/컨테이너: Alpine·musl OpenSSH 인증 우회(CVE-2026-123158)는 컨테이너·엣지 이미지 SSH 노출 점검을 요구. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123158" rel="noopener noreferrer">NVD</a></h3>
+<div class="tags"><span class="tag cve">CVE-2026-123158</span></div>
+<p>AI·에이전트 접근통제: Palo Alto Networks가 AI 에이전트 자격증명·접근통제 스타트업 Clutch Security를 약 5억 달러 규모로 인수 협의 중이라는 보도(11/5, 11/6에도 재확산). <a href="https://techcrunch.com/2026/11/05/palo-alto-networks-in-talks-to-buy-ai-agent-security-startup-clutch-for-500m/" rel="noopener noreferrer">TechCrunch</a></p>
+
+</article>
+<article class="card reveal">
+<h3>국내 AI 세무 서비스(자비스) 침해는 AI SaaS에 보관된 공동인증서·결제키의 실무 리스크를 보여줌. <a href="https://www.boannews.com/news/articleView.html?idxno=147080" rel="noopener noreferrer">보안뉴스</a></h3>
+
+
+
+</article><nav class="issue-nav"><a href="../2026-11-06/index.html">이전 · 제8호 2026-11-06</a><a href="../../archive.html">아카이브</a><a href="../2026-11-08/index.html">다음 · 제10호 2026-11-08</a></nav>
+</div>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

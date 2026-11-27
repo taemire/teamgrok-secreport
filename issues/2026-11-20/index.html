@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-11-20(금)</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="KEV 신규 0건 · VMware vCenter 제로데이(중국 연계 APT) · PHP·Drupal 치명 패치"><link rel="icon" type="image/svg+xml" href="../../favicon.svg"><link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-11-20/"><style>.js .reveal,.js .reveal.in{opacity:1!important;transform:none!important}</style>
+<style>
+:root{
+  --teal:#0F766E;--teal2:#14B8A6;--teal-ink:#115E59;--teal-soft:#F0FDFA;--teal-line:#99F6E4;
+  --ink:#1E293B;--muted:#64748B;--faint:#94A3B8;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;
+  --crit:#BE123C;--crit-bg:#FFF1F2;--warn:#B45309;--warn-bg:#FFFBEB;--ok:#0F766E;--ok-bg:#F0FDFA;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,118,110,.06);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{
+  font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.65;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  font-size:16px;
+}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:var(--teal);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline;color:var(--teal-ink)}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 16px 48px}
+.hero{
+  background:linear-gradient(160deg,#0F766E 0%,#0D9488 55%,#14B8A6 100%);
+  color:#fff;padding:28px 16px 32px;margin:0 -16px 20px;position:relative;overflow:hidden;
+}
+.hero svg.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:18px}
+.kicker{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;opacity:.9;margin-bottom:10px}
+.mark{width:22px;height:22px;flex:0 0 22px}
+h1{font-size:1.28rem;line-height:1.35;font-weight:800;letter-spacing:-.02em;word-break:keep-all}.nowrap{white-space:nowrap}
+.hero .meta{margin-top:10px;font-size:.78rem;line-height:1.55;opacity:.92;font-weight:500}
+.alert{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--crit-bg);border:1px solid #FECDD3;color:#9F1239;
+  border-radius:var(--radius);padding:12px 14px;margin:0 0 18px;box-shadow:var(--shadow);
+}
+.alert strong{display:block;font-size:.92rem}
+.alert p{font-size:.8rem;margin-top:2px;word-break:keep-all}
+.alert .dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--crit);margin-top:7px;box-shadow:0 0 0 4px rgba(190,18,60,.15)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(min-width:560px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 10px 11px;
+  text-align:center;box-shadow:var(--shadow);min-width:0;
+}
+.kpi .n{font-size:1.85rem;font-weight:800;letter-spacing:-.03em;color:var(--teal);line-height:1;font-variant-numeric:tabular-nums}
+.kpi .l{margin-top:5px;font-size:.68rem;color:var(--muted);font-weight:700;line-height:1.35;word-break:keep-all}
+.kpi.warn .n{color:var(--warn)}
+.kpi.crit .n{color:var(--crit)}
+.kpi.span2{grid-column:span 1}
+@media(max-width:559px){.kpi.span2{grid-column:span 2}}
+h2.sec{
+  display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;margin:28px 0 12px;
+  letter-spacing:-.02em;word-break:keep-all;
+}
+h2.sec .num{
+  flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:var(--teal);color:#fff;
+  font-size:.75rem;display:flex;align-items:center;justify-content:center;font-weight:800;
+}
+.chart-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:8px}
+@media(min-width:620px){.chart-grid{grid-template-columns:220px 1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 14px 12px;box-shadow:var(--shadow);min-width:0;
+}
+.card h3{font-size:.78rem;font-weight:800;color:var(--teal-ink);letter-spacing:.04em;margin-bottom:10px;text-transform:uppercase}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:grid;grid-template-columns:max-content minmax(0,1fr) 1.6em;align-items:center;gap:8px;font-size:.72rem}
+.bar-row .lab{color:var(--muted);font-weight:700;white-space:nowrap;overflow:visible;font-size:.68rem}
+.bar-row .track{height:8px;background:#E2E8F0;border-radius:99px;overflow:hidden;min-width:0}
+.bar-row .fill{display:block;height:8px;border-radius:99px;background:#0F766E;width:var(--w,0%);transform-origin:left center}
+.bar-row .v{font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.cvss-list{display:flex;flex-direction:column;gap:9px}
+.cvss-item{min-width:0}
+.cvss-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.75rem;margin-bottom:4px}
+.cvss-top .cve{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cvss-top .sc{font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.cvss-track{height:8px;background:#F1F5F9;border-radius:99px;overflow:hidden}
+.cvss-fill{display:block;height:8px;border-radius:99px;width:var(--w,0%);background:#BE123C;transform-origin:left center}
+.cvss-fill.v95{background:#C2410C}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.chip{display:inline-block;font-size:.62rem;font-weight:700;padding:2px 6px;border-radius:99px;background:#F1F5F9;color:var(--muted);letter-spacing:.01em;line-height:1.4}
+.chip.kev{background:#FFF1F2;color:var(--crit)}
+.chip.exploit{background:#FFF7ED;color:#C2410C}
+.chip.cvss{background:#F0FDFA;color:var(--teal-ink)}
+.chip.epss{background:#ECFEFF;color:#0E7490}
+.chip.att{background:#F1F5F9;color:#334155;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.6rem}
+.chip.due{background:#FFF1F2;color:var(--crit)}
+.chip.na{background:#F8FAFC;color:var(--faint)}
+.tops{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
+.top{
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);
+  border-radius:10px;padding:10px 12px;box-shadow:var(--shadow);min-width:0;
+}
+.top.urgent{border-left-color:var(--crit)}
+.top .t{font-size:.88rem;font-weight:800;word-break:keep-all;line-height:1.4}
+.top .s{font-size:.75rem;color:var(--muted);margin-top:3px;word-break:keep-all}
+.item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;
+  box-shadow:var(--shadow);min-width:0;overflow:hidden;
+}
+.item>summary{
+  list-style:none;cursor:pointer;padding:12px 36px 12px 14px;position:relative;
+  font-weight:700;font-size:.9rem;line-height:1.4;word-break:keep-all;
+}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary::after{
+  content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;margin-top:-5px;
+  border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);
+  transform:rotate(45deg);transition:transform .2s ease;
+}
+.item[open]>summary::after{transform:rotate(225deg);margin-top:-2px}
+.item .sum-meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.item .body{padding:0 14px 14px;font-size:.84rem;color:#334155;border-top:1px solid #F1F5F9;padding-top:10px;word-break:keep-all}
+.item .body p+p{margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:.78rem}
+.links a{background:var(--teal-soft);padding:3px 8px;border-radius:6px;font-weight:700}
+.note{font-size:.78rem;color:var(--muted);margin-top:6px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+nav.toc a{
+  font-size:.72rem;font-weight:700;background:#fff;border:1px solid var(--line);
+  padding:5px 9px;border-radius:99px;color:var(--teal-ink);box-shadow:0 1px 1px rgba(15,23,42,.04);
+}
+.foot{margin-top:28px;padding:16px 0 8px;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted);word-break:keep-all}
+/* motion */
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .bar-row .fill,.js .cvss-fill{animation:grow .9s ease both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(190,18,60,.15)}50%{box-shadow:0 0 0 7px rgba(190,18,60,.08)}}
+.alert .dot{animation:pulse 1.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.js .reveal,.js .reveal.in{opacity:1;transform:none;transition:none}
+  .bar-row .fill,.cvss-fill{animation:none;transform:none}
+  .alert .dot{animation:none}
+  .item>summary::after{transition:none}
+}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body><nav aria-label="사이트" style="max-width:720px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700;background:#F8FAFC"><a href="../../index.html" style="color:#0F766E">← 팀그록 보안 동향 홈</a><a href="../../archive.html" style="color:#0F766E">아카이브·검색</a></nav>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      팀그록 · DAILY BRIEFING · 제22호
+    </div>
+    <h1>[팀그록-보안 동향 리포트]<br><span class="nowrap">2026-11-20(금)</span></h1>
+    <p class="meta">기준: 2026-11-19 07:00 ~ 2026-11-20 07:00 KST<br>점수는 CVSS(괄호 안은 점수 제공 주체) / FIRST EPSS 2026-11-19 산출값(백분위)</p>
+    <svg class="wave" viewBox="0 0 720 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q180 18 360 8 T720 10 V18 H0Z" fill="#F8FAFC"/></svg>
+  </header>
+
+  <div class="alert reveal" role="status">
+    <span class="dot" aria-hidden="true"></span>
+    <div>
+      <strong>KEV 신규 0건 · VMware vCenter 제로데이(중국 연계 APT) · PHP·Drupal 치명 패치</strong>
+      <p>지난 24시간 CISA KEV 신규 등재는 없었습니다. 대신 Mandiant가 패치 전 두 달 넘게 악용된 vCenter 인증 우회(9.8)를 공개했고, Cisco Expressway는 PoC 공개 직후 악용됐습니다. PHP 7건·Drupal 설치 프로그램 결함이 패치됐고, 국내는 노란우산 36만 건 유출과 다우오피스 업데이트 경로 악용이 핵심입니다.</p>
+      <div class="links"><a href="https://www.securityweek.com/newly-patched-vmware-vcenter-flaw-exploited-as-zero-day-by-chinese-apt/">SecurityWeek(제로데이 악용)</a><a href="https://www.securityweek.com/hackers-exploit-cisco-expressway-vulnerability-soon-after-poc-release/">SecurityWeek</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=209624">데일리시큐(노란우산)</a></div>
+    </div>
+  </div>
+
+  <section class="kpis" aria-label="핵심 지표">
+    <div class="kpi reveal"><div class="n" data-count="0">0</div><div class="l">KEV 신규</div></div>
+    <div class="kpi warn reveal"><div class="n" data-count="6">6</div><div class="l">취약점</div></div>
+    <div class="kpi crit reveal"><div class="n" data-count="4">4</div><div class="l">침해사고</div></div>
+    <div class="kpi reveal"><div class="n" data-count="4">4</div><div class="l">국내 소식</div></div>
+    <div class="kpi span2 reveal"><div class="n" data-count="4">4</div><div class="l">엔드포인트·AI</div></div>
+  </section>
+
+  <div class="chart-grid">
+    <div class="card reveal">
+      <h3>항목 구성</h3>
+      <div class="bars" aria-hidden="true">
+        <div class="bar-row"><span class="lab">KEV 신규</span><span class="track"><span class="fill" style="--w:0%;width:0%"></span></span><span class="v">0</span></div><div class="bar-row"><span class="lab">취약점</span><span class="track"><span class="fill" style="--w:100%;width:100%"></span></span><span class="v">6</span></div><div class="bar-row"><span class="lab">침해사고</span><span class="track"><span class="fill" style="--w:67%;width:67%"></span></span><span class="v">4</span></div><div class="bar-row"><span class="lab">국내 소식</span><span class="track"><span class="fill" style="--w:67%;width:67%"></span></span><span class="v">4</span></div><div class="bar-row"><span class="lab">엔드포인트·AI</span><span class="track"><span class="fill" style="--w:67%;width:67%"></span></span><span class="v">4</span></div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <h3>주요 CVE · CVSS</h3>
+      <div class="cvss-list">
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-123890 VMware vCenter</span><span class="sc">9.8</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:98%;width:98%"></span></div>
+          <div class="tags"><span class="chip exploit">제로데이 악용</span><span class="chip cvss">CVSS 3.1 9.8 (VMware)</span><span class="chip na">EPSS 미산출</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-76466 Cisco Expressway</span><span class="sc">9.8</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:98%;width:98%"></span></div>
+          <div class="tags"><span class="chip exploit">실제 악용</span><span class="chip cvss">CVSS 3.1 9.8 (Cisco)</span><span class="chip epss">EPSS 0.0042 (백분위 37%)</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-114202 ASUS CCE</span><span class="sc">10.0</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:100%;width:100%"></span></div>
+          <div class="tags"><span class="chip cvss">CVSS 4.0 10.0 (CNA)</span><span class="chip epss">EPSS 0.0038 (백분위 32%)</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-76536 Splunk</span><span class="sc">9.4</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:94%;width:94%"></span></div>
+          <div class="tags"><span class="chip cvss">CVSS 3.1 9.4 (CNA)</span><span class="chip na">EPSS 미산출</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-115560 PHP</span><span class="sc">9.2</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:92%;width:92%"></span></div>
+          <div class="tags"><span class="chip cvss">CVSS 4.0 9.2 (PHP)</span><span class="chip na">EPSS 미산출</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a></nav>
+
+  <h2 class="sec" id="s1"><span class="num">1</span> 취약점 (KEV·긴급)</h2>
+  <details class="item reveal" open>
+    <summary>VMware vCenter CVE-2026-123890 — 패치 전 두 달 넘게 중국 연계 APT가 제로데이로 악용(KEV 미등재)
+      <div class="sum-meta"><span class="chip exploit">실제 악용(제로데이)</span><span class="chip cvss">CVSS 3.1 9.8 (VMware)</span><span class="chip na">NVD 분석 대기</span><span class="chip na">EPSS 미산출</span><span class="chip att">T1190</span><span class="chip att">T1606.002</span><span class="chip att">T1136</span><span class="chip att">T1552</span></div>
+    </summary>
+    <div class="body">
+      <p>Broadcom은 11/19 VMware Directory Service의 인증 우회 결함을 고쳤습니다. 네트워크로 닿을 수만 있으면 로그인 없이 administrator@vsphere.local 권한 세션을 얻습니다. vCenter 8.0·9.0·9.1과 VCF·vSphere Foundation 포함 빌드가 영향받고, 우회책은 없습니다. 수정 버전은 9.1.1.0200, 9.0.2.0200, 8.0 U3m입니다.</p>
+      <p>Mandiant(GTIG)에 따르면 ARMORY CASTLE(옛 UNC5221)은 BeyondTrust 제로데이(CVE-2026-102764)로 들어와 9월 초 BONESAW 도구로 이 결함을 악용해 LMDB를 빼내고 SAML 서명 정보로 SSO 관리자 계정을 만든 뒤 SAML 토큰을 위조했습니다. Broadcom 권고문에는 악용 언급이 없지만, Mandiant는 패치와 함께 침해 흔적 점검을 권고했습니다. 지원 종료된 7.0에는 공개 패치가 없습니다.</p>
+      <div class="links"><a href="https://www.securityweek.com/newly-patched-vmware-vcenter-flaw-exploited-as-zero-day-by-chinese-apt/">SecurityWeek(제로데이 악용)</a><a href="https://cloud.google.com/blog/topics/threat-intelligence/armory-castle-exploits-vsphere">Google GTIG·Mandiant</a><a href="https://github.com/vmware/vcf-security-and-compliance-guidelines/blob/main/security-advisories/vmsa-2026-0009/README.md">VMware 권고문(VMSA-2026-0009)</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123890">NVD CVE-2026-123890</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>PHP 치명적 취약점 7건 패치 — 세션·FastCGI 요청 스머글링 경로로 원격 코드 실행 가능
+      <div class="sum-meta"><span class="chip cvss">CVSS 4.0 9.2 (PHP)</span><span class="chip na">NVD 분석 대기</span><span class="chip na">EPSS 미산출</span><span class="chip att">T1190</span></div>
+    </summary>
+    <div class="body">
+      <p>PHP 재단이 사전 예고대로 11/19 지원 중인 전 버전에 영향을 주는 치명적 결함 7건(모두 CVSS 4.0 9.2)을 고쳤습니다. 대부분 기본값이 아닌 설정이나 흔치 않은 구성이 조건입니다. 예를 들어 CVE-2026-129289는 nginx fastcgi_keep_conn on, Apache mod_proxy_fcgi enablereuse=on처럼 백엔드 연결을 재사용하는 앞단에서 PHP 코드 실행으로 이어질 수 있습니다.</p>
+      <p>수정 버전은 8.2.36, 8.3.37, 8.4.28, 8.5.13, 8.6.0이며, KISA 보호나라도 11/19 업데이트를 권고했습니다.</p>
+      <div class="links"><a href="https://thehackernews.com/2026/11/php-fixes-7-critical-flaws-including.html">The Hacker News</a><a href="https://www.bleepingcomputer.com/news/security/php-security-updates-fix-18-flaws-including-critical-rce-bugs/">BleepingComputer</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115560">NVD CVE-2026-115560</a><a href="https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&amp;menuNo=205020&amp;nttId=72318">KISA 보호나라 권고</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>Drupal core 설치 프로그램 CVE-2026-132165 — 로그인 없이 사이트 재설치·장악 가능, PoC 존재
+      <div class="sum-meta"><span class="chip cvss">Drupal 위험도 18/25(치명)</span><span class="chip na">NVD·CVE.org 미게시</span><span class="chip na">EPSS 미산출</span><span class="chip att">T1190</span></div>
+    </summary>
+    <div class="body">
+      <p>모든 Drupal에 남아 있는 /core/install.php로 특정 조건에서 사이트를 다시 설치해 장악하거나 코드를 실행할 수 있습니다. 악용 보고는 없고 PoC는 존재합니다. 10.6.22, 11.3.22, 11.4.13으로 올리고, 업데이트 뒤에도 install.php 접근을 막으라고 권고합니다.</p>
+      <p>Anthropic OSS Scanner가 찾은 결함입니다. Drupal 보안팀은 AI 도구발 제보 급증으로 2027년부터 코어 마이너 버전 보안 지원을 12개월에서 8개월로 줄인다고 밝혔습니다. 보고 사이트의 약 29%가 지원 종료 브랜치입니다.</p>
+      <div class="links"><a href="https://www.drupal.org/sa-core-2026-017">Drupal SA-CORE-2026-017</a><a href="https://thehackernews.com/2026/11/drupal-patches-critical-installer-flaw.html">The Hacker News</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>Cisco Expressway CVE-2026-76466 — PoC 공개 직후 러시아 조직 침해, AI 보조 스크립트로 내부 확산 준비
+      <div class="sum-meta"><span class="chip exploit">실제 악용</span><span class="chip cvss">CVSS 3.1 9.8 (Cisco)</span><span class="chip na">NVD 분석 대기</span><span class="chip epss">EPSS 0.0042 (백분위 37%)</span><span class="chip att">T1190</span><span class="chip att">T1046</span><span class="chip att">T1021.006</span></div>
+    </summary>
+    <div class="body">
+      <p>클러스터로 구성된 Expressway Core·Edge에서 인증 없이 root 명령을 실행하는 결함입니다(10/21 공개, X15.5.20에서 수정, 우회책 없음). F6에 따르면 공격자는 인터넷에 노출된 X15.5.3 장비 2대를 뚫고 내부망 클러스터 노드로 옮겨갔습니다.</p>
+      <p>이어 네트워크 스캔, SMB 자원 탐색, SQL Server·WinRM 접근, GitLab 저장소 검색용 Python 스크립트를 준비했고, 코드 주석으로 보아 AI 어시스턴트를 쓴 것으로 보입니다. Cisco 권고문은 아직 악용 사실을 반영하지 않았습니다.</p>
+      <div class="links"><a href="https://www.securityweek.com/hackers-exploit-cisco-expressway-vulnerability-soon-after-poc-release/">SecurityWeek</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-76466">NVD CVE-2026-76466</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>Splunk Enterprise·ES·SOAR 약 140건 패치 — 비어 있는 클러스터 공유 비밀로 인증 우회(CVE-2026-76536)
+      <div class="sum-meta"><span class="chip cvss">CVSS 3.1 9.4 (Cisco/Splunk)</span><span class="chip na">NVD 미분석</span><span class="chip na">EPSS 미산출</span><span class="chip att">T1190</span></div>
+    </summary>
+    <div class="body">
+      <p>Enterprise 38건(치명 2), Enterprise Security 42건(ess_admin 권한 RCE 1건 치명), SOAR 59건(인증 필요 RCE 2건 치명)입니다. 악용 보고는 없습니다.</p>
+      <p>Enterprise는 10.6.1, 10.4.5, 10.2.9, 10.0.12, 9.4.17, ES는 8.7.0, SOAR는 8.8.0으로 올리세요. 관제(SIEM) 자체가 공격면이 되는 만큼 클러스터 공유 비밀 설정부터 확인하세요.</p>
+      <div class="links"><a href="https://www.securityweek.com/splunk-patches-nearly-140-flaws-across-three-core-products/">SecurityWeek</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-76536">NVD CVE-2026-76536</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>Java4Shell CVE-2026-114938 후속 — 인터넷 대상 탐색·악용 시도 시작(성공 침해는 미확인)
+      <div class="sum-meta"><span class="chip cvss">CVSS 3.1 8.1 (Oracle)</span><span class="chip epss">EPSS 0.0075 (백분위 56%)</span><span class="chip att">T1190</span><span class="chip att">T1595.002</span></div>
+    </summary>
+    <div class="body">
+      <p>GreyNoise는 11/19 새벽까지 IP 5개에서 Java4Shell 형태 요청 150여 건을 관측했고, watchTowr는 「java4shell-recon」 User-Agent와 블라인드 악용 시도를 봤습니다. Cloudflare는 같은 IP가 ARTEX와 Java4Shell 활동에 함께 쓰인 사례를 처음 확인했습니다.</p>
+      <p>CrowdStrike는 영향 Java 버전, AVX-512 VBMI 지원 x86-64, 외부 Base64 입력 처리라는 세 조건이 모두 맞는 시스템부터, 특히 인터넷 노출 서비스부터 즉시 패치하라고 권고했습니다.</p>
+      <div class="links"><a href="https://www.securityweek.com/java4shell-exploitation-attempts-begin-as-vendors-rush-out-advisories/">SecurityWeek(악용 시도)</a><a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-helps-protect-against-java4shell-cve-2026-114938/">CrowdStrike 블로그</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s2"><span class="num">2</span> 침해사고·랜섬웨어·데이터 유출</h2>
+  <details class="item reveal" open>
+    <summary>EU 집행위원회, AI 해킹 도구 사용한 사이버 공격 확인 — 인사·급여 시스템 10일 이상 중단
+      <div class="sum-meta"><span class="chip ">공공</span><span class="chip ">AI 공격</span><span class="chip att">T1190 (추정)</span></div>
+    </summary>
+    <div class="body">
+      <p>집행위 대변인은 10/22 첫 징후를 탐지한 「AI 기반 사이버 캠페인」이라고 밝혔습니다. POLITICO 보도에 따르면 CERT-EU는 공격자가 오픈소스 AI 해킹 플랫폼 ARTEX를 썼다고 판단했습니다. 급여·휴가·의료비 환급·번역 서비스가 10일 넘게 영향을 받았습니다.</p>
+      <p>광범위한 직원 데이터 유출 증거와 금전 요구는 확인되지 않았고 조사는 진행 중입니다. ATT&amp;CK는 ARTEX가 취약점 탐색·악용을 자동화한다는 보도에 따른 추정 매핑입니다.</p>
+      <div class="links"><a href="https://therecord.media/european-commission-confirms-cyberattack-using-ai">The Record</a><a href="https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/">Unit 42(ARTEX 분석)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>N-able Mail Assure·SpamExperts 클라우드 서버 침해 — 3개 권역 관리 포털·API 중단
+      <div class="sum-meta"><span class="chip ">보안 SaaS</span><span class="chip ">ATT&amp;CK: 침입 경로 미공개</span></div>
+    </summary>
+    <div class="body">
+      <p>11/16 장애로 시작된 조사에서 보안 사고로 확인됐습니다. 미주·APAC·유럽의 관리 포털, API, 격리함, 로그가 오프라인이고 메일 필터링 자체는 동작합니다.</p>
+      <p>N-able은 현재까지 고객 데이터·메일함 접근 증거는 없다고 밝혔습니다. N-central 취약점(Able2Shell 등)과는 무관하다고 했습니다.</p>
+      <div class="links"><a href="https://thehackernews.com/2026/11/n-able-confirms-hackers-accessed-cloud.html">The Hacker News</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>런던교통공사(TfL) 오이스터 포토카드 고객 약 26.5만 명 정보 노출
+      <div class="sum-meta"><span class="chip ">교통</span><span class="chip ">ATT&amp;CK: 침입 경로 미공개</span></div>
+    </summary>
+    <div class="body">
+      <p>11/16 TfL 메일 시스템에서 계정 생성을 요구하는 메일이 고객에게 발송되면서 침해가 드러났습니다. 이름·전화번호·이메일·주소·생년월일과 보안 질문·답변이 노출됐을 수 있습니다.</p>
+      <p>비밀번호·결제정보·이동 기록은 영향이 없다고 밝혔고, 오이스터 포토카드 사이트를 내렸습니다. 보안 질문·답변 유출은 다른 서비스 계정 복구 악용 위험이 있습니다.</p>
+      <div class="links"><a href="https://www.bleepingcomputer.com/news/security/transport-for-london-breach-exposes-265-000-oyster-card-users-data/">BleepingComputer</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>Gentlemen 랜섬웨어, NVIDIA를 피해자로 게시 — NVIDIA는 「협력사 사고 조사, 자사 시스템 영향 없음」
+      <div class="sum-meta"><span class="chip ">랜섬웨어</span><span class="chip att">T1078</span><span class="chip att">T1486</span><span class="chip att">T1657</span></div>
+    </summary>
+    <div class="body">
+      <p>유출 사이트 게시물에는 탈취 정보 설명이 없고, 게시만으로는 침해나 데이터 탈취가 확인된 것은 아닙니다. NVIDIA는 제3자 협력사 사고 가능성을 조사 중이라고 밝혔습니다.</p>
+      <p>Gentlemen(Microsoft 명명 Storm-2697)은 이중 갈취 조직으로 피해 목록이 1,100곳을 넘었습니다. Sophos는 탈취한 계정과 정상 관리 도구를 쓰고, 한 사례에서는 첫 침투 활동 뒤 24시간 안에 암호화했다고 분석했습니다.</p>
+      <div class="links"><a href="https://www.securityweek.com/nvidia-responds-to-gentlemen-ransomware-claim/">SecurityWeek</a><a href="https://www.bleepingcomputer.com/news/security/nvidia-investigating-gentlemen-ransomware-breach-claims/">BleepingComputer</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+  <details class="item reveal" open>
+    <summary>노란우산(중기중앙회) 개인정보 36만여 건 유출 확인 — 계좌번호·공제 납부 내역까지
+      <div class="sum-meta"><span class="chip ">금융·공제</span><span class="chip ">2차 금융사기 주의</span></div>
+    </summary>
+    <div class="body">
+      <p>11/10 외부 비인가자가 홈페이지에 비정상 접근해 고객·계약정보 36만여 건을 조회했습니다. 이름, 주민번호 앞 6자리, 연락처·주소, 사업장 정보, 월부금·납부 내역, 이체은행·계좌번호가 포함됐습니다(주민번호 뒷자리는 암호화).</p>
+      <p>공격 IP 차단과 조회 화면 접근통제를 강화하고 개인정보위·KISA에 신고했습니다. 실제 계약정보를 들먹이는 계좌 변경·환급 사칭 문자에 주의해야 합니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209624">데일리시큐(노란우산)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>다우오피스 PC메신저 업데이트 경로 악용 — 기업 이용자 PC에 악성코드 설치
+      <div class="sum-meta"><span class="chip ">공급망</span><span class="chip att">T1195.002</span></div>
+    </summary>
+    <div class="body">
+      <p>11/15 16:45~11/16 09:25 윈도우용 PC메신저 자동 업데이트로 일부 이용자 PC에 악성 파일이 설치됐습니다. 회사는 침해 여부 조회 기능과 조치 방법을 안내했습니다.</p>
+      <p>피해 규모와 배포 체계 침입 경로는 공개되지 않았습니다. 해당 기간 사용 단말의 악성 파일, 비정상 외부 통신, 계정정보 탈취 흔적을 우선 점검하세요.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209628">데일리시큐(다우오피스)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>포항공대 1만9,978건·배재대 학생·교직원 정보 유출 — 대학 포털·LMS 연쇄 해킹
+      <div class="sum-meta"><span class="chip ">교육</span><span class="chip att">T1190</span><span class="chip att">T1496</span></div>
+    </summary>
+    <div class="body">
+      <p>포항공대는 11/13 연구장비지원포털·IT서비스포털 취약점으로 관리자 권한을 뺏겨 통합계정 ID·암호화된 비밀번호 등이 유출됐습니다. 연구실 GPU 서버의 불법 채굴 프로그램 신고가 조사의 시작이었고, 두 사건이 같은 공격자인지는 미확인입니다. 전체 사용자 비밀번호를 강제 변경했습니다.</p>
+      <p>배재대는 11/16 LMS와 연계 학사시스템이 해킹돼 학번·사번·이름·이메일과 암호화된 비밀번호 등 계정 정보가 유출됐다고 11/18 공지했습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209629">데일리시큐(포항공대)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=209626">데일리시큐(배재대)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>KISA 보호나라, PHP 보안 업데이트 권고(11/19)
+      <div class="sum-meta"><span class="chip ">KISA</span><span class="chip ">권고</span></div>
+    </summary>
+    <div class="body">
+      <p>PHP 치명적 취약점(CVE-2026-115560, CVE-2026-126714, CVE-2026-129182, CVE-2026-129289, CVE-2026-129474 등)에 대해 최신 버전 업데이트를 권고했습니다. 같은 날 F5 제품 보안 업데이트 권고도 게시했습니다.</p>
+      <div class="links"><a href="https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&amp;menuNo=205020&amp;nttId=72318">KISA 보호나라 권고</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI 보안</h2>
+  <details class="item reveal" open>
+    <summary>ASUS Control Center Express CVE-2026-114202(CVSS 4.0 10.0) — 하드코딩 키로 인증 토큰 위조, PC 관리 콘솔 장악
+      <div class="sum-meta"><span class="chip ">엔드포인트 관리</span><span class="chip cvss">CVSS 4.0 10.0 (CNA)</span><span class="chip na">NVD 분석 대기</span><span class="chip epss">EPSS 0.0038 (백분위 32%)</span><span class="chip att">T1606</span><span class="chip att">T1072</span></div>
+    </summary>
+    <div class="body">
+      <p>로그인 없이 관리자 토큰을 위조할 수 있는 결함과 함께 세션 토큰 위조(CVE-2026-114204), 저권한 사용자의 관리자 계정 생성(CVE-2026-114205)까지 치명적 3건을 고쳤습니다. 이 콘솔은 기업 PC 원격 관리용으로 장악 시 관리 대상 PC까지 위험합니다.</p>
+      <p>v1.7.29를 설치한 뒤 Client Agent Updater로 관리 대상 PC의 에이전트도 업데이트하세요. ASUS는 Control Center Enterprise(CVE-2026-126574)와 Armoury Crate도 함께 패치했습니다.</p>
+      <div class="links"><a href="https://www.bleepingcomputer.com/news/security/asus-warns-of-critical-hard-coded-key-flaw-in-control-center-express/">BleepingComputer</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-114202">CVE.org CVE-2026-114202</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>DB 저권한 계정으로 서버 코드 실행 — PostgreSQL·MySQL·ClickHouse PoC, Oracle은 로그인 없이
+      <div class="sum-meta"><span class="chip ">DB 보안</span><span class="chip cvss">CVSS 3.1 8.8 (CNA, PostgreSQL)</span><span class="chip epss">EPSS 0.0059 (백분위 49%)</span><span class="chip att">T1210</span><span class="chip att">T1068</span></div>
+    </summary>
+    <div class="body">
+      <p>Depthfirst 연구원은 테이블을 읽을 권한도 없는 계정이 임시 객체 생성 같은 흔한 권한만으로 엔진의 메모리 손상 버그에 닿아 DB 서버에서 코드를 실행하는 PoC를 공개했습니다. PostgreSQL CVE-2026-116331은 지난주 수정됐습니다.</p>
+      <p>5건 모두 벤더 수정이 나왔고 실제 공격은 보고되지 않았습니다. 「SQL 권한 최소화」만으로는 엔진 버그를 막지 못하므로 DB 엔진 패치 주기를 점검하세요.</p>
+      <div class="links"><a href="https://thehackernews.com/2026/11/researcher-demonstrates-database-rce.html">The Hacker News</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-116331">NVD CVE-2026-116331</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>Microsoft Edge 「Lockdown Mode」 시험 — 고위험 사용자용 WebGL·WebGPU 차단
+      <div class="sum-meta"><span class="chip ">엔드포인트</span><span class="chip ">브라우저</span></div>
+    </summary>
+    <div class="body">
+      <p>JIT를 끄는 강화 보안 모드를 확장해 WebGL·WebGL2·WebGPU API까지 끕니다. 기자·임원·보안 연구자·관리자처럼 표적 공격 위험이 큰 사용자를 겨냥하며, 현재 Canary 채널에서 시험 중입니다.</p>
+      <div class="links"><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-tests-new-edge-lockdown-mode-that-disables-gpu-apis/">BleepingComputer</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>OpenAI GPT-6.2 Astra·Sol 「사이버 Critical 등급」 — 영국 AISI는 출시 전 버전의 탈옥 내성 후퇴 지적
+      <div class="sum-meta"><span class="chip ">AI 보안</span><span class="chip ">LLM</span></div>
+    </summary>
+    <div class="body">
+      <p>OpenAI는 두 모델이 취약점 탐색·악용과 패치 능력이 크게 늘어 Preparedness Framework의 사이버 Critical 기준을 충족한다고 밝혔습니다. 영국 AI 보안연구소(AISI)는 출시 전 버전 2개에 범용 탈옥을 GPT-6 Astra 대비 절반의 쿼리로 만들었고, OpenAI는 이를 수정했다고 밝혔습니다.</p>
+      <p>Google도 취약점 발견·검증·패치 성능을 내세운 Gemini 4 Neon for cyber를 신뢰 방어자 대상으로 배포한다고 밝혔습니다.</p>
+      <div class="links"><a href="https://thehackernews.com/2026/11/threatsday-gpt-62-jailbreak-flaws.html">The Hacker News(ThreatsDay)</a></div>
+    </div>
+  </details>
+
+  <footer class="foot">
+    [팀그록-보안 동향 리포트] 2026-11-20(금) · 기준 2026-11-19 07:00 ~ 2026-11-20 07:00 KST<br>
+    KEV는 CISA 카탈로그 2026.11.18판(11/19 04:17 KST 공개, 11/20 발송 전 재확인) 기준이며 기간 내 신규 등재는 없습니다. CVSS는 NVD에 게시된 CNA·벤더 점수(괄호 안은 제공 주체, NVD 자체 점수는 아직 없음)이고, EPSS는 FIRST 2026-11-19 산출값(괄호는 백분위)이며 신규 CVE는 아직 산출되지 않았습니다. ATT&amp;CK 기법 ID는 보도된 공격 경로를 기준으로 매핑했습니다. 출처 링크는 발송 전에 열리는지 확인했습니다.
+  </footer>
+</div>
+<script>document.documentElement.classList.add("js");</script><script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = document.querySelectorAll('.reveal');
+  function revealAll(){
+    for (var i=0;i<nodes.length;i++) nodes[i].classList.add('in');
+  }
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.08, rootMargin:'0px 0px -12px 0px'});
+    for (var j=0;j<nodes.length;j++) io.observe(nodes[j]);
+    setTimeout(revealAll, 1500);
+  }
+  /* KPI: final values stay in HTML for JS-off. Animate only when motion is allowed, starting at 0. */
+  if (reduce) return;
+  var nums = document.querySelectorAll('[data-count]');
+  nums.forEach(function(el){
+    var end = parseInt(el.getAttribute('data-count'),10);
+    if (!end) return;
+    el.textContent = '0';
+    var t0 = null, dur = 700;
+    function tick(t){
+      if (t0===null) t0=t;
+      var p = Math.min(1,(t-t0)/dur);
+      var ease = 1-Math.pow(1-p,3);
+      el.textContent = String(Math.round(end*ease));
+      if (p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+})();
+</script>
+<nav aria-label="호 이동" style="max-width:720px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700;background:#F8FAFC;justify-content:space-between"><a href="../2026-11-19/index.html" style="color:#0F766E">← 이전 · 제21호 2026-11-19</a><a href="../../archive.html" style="color:#0F766E">아카이브</a><a href="../2026-11-21/index.html" style="color:#0F766E">다음 · 제23호 2026-11-21 →</a></nav></body>
+</html>

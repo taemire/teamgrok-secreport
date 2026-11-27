@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-11-13(금) · 팀그록 보안 동향</title>
+<meta name="description" content="CISA KEV 신규 등재: 지난 24시간 없음 (최신 카탈로그 갱신 11/11 04:03 KST). Barracuda ESG 2건(CVE-2026-116606·CVE-2026-111560)의 KEV 조치기한이 오늘(11/13)이니 확인하시기 바랍니다.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-11-13/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[팀그록-보안 동향 리포트] 2026-11-13(금) · 팀그록 보안 동향">
+<meta property="og:description" content="CISA KEV 신규 등재: 지난 24시간 없음 (최신 카탈로그 갱신 11/11 04:03 KST). Barracuda ESG 2건(CVE-2026-116606·CVE-2026-111560)의 KEV 조치기한이 오늘(11/13)이니 확인하시기 바랍니다.">
+<meta property="og:url" content="https://taemire.github.io/teamgrok-secreport/issues/2026-11-13/">
+<meta property="og:image" content="https://taemire.github.io/teamgrok-secreport/issues/2026-11-13/summary.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[팀그록-보안 동향 리포트] 2026-11-13(금) · 팀그록 보안 동향">
+<meta name="twitter:description" content="CISA KEV 신규 등재: 지난 24시간 없음 (최신 카탈로그 갱신 11/11 04:03 KST). Barracuda ESG 2건(CVE-2026-116606·CVE-2026-111560)의 KEV 조치기한이 오늘(11/13)이니 확인하시기 바랍니다.">
+<meta name="twitter:image" content="https://taemire.github.io/teamgrok-secreport/issues/2026-11-13/summary.png">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
+<div class="wrap">
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제15호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-13(금)</h1><p class="issue-meta">제15호 · 2026-11-13(금) · 읽는 시간 약 12분<br>기준: 2026-11-12 07:00 ~ 2026-11-13 07:00 KST · 점수는 NVD 게시 CVSS(괄호 안은 점수 제공 주체) / FIRST EPSS(백분위)</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CISA KEV 신규 등재: 지난 24시간 없음 (최신 카탈로그 갱신 11/11 04:03 KST). Barracuda ESG 2건(CVE-2026-116606·CVE-2026-111560)의 KEV 조치기한이 오늘(11/13)이니 확인하시기 바랍니다. N-able N-central &quot;4EverAble2Shell&quot; 제로데이, PoC 공개 몇 시간 만에 실제 악용 · Windows &quot;SignDrop&quot; 제로데이 PoC 공개(CVE 미할당이라 CVSS/EPSS 없음) · Apache HTTP Server mod_http2 RCE CVE-2026-119618 외 20건</p></aside><figure class="hero-fig reveal"><img src="summary.png" alt="CISA KEV 신규 등재: 지난 24시간 없음 (최신 카탈로그 갱신 11/11 04:03 KST). Barracuda ESG 2건(CVE-2026-116606·CVE-2026-111560)의 KEV 조치기한이 오늘(11/13)이니 확인하시기 바랍니다."><figcaption>2026-11-13 요약 인포그래픽</figcaption></figure><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="lead"><strong>CISA KEV 신규 등재: 지난 24시간 없음</strong> (최신 카탈로그 갱신 11/11 04:03 KST). <strong>Barracuda ESG 2건(CVE-2026-116606·CVE-2026-111560)의 KEV 조치기한이 오늘(11/13)</strong>이니 확인하시기 바랍니다.</p>
+<p class="lead"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA KEV</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-116606" rel="noopener noreferrer">NVD-116606</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-111560" rel="noopener noreferrer">NVD-111560</a></p>
+<p class="lead"><strong>KEV 외 긴급 (우선순위순)</strong></p>
+<article class="card reveal">
+<h3>N-able N-central &quot;4EverAble2Shell&quot; 제로데이, PoC 공개 몇 시간 만에 실제 악용</h3>
+<div class="tags"><span class="tag cve">CVE-2026-90436</span><span class="tag attack">T1190</span><span class="tag attack">T1068</span><span class="tag attack">T1496</span></div>
+<p>구성 요소인 Apache Axis 역직렬화 취약점 <strong>CVE-2026-90436</strong>은 CVSS 3.1 9.8(CNA, NVD 분석 대기)이고 EPSS 0.0113(68%)입니다. 연구자 Sean Bales가 11/10 배포된 핫픽스(2026.4.1.26 HF2) 기준으로 동작하는 PoC 2종(4EverAble2Shell: 비인증 root RCE, Legacy API 활성화가 필요 / Agent2Shell: Windows 에이전트 SYSTEM 실행)을 공개했습니다. 이후 최소 21개 시스템이 침해됐고, 그중 19개는 최신 보안 업데이트를 적용한 상태였습니다. 공격자는 침해한 시스템에 코인 채굴기를 설치했습니다. 따라서 패치만으로는 부족하며, Legacy API를 끄고 외부 노출을 차단해야 합니다. T1190, T1068, T1496</p>
+<p class="sources"><a href="https://www.bleepingcomputer.com/news/security/new-n-able-4everable2shell-zero-day-exploited-hours-after-poc-released/" rel="noopener noreferrer">BleepingComputer</a> · <a href="https://thehackernews.com/2026/11/new-n-central-exploits-work-against.html" rel="noopener noreferrer">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-90436" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-90436" rel="noopener noreferrer">CVE.org</a></p>
+</article>
+<article class="card reveal">
+<h3>Windows &quot;SignDrop&quot; 제로데이 PoC 공개(CVE 미할당이라 CVSS/EPSS 없음)</h3>
+<div class="tags"><span class="tag attack">T1068</span><span class="tag attack">T1562.001</span></div>
+<p>2025년 10월 도입된 CLFS 인증 완화 기능의 논리 결함입니다. Defender 같은 권한 있는 프로세스가 파일을 만들게 유도해 SYSTEM 권한을 얻습니다. 연구자는 이 방식으로 백신·EDR의 자기보호(탬퍼 방지)도 우회할 수 있다고 주장합니다. Windows 11 26H2와 Windows Server 2025 Experimental에서 테스트됐고, CLFS Authentication Mode가 0 또는 1이면 영향을 받습니다. 연구자는 전체 설치의 80%가 취약하다고 추정합니다. T1068, T1562.001</p>
+<p class="sources"><a href="https://www.bleepingcomputer.com/news/security/new-windows-signdrop-zero-day-gives-hackers-system-privileges/" rel="noopener noreferrer">BleepingComputer</a> · <a href="https://thehackernews.com/2026/11/new-signdrop-zero-day-exploit-turns.html" rel="noopener noreferrer">The Hacker News</a></p>
+</article>
+<article class="card reveal">
+<h3>Apache HTTP Server mod_http2 RCE CVE-2026-119618</h3>
+<div class="tags"><span class="tag cve">CVE-2026-119618</span><span class="tag attack">T1190</span></div>
+<p>NVD 분석 대기(점수 미게시)이며 EPSS는 0.0040(35%)입니다. 영향 범위는 2.4.55~2.4.70(독립 mod_h2는 2.0.8~2.0.42)이고, HTTP/2를 켠 경우에만 해당합니다(기본값은 꺼짐). 레이스 컨디션으로 힙이 손상되며 비인증 RCE가 가능합니다. Anthropic OSS Scanner와 Google Cloud가 발견했습니다. Wiz는 클라우드 환경의 64%에 취약 리소스가 있다고 밝혔고, 공개 익스플로잇은 아직 없습니다. watchTowr는 &quot;지금 패치하거나 h2를 끄라&quot;고 권고했습니다. T1190</p>
+<p class="sources"><a href="https://www.bleepingcomputer.com/news/security/apache-http-server-patches-critical-http-2-remote-code-execution-flaw/" rel="noopener noreferrer">BleepingComputer</a> · <a href="https://www.securityweek.com/apache-patches-critical-http-server-rce-found-by-anthropic-google/" rel="noopener noreferrer">SecurityWeek</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119618" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-119618" rel="noopener noreferrer">CVE.org</a></p>
+</article>
+<article class="card reveal">
+<h3>Red Hat Quay 치명 취약점 2건</h3>
+<div class="tags"><span class="tag cve">CVE-2026-123710</span><span class="tag cve">CVE-2026-110697</span><span class="tag attack">T1190</span><span class="tag attack">T1525</span><span class="tag attack">T1195.002</span></div>
+<p><strong>CVE-2026-123710</strong>(CVSS 3.1 9.8, Red Hat CNA, NVD 분석 대기, EPSS 0.0043)은 익명 토큰만으로 신뢰 서명키를 심을 수 있는 결함으로, 모든 private 이미지를 읽거나 덮어쓸 수 있습니다. <strong>CVE-2026-110697</strong>(9.9, EPSS 0.0050)은 SQL LIKE 와일드카드 결함으로 다른 테넌트의 robot 토큰을 탈취할 수 있습니다. OpenShift 통합 레지스트리라면 CI/CD에 악성 이미지가 주입될 위험이 있습니다. Quay 3 계열 8개 브랜치에 수정판이 나왔습니다. T1190, T1525, T1195.002</p>
+<p class="sources"><a href="https://thehackernews.com/2026/11/critical-red-hat-quay-flaw-lets.html" rel="noopener noreferrer">The Hacker News</a> · <a href="https://www.securityweek.com/critical-red-hat-quay-vulnerability-could-expose-private-container-images/" rel="noopener noreferrer">SecurityWeek</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123710" rel="noopener noreferrer">NVD-123710</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-110697" rel="noopener noreferrer">NVD-110697</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-123710" rel="noopener noreferrer">CVE.org</a></p>
+</article>
+<article class="card reveal">
+<h3>Citrix NetScaler ADC/Gateway 등 12건 패치</h3>
+<div class="tags"><span class="tag cve">CVE-2026-107412</span><span class="tag cve">CVE-2026-120868</span><span class="tag cve">CVE-2026-118383</span></div>
+<p>대표적으로 <strong>CVE-2026-107412</strong>(Gateway/AAA 메모리 오버플로, Citrix 점수 9.5)와 <strong>CVE-2026-120868</strong>(패킷 처리, 9.3)이 있으며, 둘 다 NVD 미게시·EPSS 미산정입니다. 이 밖에 인증 우회 1건이 포함됐습니다. 14.1-73.57, 13.1-64.39 이상으로 올려야 하고, 악용 언급은 없습니다. 이 밖에 MongoDB 장애조치(failover) 시 발생하는 사전 인증 UAF <strong>CVE-2026-118383</strong>(CVSS 4.0 9.5, MongoDB CNA, EPSS 0.0071)도 패치가 나왔습니다.</p>
+<p class="sources"><a href="https://thehackernews.com/2026/11/citrix-patches-12-netscaler-and-secure.html" rel="noopener noreferrer">The Hacker News(Citrix)</a> · <a href="https://thehackernews.com/2026/11/critical-pre-auth-mongodb-flaw-cve-2026.html" rel="noopener noreferrer">The Hacker News(MongoDB)</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-118383" rel="noopener noreferrer">NVD-118383</a></p>
+</article>
+<h2 class="sec" id="s2"><span class="num">2</span> 침해사고</h2>
+<article class="card reveal">
+<h3>ConnectWise ScreenConnect 경유 MSP 침해(약 50개 조직)</h3>
+<div class="tags"><span class="tag cve">CVE-2026-84869</span><span class="tag attack">T1219</span><span class="tag attack">T1199</span><span class="tag attack">T1072</span></div>
+<p>Huntress는 90분 동안 48개 조직의 엔드포인트 288대가 공격받은 것을 관측했습니다. ConnectWise는 서드파티 확장 프로그램 RMM+의 API 악용을 원인으로 보고, 확장이 설치된 약 400개 환경에서 이를 비활성화했습니다(온프레미스 고객은 직접 꺼야 합니다). Blackpoint에 따르면 공격 도구 SCKit은 이미 KEV에 올라 있는 <strong>CVE-2026-84869</strong>(CVSS 3.1 9.9, EPSS 0.0092, KEV 9/11 등재)를 악용하며, 기술자 PC로 역으로 침투하는 기능(RelayTrap)도 갖고 있습니다. T1219, T1199, T1072</p>
+<p class="sources"><a href="https://therecord.media/connectwise-screenconnect-breaches-third-party-tool" rel="noopener noreferrer">The Record</a> · <a href="https://thehackernews.com/2026/11/sckit-malware-targets-screenconnect.html" rel="noopener noreferrer">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-84869" rel="noopener noreferrer">NVD-84869</a></p>
+</article>
+<article class="card reveal">
+<h3>탈취한 GitHub 계정 4,837개로 CI 시크릿 탈취</h3>
+<div class="tags"><span class="tag attack">T1078</span><span class="tag attack">T1195.002</span><span class="tag attack">T1552</span></div>
+<p>(Aikido) — 공격자는 먼저 &#x27;docs: dependency audit notes&#x27; PR(브랜치명 wfx-docs)로 쓰기 권한을 시험했고, 이런 PR이 61,764개 저장소에 열렸습니다. 최소 1,806개 저장소에서는 워크플로나 npm postinstall에 심은 탈취 코드가 실행됐고, 실행 후 로그를 지웠습니다. SafeDep은 악성 커밋이 들어간 저장소를 8,093개로 집계했습니다. 해당 저장소는 워크플로에서 접근 가능한 모든 시크릿과 클라우드 역할을 노출된 것으로 보고 교체해야 합니다. T1078, T1195.002, T1552</p>
+<p class="sources"><a href="https://thehackernews.com/2026/11/4837-hijacked-github-accounts-ran-ci.html" rel="noopener noreferrer">The Hacker News</a> · <a href="https://www.securityweek.com/attacker-targets-60000-github-repositories-in-credential-theft-campaign/" rel="noopener noreferrer">SecurityWeek</a></p>
+</article>
+<article class="card reveal">
+<h3>Luna Moth, 몸값을 내지 않은 로펌을 다시 공격</h3>
+<div class="tags"><span class="tag attack">T1566.004</span><span class="tag attack">T1528</span></div>
+<p>(ReliaQuest) — IT 직원을 사칭한 보이스피싱으로 Microsoft 액세스 토큰을 빼낸 뒤 데이터를 탈취했습니다. T1566.004, T1528</p>
+<p class="sources"><a href="https://www.darkreading.com/data-privacy/extortion-luna-moth-law-firms-second-time" rel="noopener noreferrer">Dark Reading</a></p>
+</article>
+<article class="card reveal">
+<h3>Apify(웹 스크래핑 플랫폼, 고객 8만 곳) 내부 시스템 침해(11/9~10)</h3>
+
+<p>고객 API 토큰과 Proxy 비밀번호를 교체했고, GitHub 등 OAuth 연동을 철회했으며, 2FA 재설정을 안내했습니다. 침투 경로는 공개되지 않았습니다.</p>
+<p class="sources"><a href="https://www.bleepingcomputer.com/news/security/apify-rotates-api-tokens-prompts-2fa-resets-after-breach/" rel="noopener noreferrer">BleepingComputer</a></p>
+</article>
+<article class="card reveal">
+<h3>DigiCert 내부 업무 시스템 노출</h3>
+<div class="tags"><span class="tag attack">T1133</span><span class="tag attack">T1078</span></div>
+<p>2025년 2월 서버 이전 때 시스템이 인터넷에 노출됐고, MFA가 없는 외부 계정이 등록될 수 있었습니다. 그 결과 6/27~7/2 동안 고객 담당자 연락처와 일부 여권·면허증 사본이 무단 열람됐습니다. 한국어 통지문도 발송됐습니다. T1133, T1078</p>
+<p class="sources"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209450" rel="noopener noreferrer">데일리시큐</a></p>
+</article>
+<article class="card reveal">
+<h3>Operation Endgame: Gootloader·CastleRAT·StealC 인프라 해체</h3>
+
+<p>9개국이 참여해 도메인 257개와 서버 235대를 압수했고, 피해자 데이터셋 640만 건을 확인했습니다. 이 데이터는 HIBP 등을 통해 피해자에게 통보됩니다.</p>
+<p class="sources"><a href="https://www.bleepingcomputer.com/news/security/police-dismantles-gootloader-castlerat-stealc-malware-infrastructure/" rel="noopener noreferrer">BleepingComputer</a></p>
+</article>
+<h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+<article class="card reveal">
+<h3>멀티캠퍼스(삼성SDS 자회사) 러닝플랫폼 해킹, 임직원 약 7만 명 정보 유출</h3>
+
+<p>(잠정 집계) — 11/9 클라우드 교육 플랫폼에 비인가 접근이 있었고, 이름·연락처·부서·사번·직급 등이 유출됐습니다. 고객사에 금융회사와 공공기관이 포함돼 있어 이 정보를 이용한 표적형 피싱을 주의해야 합니다. 침투 경로는 아직 밝혀지지 않았습니다.</p>
+<p class="sources"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209491" rel="noopener noreferrer">데일리시큐</a></p>
+</article>
+<article class="card reveal">
+<h3>금융보안원 상시평가 시스템 해킹 후속</h3>
+
+<p>금융보안원은 공격자가 금감원을 위장한 것이 아니라 시스템 취약점 등을 이용해 금감원 수준의 열람 권한을 얻었다고 설명했습니다. 행정서식 약 200건, 개인정보 300여 건, 이용자 정보 350여 건이 유출됐습니다. 금융위원회의 감독 책임론도 제기되고 있습니다.</p>
+<p class="sources"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209448" rel="noopener noreferrer">데일리시큐(1)</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209455" rel="noopener noreferrer">데일리시큐(3)</a></p>
+</article>
+<article class="card reveal">
+<h3>가상자산 거래소 플라이빗, 그룹웨어(다우기술) 침해로 고객 40명 정보 유출</h3>
+
+<p>11/1 비인가 접근이 발생했고, 조세기관 정보제공 요청 메일의 첨부파일에 든 주민등록번호와 납세정보가 유출됐습니다. 거래 시스템이 침해됐다는 근거는 없습니다.</p>
+<p class="sources"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209490" rel="noopener noreferrer">데일리시큐</a></p>
+</article>
+<article class="card reveal">
+<h3>개인정보위, 삼양그룹 4개사에 과징금 5억5,200만 원 부과</h3>
+
+<p>2022년 메일서버 취약점에서 시작해 이관 후 방치된 파일서버까지 뚫렸고, 14만9,767명(주민등록번호 8만2,750명)의 정보와 1.3TB가 유출됐습니다.</p>
+<p class="sources"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209475" rel="noopener noreferrer">데일리시큐</a></p>
+</article>
+<article class="card reveal">
+<h3>GS건설 아파트 커뮤니티 시스템 유출, 개정 정보통신망법에 따른 첫 직권조사</h3>
+
+<p>유출 가능 항목은 RF카드번호를 포함한 15개입니다.</p>
+<p class="sources"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209460" rel="noopener noreferrer">데일리시큐</a></p>
+</article>
+<h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI</h2>
+<article class="card reveal">
+<h3>Unit 42: 중국어권 공격자, 오픈소스 AI 모의해킹 프레임워크 &#x27;Cairn&#x27;으로 자율 공격</h3>
+<div class="tags"><span class="tag attack">T1190</span><span class="tag attack">T1078</span><span class="tag attack">T1136</span></div>
+<p>2026년 8~9월 Zhipu GLM·DeepSeek와 결합해 19개 이상 조직을 상대로 25회 작전을 벌였고, 그중 10곳에서 접근이나 데이터 확보에 성공했습니다(한 곳에서는 100만 건이 넘는 개인정보 노출). 대상은 반도체, 미 국방정책, 시민사회 분야이며, Unit 42는 이 활동을 CL-STA-1238로 추적합니다. T1190, T1078, T1136</p>
+<p class="sources"><a href="https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/" rel="noopener noreferrer">Unit 42</a></p>
+</article>
+<article class="card reveal">
+<h3>Palo Alto Networks Prisma Browser 보안 권고 PAN-SA-2026-0014</h3>
+
+<p>Chromium 패치(PDFium·WebGL·V8)를 반영했습니다. CVSS 4.0은 9.4이며 악용 사례는 파악되지 않았습니다. 157.19.4.39 이상으로 업데이트해야 합니다.</p>
+<p class="sources"><a href="https://security.paloaltonetworks.com/PAN-SA-2026-0014" rel="noopener noreferrer">PANW 권고</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209474" rel="noopener noreferrer">데일리시큐</a></p>
+</article>
+<article class="card reveal">
+<h3>United Airlines, 고객의 AI 에이전트 예약·구매 차단</h3>
+
+<p>자격증명 유출과 의도치 않은 거래 위험을 이유로 들었습니다. 지난주 Bank of America도 에이전트와 ID·비밀번호를 공유하지 말라고 안내했습니다.</p><p>• SignDrop(1-②)은 EDR 탬퍼 방지 우회를 주장하고 있어, 엔드포인트 보안 관점에서 벤더 대응을 지켜봐야 합니다.</p>
+<p class="sources"><a href="https://therecord.media/united-airlines-to-block-customers-using-ai-agents" rel="noopener noreferrer">The Record</a></p>
+</article><nav class="issue-nav"><a href="../2026-11-12/index.html">이전 · 제14호 2026-11-12</a><a href="../../archive.html">아카이브</a><a href="../2026-11-14/index.html">다음 · 제16호 2026-11-14</a></nav>
+</div>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

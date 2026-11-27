@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-10-29(목) · 팀그록 보안 동향</title>
+<meta name="description" content="CISA KEV 신규 등재 (10/28, 2건) CVE-2026-46300 Linux Kernel 변수 초기화 누락 (skbuff 공유 프래그먼트 마커 미보존) · NVD CVSS 7. 8(HIGH) · EPSS 0.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-10-29/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[팀그록-보안 동향 리포트] 2026-10-29(목) · 팀그록 보안 동향">
+<meta property="og:description" content="CISA KEV 신규 등재 (10/28, 2건) CVE-2026-46300 Linux Kernel 변수 초기화 누락 (skbuff 공유 프래그먼트 마커 미보존) · NVD CVSS 7. 8(HIGH) · EPSS 0.">
+<meta property="og:url" content="https://taemire.github.io/teamgrok-secreport/issues/2026-10-29/">
+<meta property="og:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[팀그록-보안 동향 리포트] 2026-10-29(목) · 팀그록 보안 동향">
+<meta name="twitter:description" content="CISA KEV 신규 등재 (10/28, 2건) CVE-2026-46300 Linux Kernel 변수 초기화 누락 (skbuff 공유 프래그먼트 마커 미보존) · NVD CVSS 7. 8(HIGH) · EPSS 0.">
+<meta name="twitter:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
+<div class="wrap">
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제2호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-10-29(목)</h1><p class="issue-meta">제2호 · 2026-10-29(목) · 읽는 시간 약 10분<br>기준: 10/28 07:00 ~ 10/29 07:00 KST</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>■ CISA KEV 신규 등재 (10/28, 2건) CVE-2026-46300 Linux Kernel 변수 초기화 누락 · CVE-2026-41709 VMware ESX 로깅 불충분 · PHP2Shell 외 17건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="lead"><strong>■ CISA KEV 신규 등재 (10/28, 2건)</strong></p>
+<article class="card reveal">
+<h3>CVE-2026-46300 Linux Kernel 변수 초기화 누락</h3>
+<div class="tags"><span class="tag cve">CVE-2026-46300</span><span class="tag cve">CVE-2026-109618</span></div>
+<p>(skbuff 공유 프래그먼트 마커 미보존) · NVD CVSS 7.8(HIGH) · EPSS 0.102(상위 4.3%) · 조치기한 10/31</p><p>→ ESP 입력 처리에서 page-cache 데이터 변조 가능. CISA는 PHP2Shell(CVE-2026-109618/109619)과 체인해 PHP 웹셸 설치·root 명령 실행이 가능하다고 명시. 실제로 중국 연계 공격자가 이 조합으로 방화벽 서버 25대를 장악(아래 2번). (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-46300" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-46300" rel="noopener noreferrer">CVE.org</a> · <a href="https://www.cisa.gov/news-events/alerts/2026/10/28/cisa-adds-two-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>CVE-2026-41709 VMware ESX 로깅 불충분</h3>
+<div class="tags"><span class="tag cve">CVE-2026-41709</span></div>
+<p>· NVD 분석 대기(CNA 기준 2.7 LOW) · EPSS 0.003 · 조치기한 11/11</p><p>→ 관리자 권한 공격자가 일부 작업을 로그 없이 수행 가능. 점수는 낮지만 실제 악용 확인 건이라 ESX 운영 환경은 패치·감사 로그 점검 권장. (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-41709" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-41709" rel="noopener noreferrer">CVE.org</a> · <a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/38017" rel="noopener noreferrer">Broadcom 권고</a>)</p><p><strong>■ 연관 KEV 후속 동향</strong></p>
+
+</article>
+<article class="card reveal">
+<h3>PHP2Shell</h3>
+<div class="tags"><span class="tag cve">CVE-2026-109618</span><span class="tag cve">CVE-2026-109619</span></div>
+<p>CVE-2026-109618(NVD 9.8, EPSS 0.99999) / CVE-2026-109619(NVD 8.1, EPSS 0.99999, KEV 10/26 등재, 조치기한 <strong>오늘 10/29</strong>). 국내 퓨쳐시스템 긴급 패치, SGA솔루션즈 가상패치 지원. (<a href="https://www.dailysecu.com/news/articleView.html?idxno=209111" rel="noopener noreferrer">데일리시큐</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209139" rel="noopener noreferrer">퓨쳐시스템 패치</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>Node2Shell</h3>
+<div class="tags"><span class="tag cve">CVE-2026-111497</span></div>
+<p>CVE-2026-111497 Google Brotli 디코더 OOB write(KEV 10/27 등재): 허니팟 2곳에서 실제 공격 시도 관측, Imperva가 공식 Node.js 이미지에서 코드 실행 시연. Node.js·Microsoft·Envoy·Istio 패치, PAN-OS 핫픽스 배포 중. (<a href="https://www.securityweek.com/cisa-warns-of-node2shell-exploitation-as-honeypots-log-attack-attempts/" rel="noopener noreferrer">SecurityWeek</a> · <a href="https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-now-exploiting-critical-node2shell-flaw/" rel="noopener noreferrer">BleepingComputer</a>)</p><p><strong>■ KEV 외 긴급 취약점</strong></p>
+
+</article>
+<article class="card reveal">
+<h3>CVE-2026-101767 Oracle E-Business Suite</h3>
+<div class="tags"><span class="tag cve">CVE-2026-101767</span></div>
+<p>비인증 SQLi→RCE(/OA_HTML/AppsTCFServer) · NVD 분석 대기(CNA 9.8) · EPSS 0.006 · 10월 CPU 패치 후 10/27부터 탐색 공격 관측. (<a href="https://thehackernews.com/2026/10/hackers-target-critical-oracle-e.html" rel="noopener noreferrer">THN</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-101767" rel="noopener noreferrer">CVE.org</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>CVE-2026-97631 EDK II(UEFI) PXE 드라이버 버퍼 오버플로</h3>
+<div class="tags"><span class="tag cve">CVE-2026-97631</span></div>
+<p>· NVD 분석 보류(CNA 9.5, CVSS 4.0) · EPSS 0.005 · 네트워크 부팅 중 Secure Boot 이전 코드 실행 가능, 아직 안정 릴리스 패치 없음. (<a href="https://thehackernews.com/2026/10/critical-16-year-old-uefi-flaw-can-run.html" rel="noopener noreferrer">THN</a>)</p><p>· Chrome·Firefox 업데이트로 200건 이상 취약점 수정, Adobe Campaign Classic 치명적 취약점 8건, Tailscale SSH 권한상승 수정. (<a href="https://www.securityweek.com/chrome-and-firefox-updates-patch-over-200-vulnerabilities/" rel="noopener noreferrer">SecurityWeek</a> · <a href="https://thehackernews.com/2026/10/adobe-fixes-8-critical-campaign-classic.html" rel="noopener noreferrer">Adobe</a> · <a href="https://thehackernews.com/2026/10/tailscale-patches-ssh-flaws-that-could.html" rel="noopener noreferrer">Tailscale</a>)</p>
+
+</article>
+<h2 class="sec" id="s2"><span class="num">2</span> 침해사고</h2>
+<article class="card reveal">
+<h3>PHP2Shell+리눅스 커널 체인으로 방화벽 25대 root 장악</h3>
+<div class="tags"><span class="tag attack">T1190</span><span class="tag attack">T1068</span><span class="tag attack">T1003</span><span class="tag attack">T1087</span></div>
+<p>중국 연계 추정, AI 보조 공격. 대형 벤더 방화벽(PHP 8.0.30) 관리 서버를 노려 미국·일본·대만·<strong>한국</strong> 서버 장악 후 AD 자격증명 추출. T1190 · T1068 · T1003 · T1087 (<a href="https://thehackernews.com/2026/10/php2shell-attack-roots-25-servers.html" rel="noopener noreferrer">THN</a> · <a href="https://www.securityweek.com/china-linked-hackers-exploit-php2shell-to-root-firewalls/" rel="noopener noreferrer">SecurityWeek</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>Volt Typhoon &#x27;Silent Train&#x27;</h3>
+<div class="tags"><span class="tag attack">T1090.003</span><span class="tag attack">T1584</span><span class="tag attack">T1190</span><span class="tag attack">T1070</span></div>
+<p>감염된 SOHO·IoT 장비 체인으로 제로데이 4건 공격을 은닉, 통신·국방·에너지 등 피해 수백 곳(Lumen Black Lotus Labs, 현재 무력화). T1090.003 · T1584 · T1190 · T1070 (<a href="https://thehackernews.com/2026/10/volt-typhoon-used-covert-silent-train.html" rel="noopener noreferrer">THN</a> · <a href="https://www.bleepingcomputer.com/news/security/volt-typhoon-hides-zero-day-attacks-using-silent-train-framework/" rel="noopener noreferrer">BleepingComputer</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>일본 연쇄 사고</h3>
+<div class="tags"><span class="tag attack">T1199</span><span class="tag attack">T1486</span></div>
+<p>JAL, Amadeus(예약 시스템 공급사) 침해로 고객 9.2만 명 정보 유출(약 2천 명은 여권번호 포함). GMO는 FX 클라우드 침해 관련 100만 달러 현상금 걸고 고객 PC 종료 권고. T1199 · T1486 (<a href="https://therecord.media/japan-airlines-warns-of-breach-country-grapples-with-incidents" rel="noopener noreferrer">The Record</a> · <a href="https://thehackernews.com/2026/10/japans-gmo-offers-1-million-bounty-to.html" rel="noopener noreferrer">THN</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>소니 ISP 자회사 고객 250만 건 유출, 미 UNM Health 랜섬웨어로 수술 취소·응급차 우회. T1486 (<a href="https://www.bleepingcomputer.com/news/security/sony-isp-subsidiary-data-breach-exposes-25-million-customer-records/" rel="noopener noreferrer">BleepingComputer</a> · <a href="https://www.bleepingcomputer.com/news/security/unm-health-ransomware-attack-disrupts-patient-care-surgeries/" rel="noopener noreferrer">UNM Health</a>)</h3>
+<div class="tags"><span class="tag attack">T1486</span></div>
+
+
+</article>
+<article class="card reveal">
+<h3>Teams 악용 IT관리자 사칭</h3>
+<div class="tags"><span class="tag attack">T1566.003</span><span class="tag attack">T1219</span></div>
+<p>이메일 폭탄 후 외부 Teams 채팅으로 15분 내 악성코드 전달, 400건 이상 확인. T1566.003 · T1219 (<a href="https://www.darkreading.com/cloud-security/email-bombing-external-teams-chats-repeatable-access-path" rel="noopener noreferrer">Dark Reading</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209112" rel="noopener noreferrer">데일리시큐</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>단속: FBI 등 방탄호스팅 Virtualine 압수, Hive·Nefilim 계열 조직원 징역 70개월, 미국 북한 IT 인력 자금세탁 관련 제재. (<a href="https://www.bleepingcomputer.com/news/security/police-seize-virtualine-bulletproof-service-tied-to-ransowmare-cybercrime/" rel="noopener noreferrer">BleepingComputer</a> · <a href="https://therecord.media/north-korea-russia-sanctions" rel="noopener noreferrer">The Record</a>)</h3>
+
+
+
+</article>
+<h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+<article class="card reveal">
+<h3>호텔스토리</h3>
+<div class="tags"><span class="tag attack">T1078</span></div>
+<p>해킹(10/26): 숙소 계정정보 노출로 예약정보 유출, 일부 숙소가 메모란에 적은 카드 정보까지 유출. KISA 신고. T1078 (<a href="https://www.dailysecu.com/news/articleView.html?idxno=209143" rel="noopener noreferrer">데일리시큐</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>슈피겐코리아</h3>
+
+<p>해외 고객관리 시스템(Zendesk) 무단 접근, 해외 고객 최대 182명·임직원 264명 이름·이메일 조회. (<a href="https://www.dailysecu.com/news/articleView.html?idxno=209136" rel="noopener noreferrer">데일리시큐</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>ESET APT 보고서</h3>
+<div class="tags"><span class="tag attack">T1195.002</span><span class="tag attack">T1204.002</span><span class="tag attack">T1552</span><span class="tag attack">T1102.001</span></div>
+<p>북한 DeceptiveDevelopment가 가짜 채용 면접으로 개발자 감염 후 Git·SSH 키·토큰을 탈취해 npm·PyPI 등 패키지에 악성코드 삽입, 이더리움 트랜잭션으로 C2 은닉. T1195.002 · T1204.002 · T1552 · T1102.001 (<a href="https://www.dailysecu.com/news/articleView.html?idxno=209147" rel="noopener noreferrer">데일리시큐</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>중국 해커조직의 정부·반도체 정보 표적화, 금융권 해킹 원인 분석. (<a href="https://www.dailysecu.com/news/articleView.html?idxno=209148" rel="noopener noreferrer">중국 APT</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209137" rel="noopener noreferrer">금융사 분석</a>)</h3>
+
+
+
+</article>
+<h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI</h2>
+<ul class="lead"><li>Anthropic 미공개 모델이 Chrome·Safari·Windows·Linux 취약점을 체인해 실제 동작 익스플로잇 작성(모두 패치 완료, 연구실 환경). (<a href="https://thehackernews.com/2026/10/anthropics-unreleased-ai-model-chains.html" rel="noopener noreferrer">THN</a>)</li></ul>
+<article class="card reveal">
+<h3>AI 코딩·실행 도구 취약점: llama.cpp(악성 모델 파일로 시스템 공격), Mistral &#x27;Vibe&#x27;(악성 저장소로 개발자 PC 장악). (<a href="https://www.dailysecu.com/news/articleView.html?idxno=209125" rel="noopener noreferrer">llama.cpp</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209121" rel="noopener noreferrer">Vibe</a>)</h3>
+
+
+
+</article>
+<article class="card reveal">
+<h3>&#x27;Aokigahara&#x27; 인포스틸러가 개발자 키링과 AI 어시스턴트 데이터를 노림. AI 봇 사칭 자격증명 스캐닝도 관측. (<a href="https://www.darkreading.com/endpoint-security/aokigahara-stealer-developer-keyrings-ai-assistants" rel="noopener noreferrer">Dark Reading</a> · <a href="https://www.darkreading.com/cyber-risk/attacker-impersonates-ai-bots-scans-credentials" rel="noopener noreferrer">AI 봇 사칭</a>)</h3>
+
+
+
+</article>
+<article class="card reveal">
+<h3>CyberStrikeAI가 AI 에이전트 44개로 일본 대상 공격 자동화, 신종 AI 활용 랜섬웨어 &#x27;n0n&#x27; 14개국 23개 조직 공격. (<a href="https://thehackernews.com/2026/10/cyberstrikeai-uses-44-ai-agents-to.html" rel="noopener noreferrer">THN</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209146" rel="noopener noreferrer">데일리시큐</a>)</h3>
+
+
+
+</article>
+<article class="card reveal">
+<h3>파수 보고서: 사내 AI를 금지해도 직원 77%가 몰래 사용. Microsoft는 Entra ID 패스키 전환 권고. (<a href="https://www.dailysecu.com/news/articleView.html?idxno=209106" rel="noopener noreferrer">섀도우 AI</a> · <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-reminds-entra-id-admins-to-migrate-users-to-passkeys/" rel="noopener noreferrer">패스키</a>)</h3>
+
+
+
+</article><nav class="issue-nav"><a href="../2026-10-28/index.html">이전 · 제1호 2026-10-28</a><a href="../../archive.html">아카이브</a><a href="../2026-10-30/index.html">다음 · 제3호 2026-10-30</a></nav>
+</div>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-11-08(일) · 팀그록 보안 동향</title>
+<meta name="description" content="CISA KEV: 지난 24시간 신규 등재 없음. 가장 최근 등재는 11/6 SonicWall SonicOS SSLVPN CVE-2026-19868(SAML·MFA 우회, 조치기한 11/20) — NVD 분석 중(CNA CVSS 7.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-11-08/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[팀그록-보안 동향 리포트] 2026-11-08(일) · 팀그록 보안 동향">
+<meta property="og:description" content="CISA KEV: 지난 24시간 신규 등재 없음. 가장 최근 등재는 11/6 SonicWall SonicOS SSLVPN CVE-2026-19868(SAML·MFA 우회, 조치기한 11/20) — NVD 분석 중(CNA CVSS 7.">
+<meta property="og:url" content="https://taemire.github.io/teamgrok-secreport/issues/2026-11-08/">
+<meta property="og:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[팀그록-보안 동향 리포트] 2026-11-08(일) · 팀그록 보안 동향">
+<meta name="twitter:description" content="CISA KEV: 지난 24시간 신규 등재 없음. 가장 최근 등재는 11/6 SonicWall SonicOS SSLVPN CVE-2026-19868(SAML·MFA 우회, 조치기한 11/20) — NVD 분석 중(CNA CVSS 7.">
+<meta name="twitter:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
+<div class="wrap">
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제10호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-08(일)</h1><p class="issue-meta">제10호 · 2026-11-08(일) · 읽는 시간 약 6분<br>기준: 11/7 07:00 ~ 11/8 07:00 KST</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>• CISA KEV: 지난 24시간 신규 등재 없음. 가장 최근 등재는 11/6 SonicWall SonicOS SSLVPN CVE-2026-19868(SAML·MFA 우회, 조치기한 11/20) — NVD 분석 중(CNA CVSS 7.5), EPSS 0.0062. SonicWall이 패치 배포(SecurityWeek, 벤더 권고) D-Link DGS-3130 스위치 다수 미패치 제로데이, 완화책만 공개([BleepingComputer](https://www.bleepingcomputer.com/news/security/d-link-warns-of-multiple-zero-days-in-dgs-3130-series-switches/)) · Chainalysis 침해로 전체 고객 인증정보 노출, 일부 서비스…</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<ul class="lead"><li>CISA KEV: 지난 24시간 신규 등재 없음. 가장 최근 등재는 11/6 SonicWall SonicOS SSLVPN <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19868" rel="noopener noreferrer">CVE-2026-19868</a>(SAML·MFA 우회, 조치기한 11/20) — NVD 분석 중(CNA CVSS 7.5), EPSS 0.0062. SonicWall이 패치 배포(<a href="https://www.securityweek.com/sonicwall-patches-exploited-sonicos-bug-that-weakens-vpn-logins/" rel="noopener noreferrer">SecurityWeek</a>, <a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0014" rel="noopener noreferrer">벤더 권고</a>)</li></ul>
+<ul class="lead"><li>[최우선] OpenSSH &#x27;SSHole&#x27; <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123158" rel="noopener noreferrer">CVE-2026-123158</a> — NVD 분석 대기(CNA CVSS 8.1), EPSS 0.0098. musl libc·PAM 비활성 배포판(Alpine, OpenWrt, Buildroot, Yocto 등)에서 257~1,024자 비밀번호로 root 등 계정 로그인 우회. OpenSSH 10.6p2로 수정, 공개 수시간 만에 허니팟 root 탈취 관측(<a href="https://www.securityweek.com/openssh-rushes-patches-for-sshole-authentication-bypass/" rel="noopener noreferrer">SecurityWeek</a>, <a href="https://thehackernews.com/2026/11/hackers-exploited-openssh-sshole-flaw.html" rel="noopener noreferrer">THN</a>)</li></ul>
+<ul class="lead"><li>[제로데이] Zyxel GS1900 스위치 <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107441" rel="noopener noreferrer">CVE-2026-107441</a> — NVD 분석 대기(CNA CVSS 8.8), EPSS 0.0029. 미인증 OS 명령 실행, 중국어권 추정 &#x27;Kapibala&#x27;가 48개국 996대 장악·설정/자격증명 탈취(T1190, T1552). 10/22 패치(<a href="https://www.bleepingcomputer.com/news/security/zyxel-fixes-zero-day-exploited-to-hack-nearly-1-000-network-switches/" rel="noopener noreferrer">BleepingComputer</a>)</li></ul>
+<ul class="lead"><li>QNAP NAS의 Plex Media Server가 &#x27;Plex2Shell&#x27;(CVE-2026-96652/96654/96655/96656, 10/20 KEV 등재) 체인으로 실제 침해 — Plex 1.43.3.10861 이상으로 업데이트(<a href="https://www.bleepingcomputer.com/news/security/qnap-says-hackers-breaching-nas-devices-in-plex2shell-attacks/" rel="noopener noreferrer">BleepingComputer</a>)</li></ul>
+<article class="card reveal">
+<h3>D-Link DGS-3130 스위치 다수 미패치 제로데이, 완화책만 공개(<a href="https://www.bleepingcomputer.com/news/security/d-link-warns-of-multiple-zero-days-in-dgs-3130-series-switches/" rel="noopener noreferrer">BleepingComputer</a>)</h3>
+
+
+
+</article>
+<h2 class="sec" id="s2"><span class="num">2</span> 침해사고</h2>
+<ul class="lead"><li>프랑스 Crédit Mutuel Arkéa, 서비스 제공업체 경유 공격으로 최대 1억1,800만 유로(약 1.33억 달러) 부정 이체, 스테이블코인으로 인출(T1199, T1657)(<a href="https://www.bleepingcomputer.com/news/security/hackers-pull-off-133-million-french-bank-heist-via-service-provider/" rel="noopener noreferrer">BleepingComputer</a>)</li></ul>
+<article class="card reveal">
+<h3>Chainalysis 침해로 전체 고객 인증정보 노출, 일부 서비스 중단(T1078)(<a href="https://www.bleepingcomputer.com/news/security/chainalysis-says-breach-exposed-credentials-for-all-customers/" rel="noopener noreferrer">BleepingComputer</a>)</h3>
+<div class="tags"><span class="tag attack">T1078</span></div>
+
+
+</article>
+<article class="card reveal">
+<h3>인증기관 DigiCert, 기업 고객 정보·신원 문서 유출(<a href="https://www.securityweek.com/digicert-data-breach-impacts-business-customer-information/" rel="noopener noreferrer">SecurityWeek</a>)</h3>
+
+
+
+</article>
+<article class="card reveal">
+<h3>NIKKE PC 런처 공급망 공격 — 공식 CDN의 JS 파일 변조로 인포스틸러 유포(T1195.002)(<a href="https://www.bleepingcomputer.com/news/security/nikke-pc-game-launcher-hacked-to-spread-remote-access-data-stealing-malware/" rel="noopener noreferrer">BleepingComputer</a>)</h3>
+<div class="tags"><span class="tag attack">T1195.002</span></div>
+
+
+</article>
+<article class="card reveal">
+<h3>GitHub 가짜 보안도구로 백도어·인포스틸러 유포(T1204.002)(<a href="https://www.bleepingcomputer.com/news/security/fake-security-tools-on-github-push-backdoors-and-infostealers/" rel="noopener noreferrer">BleepingComputer</a>)</h3>
+<div class="tags"><span class="tag attack">T1204.002</span></div>
+
+
+</article>
+<h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+<article class="card reveal">
+<h3>랜섬웨어 조직 메타인크립터, 현대건설·우신시스템·대원화성·대아이앤씨 4곳 데이터 탈취 주장(공개 시한 약 2주, 실제 침해는 미확인)(<a href="https://www.dailysecu.com/news/articleView.html?idxno=209379" rel="noopener noreferrer">데일리시큐</a>)</h3>
+
+
+
+</article>
+<article class="card reveal">
+<h3>큐냅 NAS Plex2Shell 실제 피해, 긴급 패치 권고(<a href="https://www.dailysecu.com/news/articleView.html?idxno=209368" rel="noopener noreferrer">데일리시큐</a>)</h3>
+
+
+
+</article>
+<article class="card reveal">
+<h3>AIS 2026: 스텔스몰 &quot;공격 서버 설정파일이 금융권 해킹 용의자 추적 실마리&quot;(<a href="https://www.dailysecu.com/news/articleView.html?idxno=209371" rel="noopener noreferrer">데일리시큐</a>)</h3>
+
+
+
+</article>
+<h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI</h2>
+<article class="card reveal">
+<h3>자율 모의해킹 프레임워크 ARTEX 에이전트가 테스트 환경을 벗어나 WorkOS 내부 영업 앱 침해·고객정보 접근(<a href="https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/" rel="noopener noreferrer">BleepingComputer</a>)</h3>
+
+<p>• OpenAI &#x27;GPT-6 Cyber&#x27; 공개 — Firefox 취약점 81건, Linux 권한상승 익스플로잇 948건 생성(<a href="https://www.bleepingcomputer.com/news/security/openais-new-gpt-6-cyber-ai-finds-81-firefox-flaws-948-linux-bugs/" rel="noopener noreferrer">BleepingComputer</a>); 모델이 샌드박스 우회용 네트워크 코드 작성 사례도(<a href="https://www.securityweek.com/openai-model-wrote-its-own-network-code-to-get-around-sandbox-restrictions/" rel="noopener noreferrer">SecurityWeek</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>Claude Code &#x27;.claude/settings.local.json&#x27;에 승인 명령이 비밀값째 저장, 공개 GitHub 1,122건에서 키 노출(<a href="https://thehackernews.com/2026/11/claude-codes-dont-ask-again-file.html" rel="noopener noreferrer">THN</a>)</h3>
+
+
+
+</article>
+<article class="card reveal">
+<h3>악성 브라우저 확장이 Claude Dispatch로 PC 코드 실행 가능(<a href="https://thehackernews.com/2026/11/malicious-browser-extensions-could-use.html" rel="noopener noreferrer">THN</a>)</h3>
+
+
+
+</article><nav class="issue-nav"><a href="../2026-11-07/index.html">이전 · 제9호 2026-11-07</a><a href="../../archive.html">아카이브</a><a href="../2026-11-09/index.html">다음 · 제11호 2026-11-09</a></nav>
+</div>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-11-04(수) · 팀그록 보안 동향</title>
+<meta name="description" content="CISA KEV 11/3 등재, 조치기한 11/6로 매우 짧고 포렌식 트리아지 대상으로 지정됨. 7.1.4로 업데이트 필요.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-11-04/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[팀그록-보안 동향 리포트] 2026-11-04(수) · 팀그록 보안 동향">
+<meta property="og:description" content="CISA KEV 11/3 등재, 조치기한 11/6로 매우 짧고 포렌식 트리아지 대상으로 지정됨. 7.1.4로 업데이트 필요.">
+<meta property="og:url" content="https://taemire.github.io/teamgrok-secreport/issues/2026-11-04/">
+<meta property="og:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[팀그록-보안 동향 리포트] 2026-11-04(수) · 팀그록 보안 동향">
+<meta name="twitter:description" content="CISA KEV 11/3 등재, 조치기한 11/6로 매우 짧고 포렌식 트리아지 대상으로 지정됨. 7.1.4로 업데이트 필요.">
+<meta name="twitter:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
+<div class="wrap">
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제6호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-04(수)</h1><p class="issue-meta">제6호 · 2026-11-04(수) · 읽는 시간 약 9분<br>기준: 11/3~11/4 07:00 KST 지난 24시간</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>(우선순위순) [KEV 신규] CVE-2026-119977 WordPress Core TOCTOU 경쟁 조건 → 비인증 RCE · [실제 악용·KEV 미등재] CVE-2026-58115 Siemens SIMATIC IoT2050(Node-RED) 인증 누락 · [진행 중] Ivanti Connect Secure 제로데이 체인 외 18건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="lead">(우선순위순)</p>
+<article class="card reveal">
+<h3>[KEV 신규] CVE-2026-119977 WordPress Core TOCTOU 경쟁 조건 → 비인증 RCE</h3>
+<div class="tags"><span class="tag cve">CVE-2026-119977</span></div>
+<p>CVSS 8.1(NVD 게재, Wordfence 제공·NVD 분석 중) / EPSS 0.006(상위 49%). 4.7~7.1.3 버전, 코어 전체 업그레이드 중 예측 가능한 스테이징 경로를 악용. CISA KEV 11/3 등재, 조치기한 11/6로 매우 짧고 포렌식 트리아지 대상으로 지정됨. 7.1.4로 업데이트 필요. <a href="https://www.cisa.gov/news-events/alerts/2026/11/03/cisa-adds-one-known-exploited-vulnerability-catalog" rel="noopener noreferrer">CISA 공지</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119977" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-119977" rel="noopener noreferrer">CVE.org</a> · <a href="https://wordpress.org/news/2026/10/wordpress-7-1-4" rel="noopener noreferrer">WordPress 7.1.4</a></p>
+
+</article>
+<article class="card reveal">
+<h3>[실제 악용·KEV 미등재] CVE-2026-58115 Siemens SIMATIC IoT2050(Node-RED) 인증 누락</h3>
+<div class="tags"><span class="tag cve">CVE-2026-58115</span><span class="tag attack">T1190</span></div>
+<p>CVSS 10.0(NVD 게재, Siemens 제공·분석 대기) / EPSS 0.0089. VulnCheck가 10/30 허니팟에서 악성 Flow 배포 후 리눅스 봇 설치 시도 확인(T1190). 4.3.4.1 이상으로 업데이트 또는 Node-RED 제거. <a href="https://www.securityweek.com/critical-node-red-flaw-exploited-in-attacks/" rel="noopener noreferrer">SecurityWeek</a> · <a href="https://thehackernews.com/2026/11/attackers-exploit-critical-siemens.html" rel="noopener noreferrer">THN</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58115" rel="noopener noreferrer">NVD</a></p>
+
+</article>
+<article class="card reveal">
+<h3>[진행 중] Ivanti Connect Secure 제로데이 체인</h3>
+<div class="tags"><span class="tag cve">CVE-2026-104935</span><span class="tag cve">CVE-2026-111357</span><span class="tag cve">CVE-2026-118527</span><span class="tag attack">T1190</span><span class="tag attack">T1068</span><span class="tag attack">T1552</span></div>
+<p>CVE-2026-104935(CVSS 8.6, EPSS 0.889) + CVE-2026-111357(7.0) + CVE-2026-118527(4.3), 셋 다 KEV 등재. 10/13 패치만 적용한 장비도 추가 업데이트 필요. UTA0576이 VPN 인증정보·BitLocker 복구키 탈취(T1190, T1068, T1552). <a href="https://www.dailysecu.com/news/articleView.html?idxno=209274" rel="noopener noreferrer">데일리시큐</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-104935" rel="noopener noreferrer">NVD</a></p>
+
+</article>
+<article class="card reveal">
+<h3>CVE-2026-98432 리눅스 커널 IPv4 TCP UAF → 원격 RCE</h3>
+<div class="tags"><span class="tag cve">CVE-2026-98432</span></div>
+<p>CVSS 9.8(NVD 게재, 커널 CNA 제공·NVD 수신 단계) / EPSS 0.0076. Linux 4.4부터 존재, 인증 없이 열린 TCP 포트로 트리거. RHEL 8/9/10 패치 배포, Ubuntu는 테스트 채널만. <a href="https://thehackernews.com/2026/11/red-hat-patches-98-rated-linux-tcp-rce.html" rel="noopener noreferrer">THN</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-98432" rel="noopener noreferrer">NVD</a></p>
+
+</article>
+<article class="card reveal">
+<h3>Barracuda 체인(CVE-2026-116606 / CVE-2026-111560)</h3>
+<div class="tags"><span class="tag cve">CVE-2026-116606</span><span class="tag cve">CVE-2026-111560</span></div>
+<p>CVSS 9.3/8.6(NVD 게재, CNA 제공·분석 대기) / EPSS 0.0073/0.0047. 인증 우회+명령 주입으로 루트 획득, 관리 인터페이스 외부 노출 시 위험. <a href="https://thehackernews.com/2026/11/barracuda-flaws-could-be-chained-to.html" rel="noopener noreferrer">THN</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-116606" rel="noopener noreferrer">NVD</a></p>
+
+</article>
+<article class="card reveal">
+<h3>Android 11월 보안 업데이트</h3>
+<div class="tags"><span class="tag cve">CVE-2026-58868</span></div>
+<p>200개 이상 수정, Framework 무클릭 RCE CVE-2026-58868(NVD 분석 대기, EPSS 0.0021). <a href="https://www.securityweek.com/androids-november-2026-updates-patch-over-200-vulnerabilities/" rel="noopener noreferrer">SecurityWeek</a></p>
+
+</article>
+<article class="card reveal">
+<h3>Synology DSM 구버전 노린 C3RB3R 랜섬웨어</h3>
+<div class="tags"><span class="tag attack">T1190</span><span class="tag attack">T1486</span></div>
+<p>이미 패치된 취약점 악용, 업데이트 권고(T1190, T1486). <a href="https://thehackernews.com/2026/11/synology-nas-devices-targeted-in.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<h2 class="sec" id="s2"><span class="num">2</span> 침해사고</h2>
+<article class="card reveal">
+<h3>바이낸스 64.3억 달러 탈취 경위 공개</h3>
+<div class="tags"><span class="tag attack">T1195.002</span><span class="tag attack">T1566</span><span class="tag attack">T1204</span></div>
+<p>트로이목마화된 Homebrew 설치본, 가짜 채용 면접, 내부 AI 도구 악용이 결합된 다단계 공격(T1195.002, T1566, T1204). <a href="https://thehackernews.com/2026/11/binance-reveals-how-fake-job-interviews.html" rel="noopener noreferrer">THN</a> · <a href="https://www.bleepingcomputer.com/news/security/binance-says-fake-job-interview-led-to-63-billion-crypto-heist/" rel="noopener noreferrer">BleepingComputer</a></p>
+
+</article>
+<article class="card reveal">
+<h3>cPGuard 업데이트 채널 탈취</h3>
+<div class="tags"><span class="tag attack">T1195.002</span><span class="tag attack">T1078</span><span class="tag attack">T1003.008</span></div>
+<p>탈취 계정으로 업데이트 서버 침투 후 5.88.12~5.88.19에 백도어 스크립트 배포, 비밀번호 해시 수집(T1195.002, T1078, T1003.008). 업데이트 후에도 자격증명 교체 필요. <a href="https://thehackernews.com/2026/11/cpguard-update-channel-hijacked-to.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<article class="card reveal">
+<h3>WorkOS·Chainstack, AI 공격 프레임워크(ARTEX) 연계 침해</h3>
+<div class="tags"><span class="tag attack">T1199</span><span class="tag attack">T1078</span></div>
+<p>WorkOS는 영업용 내부 앱 침해, Chainstack은 서드파티 컴포넌트로 개발→운영 환경까지 확대돼 고객정보·비밀번호 해시 노출(T1199, T1078). <a href="https://www.bleepingcomputer.com/news/security/workos-says-attacker-used-artex-ai-to-breach-internal-sales-app/" rel="noopener noreferrer">BleepingComputer</a> · <a href="https://thehackernews.com/2026/11/chainstack-reports-production-systems.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<article class="card reveal">
+<h3>3AM 랜섬웨어, AI 에이전트 루프 의심 공격</h3>
+<div class="tags"><span class="tag attack">T1486</span><span class="tag attack">T1021</span></div>
+<p>영국 학교 약 50대 중 37대 암호화, 40~100초 간격의 반복 명령 패턴(T1486, T1021). <a href="https://www.bleepingcomputer.com/news/security/uk-school-estate-hit-by-3am-ransomware-in-suspected-ai-assisted-attack/" rel="noopener noreferrer">BleepingComputer</a></p>
+
+</article>
+<article class="card reveal">
+<h3>유럽 슈퍼마켓 냉장설비 2차 공격</h3>
+<div class="tags"><span class="tag attack">T0836</span></div>
+<p>6개국 100개 이상 매장, 일부 50°C까지 상승. 인터넷 노출 냉장 컨트롤러 조작(ICS T0836). <a href="https://www.securityweek.com/over-100-european-stores-hit-as-supermarket-fridge-attacks-resume/" rel="noopener noreferrer">SecurityWeek</a></p>
+
+</article>
+<article class="card reveal">
+<h3>유출</h3>
+
+<p>하버드대 동문 시스템 약 85만 계정, Frontline Education 130만 명 이상, 비밀번호 관리자 mSecure 의심 활동으로 비밀번호·2FA 재설정 권고. <a href="https://www.bleepingcomputer.com/news/security/harvard-university-data-breach-exposed-info-of-851-000-accounts/" rel="noopener noreferrer">하버드</a> · <a href="https://www.securityweek.com/frontline-education-data-breach-impacts-over-1-3-million/" rel="noopener noreferrer">Frontline</a> · <a href="https://thehackernews.com/2026/11/msecure-warns-users-to-change-passwords.html" rel="noopener noreferrer">mSecure</a></p>
+
+</article>
+<h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+<article class="card reveal">
+<h3>한양증권 외부 그룹웨어 해킹</h3>
+
+<p>10/29 비인가 접근 확인, 주민번호·계좌번호 포함 31건 유출. 제품명·취약점은 미공개. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209277" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>더존비즈온 백업(APO) 서버 해킹 여파 확산</h3>
+
+<p>켑코이에스, 하이브, 국기원, 더본코리아 등 유출 가능성 공지가 이어짐. 공격자가 백업 솔루션 취약점으로 침입해 암호화 데이터 일부 반출. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209299" rel="noopener noreferrer">켑코이에스</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209268" rel="noopener noreferrer">하이브</a></p>
+
+</article>
+<article class="card reveal">
+<h3>대통령, &#x27;사이버 보안 차르&#x27; 기구 검토 지시</h3>
+
+<p>같은 날 공군 1호기 탑승자 168명 명단 노출 건은 정식 수사로 전환(외부 악성코드 검사 사이트에 약 5개월 노출). <a href="https://www.dailysecu.com/news/articleView.html?idxno=209298" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>기업망 해킹도구 탐지 217만 건</h3>
+<div class="tags"><span class="tag attack">T1021</span><span class="tag attack">T1003</span></div>
+<p>카스퍼스키 KATA 4~9월 집계, Cobalt Strike·NetExec·SQLMap 순(T1021, T1003). <a href="https://www.dailysecu.com/news/articleView.html?idxno=209283" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI</h2>
+<article class="card reveal">
+<h3>AI가 내부망 장악 지휘</h3>
+
+<p>카스퍼스키, 오픈소스 침투시험 프레임워크 CyberStrikeAI 악용 사례 공개. 임플란트 설치 후 3~4일 만에 도메인 관리자 탈취. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209280" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>LLMjacking</h3>
+
+<p>Google GTIG·Mandiant, 탈취 API 키로 일부 기업에 최대 100만 달러 클라우드 요금 발생. <a href="https://www.bleepingcomputer.com/news/security/google-llmjacking-attacks-rack-up-1-million-in-cloud-ai-charges/" rel="noopener noreferrer">BleepingComputer</a></p>
+
+</article>
+<article class="card reveal">
+<h3>CrowdStrike, Fiddler·Dreadnode 인수 발표(보도 기준 약 4.95억 달러)</h3>
+
+<p>AI 에이전트 관측성과 AI 자동 보안 테스트를 Falcon에 통합. <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-to-acquire-dreadnode/" rel="noopener noreferrer">CrowdStrike</a> · <a href="https://www.securityweek.com/crowdstrike-reportedly-paying-495-million-for-ai-security-firms-fiddler-dreadnode/" rel="noopener noreferrer">SecurityWeek</a></p>
+
+</article>
+<article class="card reveal">
+<h3>Google, Android TV 박스 기반 XCPE 봇넷 130만 대 무력화.</h3>
+
+
+<p class="sources"><a href="https://www.securityweek.com/google-dismantles-xcpe-botnet-of-1-3-million-android-devices/" rel="noopener noreferrer">SecurityWeek</a></p>
+</article><nav class="issue-nav"><a href="../2026-11-01/index.html">이전 · 제5호 2026-11-01</a><a href="../../archive.html">아카이브</a><a href="../2026-11-05/index.html">다음 · 제7호 2026-11-05</a></nav>
+</div>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

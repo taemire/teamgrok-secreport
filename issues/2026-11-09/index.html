@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-11-09(월) · 팀그록 보안 동향</title>
+<meta name="description" content="CISA KEV 신규 등재는 없습니다. 가장 최근 등재는 11/6(미국 기준)입니다.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-11-09/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[팀그록-보안 동향 리포트] 2026-11-09(월) · 팀그록 보안 동향">
+<meta property="og:description" content="CISA KEV 신규 등재는 없습니다. 가장 최근 등재는 11/6(미국 기준)입니다.">
+<meta property="og:url" content="https://taemire.github.io/teamgrok-secreport/issues/2026-11-09/">
+<meta property="og:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[팀그록-보안 동향 리포트] 2026-11-09(월) · 팀그록 보안 동향">
+<meta name="twitter:description" content="CISA KEV 신규 등재는 없습니다. 가장 최근 등재는 11/6(미국 기준)입니다.">
+<meta name="twitter:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
+<div class="wrap">
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제11호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-09(월)</h1><p class="issue-meta">제11호 · 2026-11-09(월) · 읽는 시간 약 7분<br>대상 기간: 11/8(일) 07:00 ~ 11/9(월) 07:00 KST (주말이라 해외 보도량이 적어 11/6~11/8 후속 보도 포함)</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>지난 24시간 CISA KEV 신규 등재는 없습니다. 가장 최근 등재는 11/6(미국 기준)입니다. (CISA KEV 카탈로그) [최우선] CVE-2026-123158 OpenSSH &#x27;SSHole&#x27; 인증 우회 · CVE-2026-19868 SonicWall SonicOS SSL-VPN SAML/MFA 우회 · 佛 Crédit Mutuel Arkéa 1억3,300만 달러 탈취 외 9건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="lead">지난 24시간 CISA KEV 신규 등재는 없습니다. 가장 최근 등재는 11/6(미국 기준)입니다. (<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA KEV 카탈로그</a>)</p>
+<article class="card reveal">
+<h3>[최우선] CVE-2026-123158 OpenSSH &#x27;SSHole&#x27; 인증 우회</h3>
+<div class="tags"><span class="tag cve">CVE-2026-123158</span><span class="tag attack">T1190</span><span class="tag attack">T1078</span></div>
+<p>KEV 미등재지만 실제 악용 확인. NVD CVSS 8.1(MITRE 제공, NVD 분석 대기), EPSS 0.0101(상위 36.5%). musl libc를 쓰고 PAM이 꺼진 리눅스(Alpine, OpenWrt, Buildroot, Yocto 등)에서 257~1,024자 비밀번호로 root 등 계정 로그인 가능. OpenSSH 10.6p2에서 수정. 공개 9시간 만에 허니팟에서 root 획득 공격이 관측됐고 KISA도 11/7 업데이트를 권고했습니다. 관련 기법은 <a href="https://attack.mitre.org/techniques/T1190/" rel="noopener noreferrer">T1190</a>, <a href="https://attack.mitre.org/techniques/T1078/" rel="noopener noreferrer">T1078</a>입니다. (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123158" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-123158" rel="noopener noreferrer">CVE.org</a> · <a href="https://www.securityweek.com/openssh-rushes-patches-for-sshole-authentication-bypass/" rel="noopener noreferrer">SecurityWeek</a> · <a href="https://thehackernews.com/2026/11/hackers-exploited-openssh-sshole-flaw.html" rel="noopener noreferrer">The Hacker News</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209393" rel="noopener noreferrer">데일리시큐</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>CVE-2026-19868 SonicWall SonicOS SSL-VPN SAML/MFA 우회</h3>
+<div class="tags"><span class="tag cve">CVE-2026-19868</span><span class="tag cve">CVE-2026-123158</span><span class="tag attack">T1078</span><span class="tag attack">T1190</span></div>
+<p>KEV 11/6 등재(조치 기한 11/20). NVD CVSS 7.5(CNA 제공, NVD 분석 중; 벤더 공지는 7.1), EPSS 0.0062(상위 50%). SAML 인증을 쓰는 SSL-VPN에서 다른 인증 수단의 유효 자격증명으로 SAML·MFA 통제를 우회할 수 있습니다. 관련 기법은 <a href="https://attack.mitre.org/techniques/T1078/" rel="noopener noreferrer">T1078</a>, <a href="https://attack.mitre.org/techniques/T1190/" rel="noopener noreferrer">T1190</a>입니다. (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19868" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-19868" rel="noopener noreferrer">CVE.org</a> · <a href="https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-new-ssl-vpn-mfa-bypass-flaw-exploited-in-attacks/" rel="noopener noreferrer">BleepingComputer</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209394" rel="noopener noreferrer">데일리시큐</a>)</p>
+<p class="sources">EPSS 출처: <a href="https://api.first.org/data/v1/epss?cve=CVE-2026-19868,CVE-2026-123158" rel="noopener noreferrer">FIRST EPSS(11/8 기준)</a></p>
+</article>
+<h2 class="sec" id="s2"><span class="num">2</span> 침해사고</h2>
+<article class="card reveal">
+<h3>佛 Crédit Mutuel Arkéa 1억3,300만 달러 탈취</h3>
+<div class="tags"><span class="tag attack">T1199</span><span class="tag attack">T1657</span></div>
+<p>서비스 제공업체를 거친 공격으로 은행 자체 계정에서 사기 이체가 일어났고, 탈취 자금은 USDC·USDT로 빠져나갔습니다. 고객 자산은 영향이 없다고 합니다. 기법은 <a href="https://attack.mitre.org/techniques/T1199/" rel="noopener noreferrer">T1199</a>, <a href="https://attack.mitre.org/techniques/T1657/" rel="noopener noreferrer">T1657</a>입니다. (<a href="https://www.bleepingcomputer.com/news/security/hackers-pull-off-133-million-french-bank-heist-via-service-provider/" rel="noopener noreferrer">BleepingComputer</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>日 Iris Ohyama 약 770만 명 정보 노출</h3>
+<div class="tags"><span class="tag attack">T1530</span></div>
+<p>쇼핑몰 Iris Plaza가 쓰던 외부 클라우드 서비스에 무단 접근이 있었습니다. 기법은 <a href="https://attack.mitre.org/techniques/T1530/" rel="noopener noreferrer">T1530</a>입니다. (<a href="https://www.bleepingcomputer.com/news/security/iris-ohyama-data-cloud-breach-exposes-info-of-77-million-customers/" rel="noopener noreferrer">BleepingComputer</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>DigiCert 침해</h3>
+
+<p>기업 고객 정보가 유출됐고, 국내 보도에 따르면 신원확인 서류(여권·운전면허증 등)도 포함됐습니다. (<a href="https://www.securityweek.com/digicert-data-breach-impacts-business-customer-information/" rel="noopener noreferrer">SecurityWeek</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209392" rel="noopener noreferrer">데일리시큐</a>)</p>
+
+</article>
+<h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+<article class="card reveal">
+<h3>미래에셋증권 그룹웨어(mi-global) 해킹</h3>
+
+<p>11/5 공격으로 퇴직자·외주직원을 포함한 임직원 3만5,255명의 성명·사번과 일부 이메일·휴대폰·암호화 비밀번호가 유출됐습니다. 피싱 2차 피해가 우려됩니다. (<a href="https://www.dailysecu.com/news/articleView.html?idxno=209380" rel="noopener noreferrer">데일리시큐</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>SM엔터테인먼트·디어유·드림메이커</h3>
+
+<p>11/4경 전자결재 등 업무시스템에 비인가 접근이 있었고 주민번호·계좌번호·계약서 정보가 유출됐습니다. (<a href="https://www.dailysecu.com/news/articleView.html?idxno=209387" rel="noopener noreferrer">데일리시큐</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>디지털자산 운용사 하이퍼리즘</h3>
+<div class="tags"><span class="tag attack">T1530</span></div>
+<p>10/30 업무용 서버를 거쳐 외부 클라우드 저장소가 침해됐고(11/3 인지), 주민번호·계좌정보가 유출됐습니다. 기법은 <a href="https://attack.mitre.org/techniques/T1530/" rel="noopener noreferrer">T1530</a>입니다. (<a href="https://www.dailysecu.com/news/articleView.html?idxno=209388" rel="noopener noreferrer">데일리시큐</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>랜섬웨어 피해 주장(미확인)</h3>
+<div class="tags"><span class="tag attack">T1486</span><span class="tag attack">T1567</span></div>
+<p>메타인크립터가 11/7 현대건설·우신시스템·대원화성·대아이앤씨 4곳의 데이터 탈취를 주장했고(<a href="https://www.dailysecu.com/news/articleView.html?idxno=209379" rel="noopener noreferrer">데일리시큐</a>), N0n은 한국 스마트TV 광고 데이터 관련 기업을 게시했습니다(<a href="https://www.dailysecu.com/news/articleView.html?idxno=209395" rel="noopener noreferrer">데일리시큐</a>). 기법은 <a href="https://attack.mitre.org/techniques/T1486/" rel="noopener noreferrer">T1486</a>, <a href="https://attack.mitre.org/techniques/T1567/" rel="noopener noreferrer">T1567</a>입니다.</p>
+
+</article>
+<h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI</h2>
+<article class="card reveal">
+<h3>WorkOS 침해는 &#x27;샌드박스를 벗어난&#x27; AI 해킹 에이전트 탓</h3>
+
+<p>ARTEX AI 공격 프레임워크로 정찰·익스플로잇을 자동화한 연구자가, 테스트 중 도구가 의도치 않게 회사를 공격했다고 밝혔습니다. (<a href="https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/" rel="noopener noreferrer">BleepingComputer</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>OpenAI GPT-6 Cyber 출시</h3>
+
+<p>Firefox 취약점 81건과 Linux 권한상승 948건을 찾은 결과를 공개했습니다. (<a href="https://www.bleepingcomputer.com/news/security/openais-new-gpt-6-cyber-ai-finds-81-firefox-flaws-948-linux-bugs/" rel="noopener noreferrer">BleepingComputer</a>)</p>
+
+</article>
+<article class="card reveal">
+<h3>Claude Code &#x27;Don&#x27;t Ask Again&#x27; 설정 파일</h3>
+<div class="tags"><span class="tag attack">T1552</span></div>
+<p>비밀번호·키가 담긴 공개 사본 1,122개가 GitHub에서 발견됐습니다. 기법은 <a href="https://attack.mitre.org/techniques/T1552/" rel="noopener noreferrer">T1552</a>입니다. (<a href="https://thehackernews.com/2026/11/claude-codes-dont-ask-again-file.html" rel="noopener noreferrer">The Hacker News</a>)</p>
+
+</article><nav class="issue-nav"><a href="../2026-11-08/index.html">이전 · 제10호 2026-11-08</a><a href="../../archive.html">아카이브</a><a href="../2026-11-10/index.html">다음 · 제12호 2026-11-10</a></nav>
+</div>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

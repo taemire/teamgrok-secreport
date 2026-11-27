@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-11-11(수) · 팀그록 보안 동향</title>
+<meta name="description" content="CISA KEV 신규 6건 (11/10 등재) Barracuda ESG 인증 우회 CVE-2026-116606 + 명령 주입 CVE-2026-111560 (ESG·ADC·BMA·WCC·WAF·WSG) — CVSS 4.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-11-11/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[팀그록-보안 동향 리포트] 2026-11-11(수) · 팀그록 보안 동향">
+<meta property="og:description" content="CISA KEV 신규 6건 (11/10 등재) Barracuda ESG 인증 우회 CVE-2026-116606 + 명령 주입 CVE-2026-111560 (ESG·ADC·BMA·WCC·WAF·WSG) — CVSS 4.">
+<meta property="og:url" content="https://taemire.github.io/teamgrok-secreport/issues/2026-11-11/">
+<meta property="og:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[팀그록-보안 동향 리포트] 2026-11-11(수) · 팀그록 보안 동향">
+<meta name="twitter:description" content="CISA KEV 신규 6건 (11/10 등재) Barracuda ESG 인증 우회 CVE-2026-116606 + 명령 주입 CVE-2026-111560 (ESG·ADC·BMA·WCC·WAF·WSG) — CVSS 4.">
+<meta name="twitter:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
+<div class="wrap">
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제13호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-11(수)</h1><p class="issue-meta">제13호 · 2026-11-11(수) · 읽는 시간 약 7분<br>기준: 2026-11-10 07:00 ~ 2026-11-11 07:00 KST · 점수는 NVD 게시 CVSS(괄호 안은 점수 제공 주체) / FIRST EPSS(2026-11-10 기준)</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CISA KEV 신규 6건 (11/10 등재) Barracuda ESG 인증 우회 CVE-2026-116606 · Google Chromium XML Use-After-Free CVE-2026-125350 · Microsoft Outlook 스푸핑 제로데이 CVE-2026-124194 외 14건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="lead">CISA KEV 신규 6건 (11/10 등재)</p>
+<article class="card reveal">
+<h3>Barracuda ESG 인증 우회 CVE-2026-116606</h3>
+<div class="tags"><span class="tag cve">CVE-2026-116606</span><span class="tag cve">CVE-2026-111560</span><span class="tag attack">T1190</span></div>
+<p>+ <strong>명령 주입 CVE-2026-111560</strong> (ESG·ADC·BMA·WCC·WAF·WSG) — CVSS 4.0 9.3 / 8.6 (Mandiant CNA, NVD 분석 중) · EPSS 1.60%(상위 24%) / 1.06%(상위 35%). 체이닝 시 Admin UI 노출 장비 root 획득, Barracuda가 &quot;소수 조직 대상 악용&quot; 확인. <strong>KEV 조치기한 11/13</strong> · T1190</p>
+<p class="sources"><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-barracuda-email-security-gateway-flaws-to-get-root-access/" rel="noopener noreferrer">BleepingComputer</a> · <a href="https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection" rel="noopener noreferrer">Barracuda 권고</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-116606" rel="noopener noreferrer">NVD-116606</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-111560" rel="noopener noreferrer">NVD-111560</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-116606" rel="noopener noreferrer">CVE.org</a></p>
+</article>
+<article class="card reveal">
+<h3>Google Chromium XML Use-After-Free CVE-2026-125350</h3>
+<div class="tags"><span class="tag cve">CVE-2026-125350</span><span class="tag attack">T1189</span></div>
+<p>CVSS 3.1 8.8 (Chrome CNA) · EPSS 미산정. 조작된 웹페이지로 샌드박스 내 코드 실행, Chrome·Edge·Opera 등 영향. 기한 11/24 · T1189</p>
+<p class="sources"><a href="https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html" rel="noopener noreferrer">Chrome Releases</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125350" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-125350" rel="noopener noreferrer">CVE.org</a></p>
+</article>
+<article class="card reveal">
+<h3>Microsoft Outlook 스푸핑 제로데이 CVE-2026-124194</h3>
+<div class="tags"><span class="tag cve">CVE-2026-124194</span><span class="tag attack">T1566.001</span><span class="tag attack">T1187</span></div>
+<p>CVSS 3.1 6.5 (Microsoft CNA) · EPSS 미산정. 조작된 메시지 파일을 열면 경고 없이 공격자 서버에 접속해 NTLMv2 해시 유출(미리보기 창은 해당 없음). 11월 패치 화요일 유일한 악용 제로데이, 발견자 공로에 Claude 활용 명시. 기한 11/24 · T1566.001, T1187</p>
+<p class="sources"><a href="https://www.securityweek.com/exploited-outlook-zero-day-among-1094-flaws-patched-by-microsoft/" rel="noopener noreferrer">SecurityWeek</a> · <a href="https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2026-124194" rel="noopener noreferrer">MSRC</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124194" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-124194" rel="noopener noreferrer">CVE.org</a></p>
+</article>
+<article class="card reveal">
+<h3>Cisco BroadWorks XXE CVE-2026-20320</h3>
+<div class="tags"><span class="tag cve">CVE-2026-20320</span><span class="tag attack">T1190</span></div>
+<p>CVSS 3.1 7.5 (Cisco CNA) · EPSS 0.39%. 비인증 원격 공격자가 민감 설정 정보 열람. 기한 11/24 · T1190</p>
+<p class="sources"><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-bworks-xxe-uwUd7CEt" rel="noopener noreferrer">Cisco 권고</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20320" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-20320" rel="noopener noreferrer">CVE.org</a></p>
+</article>
+<article class="card reveal">
+<h3>Openwave Webtop Media Transcoder CVE-2026-111793</h3>
+<div class="tags"><span class="tag cve">CVE-2026-111793</span><span class="tag cve">CVE-2026-116928</span><span class="tag cve">CVE-2026-118146</span><span class="tag cve">CVE-2026-124194</span></div>
+<p>CVSS 3.1 4.3 (MITRE CNA) · EPSS 0.27%. 인증 사용자가 의도치 않은 문서 유형 변환 가능. 기한 11/24</p><p><strong>KEV 외 긴급</strong>: MS 11월 패치 화요일 — 집계 기준에 따라 1,093~1,235건(매체별 상이). 주목 항목은 Exchange 경유 제로클릭 Windows Search RCE CVE-2026-116928, AD DS RCE CVE-2026-118146(CVSS 8.8), CVSS 9.8 Windows LDAP 취약점. <a href="https://cyberscoop.com/microsoft-patch-tuesday-november-2026/" rel="noopener noreferrer">CyberScoop</a> · <a href="https://www.tenable.com/blog/microsoft-november-2026-patch-tuesday-addresses-1093-cves-CVE-2026-124194" rel="noopener noreferrer">Tenable</a> · <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-november-2026-patch-tuesday-fixes-1-235-flaws-outlook-zero-day/" rel="noopener noreferrer">BleepingComputer</a></p>
+<p class="sources"><a href="https://jvn.jp/en/vu/JVNVU93403064/" rel="noopener noreferrer">JVN</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-111793" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-111793" rel="noopener noreferrer">CVE.org</a></p>
+</article>
+<h2 class="sec" id="s2"><span class="num">2</span> 침해사고</h2>
+<article class="card reveal">
+<h3>Vanderbilt University, BYOD 랜섬웨어</h3>
+<div class="tags"><span class="tag attack">T1486</span><span class="tag attack">T1078</span><span class="tag attack">T1567</span></div>
+<p>학교 측이 &quot;활성 사이버 사고&quot; 확인, 기기 종료·Wi-Fi 차단 지시. BYOD는 DB 암호화와 SSN 100만 건 이상 탈취, DC 장악을 주장(학교는 미확인). T1486, T1078(DC 장악 주장), T1567 <a href="https://www.bleepingcomputer.com/news/security/vanderbilt-university-hit-in-byod-ransomware-attack-data-theft-claimed/" rel="noopener noreferrer">BleepingComputer</a> · <a href="https://www.theregister.com/cyber-crime/2026/11/10/ransomware-threat-blares-from-vanderbilt-university-computers-during-cyberattack/5308687" rel="noopener noreferrer">The Register</a></p>
+
+</article>
+<article class="card reveal">
+<h3>NEAR AI, SGLang RCE로 침해</h3>
+<div class="tags"><span class="tag attack">T1190</span><span class="tag attack">T1552</span></div>
+<p>추론 서버에서 코드 실행. 사용자 약 100명 계정 정보, 에이전트 18개의 대화 기록·로그, 고객 API 키 2개 노출. TEE는 내부에서 도는 소프트웨어 취약점을 막지 못함. T1190, T1552 <a href="https://thehackernews.com/2026/11/sglang-rce-exploit-breaches-near-ai.html" rel="noopener noreferrer">The Hacker News</a></p>
+
+</article>
+<h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+<article class="card reveal">
+<h3>금융보안원 해킹</h3>
+
+<p>정보보호 상시평가 사이트가 뚫려 행정서식 약 200건, 금융사 직원 개인정보 300여 건, 마스킹된 이용자 정보 350여 건 유출. 고객 민감정보는 없다고 밝힘. IP를 수시로 바꿔 정상 접근처럼 위장. <a href="https://www.yna.co.kr/view/AKR20261110174751002" rel="noopener noreferrer">연합뉴스</a></p>
+
+</article>
+<article class="card reveal">
+<h3>한일네트웍스(유베이스 그룹) 랜섬웨어</h3>
+<div class="tags"><span class="tag attack">T1486</span></div>
+<p>11/2 일부 서버 피해, 회사는 &quot;유출 없음&quot; 입장. 카드사 등 금융 고객사가 있어 금융당국이 전 금융사에 자체 점검 지시. T1486 <a href="https://www.boannews.com/news/articleView.html?idxno=147152" rel="noopener noreferrer">보안뉴스</a></p>
+
+</article>
+<article class="card reveal">
+<h3>더존비즈온 APO 백업서비스 침해 확산</h3>
+<div class="tags"><span class="tag attack">T1195</span></div>
+<p>NH농협은행 AI 자회사 애자일소다(임직원·금융·급여정보 유출 가능성), 전남정보문화산업진흥원이 유출 의심 기업 목록에 추가. 성현회계법인은 유출 없음 확인. T1195(공급망) <a href="https://www.boannews.com/news/articleView.html?idxno=147151" rel="noopener noreferrer">보안뉴스</a></p>
+
+</article>
+<h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI</h2>
+<article class="card reveal">
+<h3>AI 코딩 에이전트 시크릿 유출</h3>
+<div class="tags"><span class="tag attack">T1552.001</span></div>
+<p>Apiiro 조사 결과 공개 GitHub 저장소 약 2,000곳에서 자격증명 2,539건 발견. Claude Code의 &quot;다시 묻지 않기&quot;가 비밀값이 담긴 명령을.claude/settings.local.json에 저장해 커밋됨. T1552.001 <a href="https://www.darkreading.com/cyber-risk/ai-coding-agents-leak-secrets-github" rel="noopener noreferrer">Dark Reading</a></p>
+
+</article>
+<article class="card reveal">
+<h3>AI 에이전트 프레임워크 취약점</h3>
+<div class="tags"><span class="tag cve">CVE-2026-102610</span><span class="tag cve">CVE-2026-125368</span></div>
+<p>fast-agent serve가 기본값으로 0.0.0.0에 인증 없이 MCP 노출(--shell 시 원격 명령 실행, CVE-2026-102610, 0.7.21 수정). OmniAgent는 &quot;find로 시작하면 안전&quot; 허용목록을 -execdir로 우회(CVE-2026-125368, 미수정). <a href="https://github.com/advisories/GHSA-9vhv-g5hf-m7m7" rel="noopener noreferrer">GHSA fast-agent</a> · <a href="https://github.com/advisories/GHSA-3ph8-93x7-786r" rel="noopener noreferrer">GHSA OmniAgent</a></p>
+
+</article>
+<article class="card reveal">
+<h3>Palo Alto Networks, Data Security MCP Server 정식 출시</h3>
+
+<p>엔터프라이즈 DLP를 Claude Code·Cursor 등 MCP 에이전트와 연결(고객 환경에 로컬 배포). <a href="https://www.paloaltonetworks.com/blog/sase/introducing-the-palo-alto-networks-data-security-mcp-server/" rel="noopener noreferrer">PANW 블로그</a></p>
+
+</article><nav class="issue-nav"><a href="../2026-11-10/index.html">이전 · 제12호 2026-11-10</a><a href="../../archive.html">아카이브</a><a href="../2026-11-12/index.html">다음 · 제14호 2026-11-12</a></nav>
+</div>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

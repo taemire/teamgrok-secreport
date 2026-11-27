@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-11-01(일) · 팀그록 보안 동향</title>
+<meta name="description" content="CISA KEV 신규 등재: 지난 24시간 없음(마지막 등재 10/30, 미국 시간). 직전 등재된 Ivanti 2건은 공격 체인 세부가 새로 공개돼 다시 짚습니다.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-11-01/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[팀그록-보안 동향 리포트] 2026-11-01(일) · 팀그록 보안 동향">
+<meta property="og:description" content="CISA KEV 신규 등재: 지난 24시간 없음(마지막 등재 10/30, 미국 시간). 직전 등재된 Ivanti 2건은 공격 체인 세부가 새로 공개돼 다시 짚습니다.">
+<meta property="og:url" content="https://taemire.github.io/teamgrok-secreport/issues/2026-11-01/">
+<meta property="og:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[팀그록-보안 동향 리포트] 2026-11-01(일) · 팀그록 보안 동향">
+<meta name="twitter:description" content="CISA KEV 신규 등재: 지난 24시간 없음(마지막 등재 10/30, 미국 시간). 직전 등재된 Ivanti 2건은 공격 체인 세부가 새로 공개돼 다시 짚습니다.">
+<meta name="twitter:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
+<div class="wrap">
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제5호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-01(일)</h1><p class="issue-meta">제5호 · 2026-11-01(일) · 읽는 시간 약 4분<br>기준: 10/31 07:00 ~ 11/01 07:00 KST</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>• CISA KEV 신규 등재: 지난 24시간 없음(마지막 등재 10/30, 미국 시간). 직전 등재된 Ivanti 2건은 공격 체인 세부가 새로 공개돼 다시 짚습니다. CVE-2026-111357 · CVE-2026-118527 · 기타: 워드프레스 RCE 취약점에 24시간 동안 약 6만3천 건 공격 시도 관측. [데일리시큐](https://www.dailysecu.com/news/articleView.html?idxno=209203) 외 8건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<ul class="lead"><li>CISA KEV 신규 등재: 지난 24시간 없음(마지막 등재 10/30, 미국 시간). 직전 등재된 Ivanti 2건은 공격 체인 세부가 새로 공개돼 다시 짚습니다.</li></ul>
+<article class="card reveal">
+<h3>CVE-2026-111357</h3>
+<div class="tags"><span class="tag cve">CVE-2026-111357</span></div>
+<p>Ivanti Connect Secure 권한 상승(root), NVD CVSS 7.0(분석 완료), EPSS 0.0053(백분위 45%), KEV 조치기한 11/02. CVE.org 설명: dsinvoked 브로커가 DSCache 설정을 신뢰하는 방식의 결함, 2026년 10월 실제 악용 확인. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-111357" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-111357" rel="noopener noreferrer">CVE.org</a></p>
+
+</article>
+<article class="card reveal">
+<h3>CVE-2026-118527</h3>
+<div class="tags"><span class="tag cve">CVE-2026-118527</span><span class="tag cve">CVE-2026-104935</span><span class="tag attack">T1190</span><span class="tag attack">T1068</span><span class="tag attack">T1552</span></div>
+<p>Ivanti Connect Secure 예측 가능한 식별자 생성, NVD 분석 대기(NVD·CVE.org 조회 결과 레코드 미공개), EPSS 미산출, KEV 조치기한 11/13.</p><p>→ Volexity가 보고한 UTA0576이 인증 우회 CVE-2026-104935(CVSS 8.6, 10/13 KEV 등재)와 묶어 비인증 root 실행 체인을 구성했고, 웹셸 대신 자격증명·AD 메타데이터·BitLocker 복구 키 탈취에 집중했다고 합니다. ATT&amp;CK: T1190, T1068, T1552. 두 건 모두 패치 버전이 나와 있으니 즉시 적용 권장. <a href="https://thehackernews.com/2026/10/attackers-chain-three-ivanti-connect.html" rel="noopener noreferrer">The Hacker News</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA KEV</a></p>
+
+</article>
+<article class="card reveal">
+<h3>기타: 워드프레스 RCE 취약점에 24시간 동안 약 6만3천 건 공격 시도 관측. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209203" rel="noopener noreferrer">데일리시큐</a></h3>
+
+
+
+</article>
+<h2 class="sec" id="s2"><span class="num">2</span> 침해사고</h2>
+<p class="lead">데이터 유출</p>
+<article class="card reveal">
+<h3>Chainalysis 침해</h3>
+
+<p>외부 공격자가 &#x27;공격형 에이전틱 기법&#x27;으로 내부 시스템·도구에 접근해 고객 사용자 ID·이름·이메일·조직 역할 정보가 노출. 조사 콘텐츠·인증정보·세션 토큰 접근은 없었다고 밝힘. 구체적 수법은 비공개. <a href="https://thehackernews.com/2026/10/chainalysis-confirms-intrusion-into.html" rel="noopener noreferrer">The Hacker News</a></p>
+
+</article>
+<article class="card reveal">
+<h3>ChatGPT 공유 링크 취약점</h3>
+<div class="tags"><span class="tag attack">T1204.001</span></div>
+<p>(연구 사례, 실제 악용 보고 없음): 악성 공유 링크를 열기만 해도 피해자 세션에서 공격자 코드가 실행돼 비공개 대화를 읽을 수 있었음. 10/18 제보, 8일 만에 OpenAI가 P1으로 수정. ATT&amp;CK: T1204.001. <a href="https://thehackernews.com/2026/10/a-shared-chatgpt-link-could-run.html" rel="noopener noreferrer">The Hacker News</a></p>
+
+</article>
+<h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+<article class="card reveal">
+<h3>더존비즈온 백업서버 침해 여파 확산</h3>
+<div class="tags"><span class="tag attack">T1199</span></div>
+<p>아산·천안충무병원(거래처 계좌정보 등), 창비·창비교육, KLPGA, 국립박물관단지, 재원푸드, 펫닥, 위드유, 참존오토모티브 등이 잇따라 유출 가능성 공지. 공격 경로·침해일은 미공개. 고객사 입장에서는 T1199(신뢰 관계 악용) 유형의 공급망 피해. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209198" rel="noopener noreferrer">데일리시큐(병원)</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209214" rel="noopener noreferrer">데일리시큐(KLPGA)</a></p>
+
+</article>
+<article class="card reveal">
+<h3>현대이지웰</h3>
+<div class="tags"><span class="tag attack">T1190</span></div>
+<p>10/29 21시경 회원정보 조회 API 비정상 접근 인지, 이름·생년월일·성별·휴대폰·ID·이메일·주소 7개 항목 유출 확인. 피해 규모·수법 비공개(T1190 추정). <a href="https://www.dailysecu.com/news/articleView.html?idxno=209204" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>브이티코스메틱</h3>
+<div class="tags"><span class="tag attack">T1078</span></div>
+<p>탈취한 임직원 계정으로 ERP 무단 접속(10/22~23), 고객 주문정보와 과거 임직원·거래처 주민번호·계좌정보 유출. ATT&amp;CK: T1078. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209215" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>G마켓</h3>
+
+<p>고객이 보관하던 전자쿠폰 핀번호가 제3자에게 무단 사용돼 KISA 신고. 원인과 개인정보 유출 여부는 조사 중. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209205" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI</h2>
+<article class="card reveal">
+<h3>허깅페이스 악성 모델</h3>
+<div class="tags"><span class="tag attack">T1195</span><span class="tag attack">T1496</span></div>
+<p>Pluto Security가 7개 계정, 31개 저장소에서 GPU 채굴기·백도어를 심은 모델 발견(누적 다운로드 3만2천 회 이상). trust_remote_code=True로 로드 시 실행되고, 삭제 후 새 계정으로 재유포. ATT&amp;CK: T1195, T1496. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209200" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>위 Chainalysis 사례처럼 AI 에이전트를 공격에 쓰는 사례가 이어지고 있습니다(중국 배후 Vapor Panda의 ARTEX 프레임워크 언급).</h3>
+
+
+
+</article><nav class="issue-nav"><a href="../2026-10-31/index.html">이전 · 제4호 2026-10-31</a><a href="../../archive.html">아카이브</a><a href="../2026-11-04/index.html">다음 · 제6호 2026-11-04</a></nav>
+</div>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-11-14(토) · 팀그록 보안 동향</title>
+<meta name="description" content="CISA KEV 신규 2건: Check Point Gaia OS 권한 상승 제로데이 CVE-2026-123039(실제 악용)와 UnrealIRCd 서버 명령 주입 CVE-2026-114713. 조치기한은 11/16입니다.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-11-14/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[팀그록-보안 동향 리포트] 2026-11-14(토) · 팀그록 보안 동향">
+<meta property="og:description" content="CISA KEV 신규 2건: Check Point Gaia OS 권한 상승 제로데이 CVE-2026-123039(실제 악용)와 UnrealIRCd 서버 명령 주입 CVE-2026-114713. 조치기한은 11/16입니다.">
+<meta property="og:url" content="https://taemire.github.io/teamgrok-secreport/issues/2026-11-14/">
+<meta property="og:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[팀그록-보안 동향 리포트] 2026-11-14(토) · 팀그록 보안 동향">
+<meta name="twitter:description" content="CISA KEV 신규 2건: Check Point Gaia OS 권한 상승 제로데이 CVE-2026-123039(실제 악용)와 UnrealIRCd 서버 명령 주입 CVE-2026-114713. 조치기한은 11/16입니다.">
+<meta name="twitter:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
+<div class="wrap">
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제16호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-14(토)</h1><p class="issue-meta">제16호 · 2026-11-14(토) · 읽는 시간 약 17분<br>기준: 2026-11-13 07:00 ~ 2026-11-14 07:00 KST · 점수는 NVD 게시 CVSS(괄호 안은 점수 제공 주체) / FIRST EPSS(백분위)</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CISA KEV에 2건이 새로 올라왔습니다. Check Point Gaia OS 권한 상승 제로데이(CVE-2026-123039, 7.8, 실제 악용)와 UnrealIRCd 서버 명령 주입(CVE-2026-114713, 8.6)이며, 조치기한은 11/16입니다. Check Point 게이트웨이는 PHP2Shell과 이 제로데이로 연쇄 침해돼 ESXi 와이퍼 공격까지 받았습니다. FBI는 AI 공격 프레임워크 Artex 경보를 냈고, 국내에서는 KB캐피탈과 ‘모두의 창업’ AI 공급기업에서 개인정보가 유출됐습니다.</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="lead"><strong>CISA KEV 신규 등재 2건</strong> (11/13 등재, 조치기한 11/16, 카탈로그 갱신 11/14 05:24 KST).</p>
+<p class="lead"><a href="https://www.cisa.gov/news-events/alerts/2026/11/13/cisa-adds-two-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA 공지</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123039" rel="noopener noreferrer">NVD-123039</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-114713" rel="noopener noreferrer">NVD-114713</a></p>
+<article class="card reveal">
+<h3>① Check Point Gaia OS DynamicCLI 권한 상승 제로데이</h3>
+<div class="tags"><span class="tag cve">CVE-2026-123039</span><span class="tag attack">T1068</span></div>
+<p>Gaia OS의 DynamicCLI 데몬(dynamic_server)은 root로 실행되면서, 누구나 쓸 수 있는 로컬 소켓(/tmp/dynamic_socket)을 인증 없이 열어 둡니다. 그래서 인증된 로컬 사용자가 이 소켓에 명령을 보내면 root 권한으로 실행됩니다(CWE-732·CWE-862). NVD는 아직 분석 중이며, 위 점수는 Check Point(CNA)가 매긴 CVSS 3.1 7.8입니다.</p><p>Check Point는 수십 개(“a couple of dozen”) 고객사에서 실제 악용을 확인했다고 밝혔습니다. 영향 대상은 Firewall, Security Gateway, Security Management Server, Multi-Domain, Maestro 등 R81~R82.20 버전입니다. 바로 핫픽스를 적용할 수 없다면 임시 조치로 dynamic_server 프로세스를 멈추고 재시작되지 않게 막아야 합니다. CISA는 KEV 조치기한을 11/16로 정했고, 포렌식 분류(forensic triage) 대상으로 지정했습니다. 실제 공격 흐름은 2번 섹션 첫 항목에 정리했습니다. T1068</p>
+<p class="sources"><a href="https://www.bleepingcomputer.com/news/security/check-point-patches-zero-day-that-lets-hackers-get-root-access/" rel="noopener noreferrer">BleepingComputer</a> · <a href="https://support.checkpoint.com/results/sk/sk1000362" rel="noopener noreferrer">Check Point sk1000362</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123039" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-123039" rel="noopener noreferrer">CVE.org</a></p>
+</article>
+<article class="card reveal">
+<h3>② UnrealIRCd labeled-response 서버 명령 주입</h3>
+<div class="tags"><span class="tag cve">CVE-2026-114713</span><span class="tag attack">T1190</span></div>
+<p>UnrealIRCd 6.0.0부터 6.2.7.1 이전 버전까지는 labeled-response 모듈이 IRCv3 「label」 메시지 태그를 이스케이프하지 않은 채 응답에 그대로 넣습니다. 이 때문에 서버가 2대 이상 연결된 네트워크에서는 일반 사용자도 서버 간 명령을 주입할 수 있고, 주입된 명령은 서버 권한으로 실행됩니다(CWE-140). 6.2.7.1 이상으로 업데이트해야 합니다.</p><p>NVD는 분석 중이며, 위 점수는 MITRE(CNA)가 매긴 CVSS 3.1 8.6입니다. CISA SSVC 평가는 악용 「active」, 자동화 가능 「yes」입니다. 랜섬웨어 연관 여부는 알려지지 않았습니다(Unknown). T1190</p>
+<p class="sources"><a href="https://www.cisa.gov/news-events/alerts/2026/11/13/cisa-adds-two-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA 공지</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-114713" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-114713" rel="noopener noreferrer">CVE.org</a></p>
+</article>
+<article class="card reveal">
+<h3>③ Fortinet 제품군 98건 공개(치명 19건)</h3>
+<div class="tags"><span class="tag cve">CVE-2026-126170</span><span class="tag cve">CVE-2026-126262</span><span class="tag cve">CVE-2026-126253</span><span class="tag attack">T1190</span></div>
+<p>FortiOS·FortiManager·FortiAnalyzer 등에서 98건이 공개됐고, 영국 NHS 권고에 따르면 그중 19건이 치명적 등급입니다. 대표 취약점은 <strong>CVE-2026-126170</strong>(FortiAnalyzer 출력 처리 결함, CVSS 3.1 9.8, EPSS 0.0063·51%), <strong>CVE-2026-126262</strong>(FortiAnalyzer SQL 삽입, NVD에 게시된 Fortinet 점수 9.8, 데일리시큐 표기는 9.3, EPSS 0.0063·51%), <strong>CVE-2026-126253</strong>(FortiOS 인증 우회, 9.3, EPSS 0.0037·32%)입니다. 셋 다 Fortinet(CNA)이 매긴 점수이며 NVD는 아직 분석 중입니다.</p><p>실제 악용 사례는 명시되지 않았지만, NHS는 기술 세부사항이 공개되면 악용 가능성이 높다고 봤습니다. 수정 기준은 7.4 계열이 FortiOS 7.4.13·FortiManager 7.4.12, 7.6 계열이 7.6.8입니다. T1190</p>
+<p class="sources"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209510" rel="noopener noreferrer">데일리시큐</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126170" rel="noopener noreferrer">NVD-126170</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126262" rel="noopener noreferrer">NVD-126262</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126253" rel="noopener noreferrer">NVD-126253</a></p>
+</article>
+<article class="card reveal">
+<h3>④ PostgreSQL 52건 패치 — 22년 된 타입 혼동 RCE</h3>
+<div class="tags"><span class="tag cve">CVE-2026-6460</span><span class="tag attack">T1190</span><span class="tag attack">T1059</span></div>
+<p>객체 생성 권한이 있는 DB 사용자가 복합 타입 필드의 타입을 바꾸는 방식(ALTER ... SET DATA TYPE 등)으로 서버에서 OS 사용자 권한의 코드를 실행할 수 있습니다. 18.7·17.12·16.16·15.20·14.25 이전 모든 버전이 영향을 받고, 완전히 막으려면 설치된 C 언어 확장도 다시 빌드해야 합니다.</p><p>실제 공격 보고는 없지만, 연구자 Mehmet Ince가 18.6에서 동작하는 익스플로잇을 공개했습니다. 크래시와 메모리 주소 유출 단계까지 공개됐고, 명령을 실행하는 마지막 단계의 SQL은 공개되지 않았습니다. T1190, T1059</p>
+<p class="sources"><a href="https://thehackernews.com/2026/11/postgresql-patches-52-flaws-including.html" rel="noopener noreferrer">The Hacker News</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-6460" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-6460" rel="noopener noreferrer">CVE.org</a></p>
+</article>
+<article class="card reveal">
+<h3>⑤ AMD SEV-SNP 기밀 VM 공격 「Mior」·「Skyfall」</h3>
+
+<p>두 공격 모두 악성 호스트가 SEV-SNP로 보호된 VM 내부 데이터를 읽을 수 있습니다. Mior는 VM 메모리를 변조하고 증명 보고서까지 위조할 수 있습니다. 공격하려면 하이퍼바이저를 장악해야 하고, Mior는 BIOS 장악도 필요합니다.</p><p>AMD는 서버 제조사에 플랫폼 펌웨어를 Skyfall용은 11월, Mior용은 12월에 제공할 예정입니다. 고객은 서버 제조사에서 BIOS 업데이트를 받아야 합니다. 이 리포트에서는 CVE와 점수를 확인하지 못했습니다.</p>
+<p class="sources"><a href="https://thehackernews.com/2026/11/new-mior-and-skyfall-attacks-let-rogue.html" rel="noopener noreferrer">The Hacker News</a></p>
+</article>
+<h2 class="sec" id="s2"><span class="num">2</span> 침해사고·랜섬웨어·데이터 유출</h2>
+<article class="card reveal">
+<h3>Check Point 게이트웨이 PHP2Shell 침투 → TSGA 백도어 → ESXi 와이퍼</h3>
+<div class="tags"><span class="tag cve">CVE-2026-109618</span><span class="tag cve">CVE-2026-123039</span><span class="tag attack">T1190</span><span class="tag attack">T1068</span><span class="tag attack">T1505.003</span><span class="tag attack">T1046</span><span class="tag attack">T1021.004</span><span class="tag attack">T1485</span></div>
+<p>공격자는 패치가 나온 지 약 1주 뒤인 10/30부터 Mobile Access 포털의 PHP2Shell 취약점(CVE-2026-109618·109619, KEV 10/26 등재, EPSS 0.99999)으로 처음 침투했고, 이어 CVE-2026-123039로 root 권한을 얻었습니다. 그다음 웹셸과 TSGA 백도어(TSProxy 포함)를 설치하고 gogo 스캐너로 내부망을 정찰했습니다. 이후 vpxuser 계정을 이용해 SSH로 ESXi 호스트로 이동한 뒤 와이퍼 destroy_v6를 실행했습니다.</p><p>1차 공격(10/30)은 이스라엘 조직을 겨냥했고 정치적 메모 「DREAM_ANNEXATION.txt」가 남았습니다. 2차 공격(11/2)은 여러 나라와 업종으로 퍼졌지만 파괴 행위는 확인되지 않았습니다. Check Point는 이 도구를 중국 연계 그룹(UNC5221)이 쓰는 PhiliKit과 잠정적으로 연결했지만, 귀속을 확정하지는 않았습니다.</p><p>Check Point는 모든 관리 서버와 게이트웨이에 November Jumbo Hotfix를 적용하라고 권고했습니다. 침해 여부는 upload_progress_pwn 세션 파일, CPconfigdaemon 프로세스, 방화벽 로그 공백, 게이트웨이에서 ESXi로 나간 SSH 연결로 확인할 수 있습니다. T1190, T1068, T1505.003, T1046, T1021.004, T1485</p>
+<p class="sources"><a href="https://www.bleepingcomputer.com/news/security/check-point-gateways-hacked-via-php2shell-to-deploy-vmware-esxi-wiper/" rel="noopener noreferrer">BleepingComputer</a> · <a href="https://thehackernews.com/2026/11/hackers-exploit-php2shell-flaws-in.html" rel="noopener noreferrer">The Hacker News</a> · <a href="https://www.securityweek.com/php2shell-exploited-in-destructive-check-point-gateway-attacks/" rel="noopener noreferrer">SecurityWeek</a></p>
+</article>
+<article class="card reveal">
+<h3>Expedia, 서드파티 데이터 플랫폼 경유 공급망 침해 확인</h3>
+<div class="tags"><span class="tag attack">T1199</span><span class="tag attack">T1078.004</span><span class="tag attack">T1552</span><span class="tag attack">T1530</span></div>
+<p>Expedia는 침해된 서드파티 데이터 플랫폼 업체의 신뢰 접근을 거쳐 자사 시스템에 접근당했다고 확인했습니다. 업체명과 유출 범위는 밝히지 않았습니다. 갈취 그룹 n0n은 로열티 데이터 8억 3천만 행 등 1TB가 넘는 데이터를 확보했다고 주장하지만, 검증되지는 않았습니다.</p><p>Wiz·Sentra가 공개한 Qubole 사건(10/14~26)과 수법이 비슷합니다. 이 사건에서 공격자는 Qubole의 AWS 계정을 신뢰하는 고객 IAM 역할을 이용해 Secrets Manager·SSM의 비밀값과 S3 데이터를 가져갔고, 사용을 중단한 고객의 미삭제 역할도 악용됐습니다. 다만 Expedia는 이 업체가 Qubole인지 확인하지 않았습니다. T1199, T1078.004, T1552, T1530</p>
+<p class="sources"><a href="https://skift.com/2026/11/12/expedia-confirms-cyberattack-through-third-party-vendor/" rel="noopener noreferrer">Skift</a> · <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-trusted-aws-access-to-breach-multiple-cloud-environments/" rel="noopener noreferrer">BleepingComputer(Qubole)</a></p>
+</article>
+<article class="card reveal">
+<h3>FBI: 북한 ‘FaceStealer’ 딥페이크 화상회의로 4억 달러+ 탈취 · Binance 탈취 자산 12억 달러+ 압류</h3>
+<div class="tags"><span class="tag attack">T1656</span><span class="tag attack">T1566</span><span class="tag attack">T1204</span></div>
+<p>FBI는 북한 연계 공격자가 최근 18개월 동안 몰래 녹화한 영상과 딥페이크를 쓴 가짜 화상회의로 암호화폐와 Web3 업계 종사자를 노려 4억 달러 이상을 탈취했다고 밝혔고, 관련 클라우드 인프라를 압수했습니다. 같은 날 미 법무부는 TraderTraitor가 Binance 해킹으로 탈취한 자산 가운데 12억 달러 이상에 대한 압류·동결을 법원에서 승인받았습니다(전체 동결액은 27억 달러 이상). T1656, T1566, T1204</p>
+<p class="sources"><a href="https://thehackernews.com/2026/11/fbi-says-north-korean-hackers-stole.html" rel="noopener noreferrer">The Hacker News</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209508" rel="noopener noreferrer">데일리시큐(FaceStealer)</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209509" rel="noopener noreferrer">데일리시큐(Binance)</a></p>
+</article>
+<article class="card reveal">
+<h3>바라쿠다 내부 클라우드 침해 — 미폐기 협력사 키, ARTEX와 일치하는 활동</h3>
+<div class="tags"><span class="tag attack">T1078.004</span><span class="tag attack">T1199</span></div>
+<p>프로젝트가 끝난 뒤에도 폐기하지 않은 협력사용 클라우드 키를 공격자가 손에 넣었고, 이 키로 11/1~2 약 44시간 동안 클라우드 계정 10여 개에 접근했습니다. 공격자가 접근한 시스템에는 XDR이 M365·Google Workspace·엔드포인트와 연동할 때 쓰는 키가 저장돼 있었지만, 이 키를 열람했다는 직접 증거는 없습니다. 바라쿠다는 공격 활동이 AI 보안 테스트 도구 ARTEX의 동작과 일치한다고 분석했습니다. 개별 통지를 받은 고객은 연동 자격증명을 교체하고 11/1 이후 접속 기록을 확인해야 합니다. T1078.004, T1199</p>
+<p class="sources"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209504" rel="noopener noreferrer">데일리시큐</a></p>
+</article>
+<article class="card reveal">
+<h3>독일 Quantum Systems 드론 업데이트 서버 침해, 독일군 운용 중단</h3>
+<div class="tags"><span class="tag attack">T1195.002</span></div>
+<p>Quantum Systems의 지상 통제·임무 계획 소프트웨어 QBase 업데이트 배포 서버를 통해 악성 업데이트가 고객에게 전달됐습니다(Der Spiegel·FT 보도). 독일군은 예방 차원에서 이 회사 드론의 운용을 중단했고, MAD·BfV·BSI가 대응에 참여하고 있습니다. 회사는 우크라이나 지원 때문에 표적이 됐다고 보고 있으며, 공격 주체는 특정하지 않았습니다. T1195.002</p>
+<p class="sources"><a href="https://www.bleepingcomputer.com/news/security/german-military-drone-operations-disrupted-by-cyberattack/" rel="noopener noreferrer">BleepingComputer</a></p>
+</article>
+<article class="card reveal">
+<h3>오사카시 이메일 주소 100만 건 이상 유출 — Arara 메일 발송 서비스 연쇄 피해</h3>
+<div class="tags"><span class="tag attack">T1199</span><span class="tag attack">T1566</span></div>
+<p>오사카시 행정 플랫폼의 유지보수 업체 TKC가 쓰는 Arara 메일 발송 서비스가 해킹돼, 2026년 7월부터 10/31 사이 시스템 메일을 받은 사람의 이메일 주소가 유출됐습니다. Arara는 11/2 공격으로 약 400개 고객사의 이메일 주소 7,700만 개가 노출됐고, 공격자가 이 서비스로 카드사·금융기관을 사칭한 악성 메일을 수백만 통 보냈다고 밝혔습니다. T1199, T1566</p>
+<p class="sources"><a href="https://therecord.media/city-of-osaka-japan-email-data-breach" rel="noopener noreferrer">The Record</a></p>
+</article>
+<article class="card reveal">
+<h3>Apify, 고객 데이터 접근 확인 — 2FA 복구 코드·OAuth 토큰 포함</h3>
+<div class="tags"><span class="tag attack">T1078</span></div>
+<p>11/9~10 침입은 탈취한 자격증명 하나에서 시작해 연관 계정으로 번졌습니다. 고객이 공유한 통지문에 따르면 솔트 처리된 비밀번호 해시, 2FA 복구 코드, Google·GitHub 로그인 토큰이 노출됐습니다. 영향을 받은 계정 수는 공개되지 않았습니다. T1078</p>
+<p class="sources"><a href="https://www.securityweek.com/apify-confirms-customer-data-accessed-in-cyberattack/" rel="noopener noreferrer">SecurityWeek</a></p>
+</article>
+<article class="card reveal">
+<h3>SilentAir, 아시아 이동통신망 장비 장악해 통화·SMS 2FA 가로채기</h3>
+<div class="tags"><span class="tag attack">T1557</span><span class="tag attack">T1111</span></div>
+<p>Enea에 따르면 국가 수준 그룹 SilentAir가 해킹한 통신사 장비에서 SS7·Diameter 위조 신호를 보내, 주로 대만의 특정 인물을 대상으로 통화와 문자(SMS 2FA 포함)를 가로챘습니다. 중국과의 연관성은 낮은 신뢰도로만 평가됐습니다. SMS 대신 앱이나 하드웨어 키 방식의 2FA로 바꾸라는 권고가 나왔습니다. T1557, T1111</p>
+<p class="sources"><a href="https://thehackernews.com/2026/11/silentair-hijacks-asian-telecom.html" rel="noopener noreferrer">The Hacker News</a> · <a href="https://www.securityweek.com/silentair-hackers-intercept-calls-sms-from-inside-mobile-networks/" rel="noopener noreferrer">SecurityWeek</a></p>
+</article>
+<h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+<article class="card reveal">
+<h3>KB캐피탈 해킹, 1,811명 개인정보 유출(대부분 협력사·임직원)</h3>
+
+<p>11/10 서버 부하 문제를 처리하던 중 국내 IP에서 비정상적인 조회가 반복된 사실을 발견했습니다. 피해자는 고객 20명과 협력업체 직원·임직원 1,791명입니다. 고객은 이름·주소·차량번호 등이, 협력사 직원과 임직원은 사용자 계정·부서·직함 등이 유출됐습니다. KB캐피탈은 해당 시스템이 금융거래와 무관하다고 설명했고, 사고 당일 금감원에 신고했습니다. 유출된 조직 정보를 이용한 사칭·표적 피싱에 주의해야 합니다.</p>
+<p class="sources"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209492" rel="noopener noreferrer">데일리시큐</a> · <a href="https://www.etnews.com/20261113000293" rel="noopener noreferrer">전자신문</a></p>
+</article>
+<article class="card reveal">
+<h3>중기부 ‘모두의 창업’ AI 공급기업 해킹, 2만28명 유출(참가자 818명)</h3>
+
+<p>‘2차 모두의 창업’에 AI 솔루션을 공급하는 아미쿠스렉스가 해킹돼 이용자 2만28명의 이름·전화번호·이메일이 유출됐습니다. 이 중 818명이 사업 참가자입니다. 플랫폼이 아니라 공급기업 50곳 중 한 곳의 시스템에서 사고가 났으며, 사업계획서 유출 여부는 확인되지 않았습니다.</p>
+<p class="sources"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209514" rel="noopener noreferrer">데일리시큐</a> · <a href="https://www.etnews.com/20261113000295" rel="noopener noreferrer">전자신문</a></p>
+</article>
+<article class="card reveal">
+<h3>경일대 교직원 전자문서시스템 침입, 해커 “108GB 탈취” 주장</h3>
+
+<p>대학은 침입 사실을 공지하고 주요 정보서비스의 외부 접속을 막았으며, 구성원에게 비밀번호 변경을 당부했습니다. 해킹 포럼에 ‘108GB kiu.ac.kr data’ 게시물이 올라왔고 텔레그램에 메일 아카이브(약 984MB) 등이 공개됐지만, 실제 반출 규모와 개인정보 포함 여부는 확인되지 않았습니다.</p>
+<p class="sources"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209515" rel="noopener noreferrer">데일리시큐</a></p>
+</article>
+<article class="card reveal">
+<h3>광주관광공사, 더존비즈온 백업서비스 침해 여파로 유출 가능성 통지</h3>
+
+<p>더존비즈온이 10/23 공지한 APO 백업서비스 서버 침해(암호화 데이터 반출 정황)의 여파로, 광주관광공사가 11/11 개인정보 유출 의심을 통지했습니다. 대상 업무와 인원은 공개되지 않았습니다. 같은 서비스를 쓰는 기관이나 기업에도 비슷한 통지가 이어질 수 있습니다.</p>
+<p class="sources"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209512" rel="noopener noreferrer">데일리시큐</a></p>
+</article>
+<article class="card reveal">
+<h3>KISA 보호나라: Vates Xen Orchestra 인증 취약점 업데이트 권고</h3>
+
+<p>KISA는 Xen Orchestra의 부적절한 인증 취약점(Vates SA-2026-062)을 알리고 6.10.1 또는 6.9.2 이상으로 업데이트하라고 권고했습니다. 11/12에는 MS 11월 정기 업데이트, Apache, React 서버 컴포넌트, Node.js 등의 업데이트 권고가 나왔습니다.</p>
+<p class="sources"><a href="https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&amp;menuNo=205020&amp;nttId=72306" rel="noopener noreferrer">KISA 보호나라</a></p>
+</article>
+<h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI 보안 이슈</h2>
+<article class="card reveal">
+<h3>FBI 플래시 경보: AI 공격 자동화 프레임워크 Artex</h3>
+<div class="tags"><span class="tag attack">T1595</span><span class="tag attack">T1190</span><span class="tag attack">T1199</span><span class="tag attack">T1041</span></div>
+<p>FBI는 8월 GitHub에 공개된 오픈소스 펜테스트 플랫폼 Artex를 범죄 조직과 국가 배후 공격자가 정찰부터 데이터 유출까지 「기계 속도」로 자동화하는 데 쓰고 있다고 경고했습니다. 초기 표적에서 권한 획득까지 3시간이 안 걸린 사례도 있습니다. 원 저장소는 삭제됐지만 포크와 상용판이 계속 퍼지고 있습니다.</p><p>공격자 인스턴스에서는 DeepSeek 계열 모델을 가장 많이 썼습니다. 최근에는 한국과 일본 금융기관 공격에도 연루됐습니다. Artex는 협력사 포털, 모바일 백엔드, 레거시 서비스처럼 관리가 덜 되는 시스템을 노리며, 조직 간 신뢰 관계를 파악해 취약한 협력사를 먼저 뚫습니다. T1595, T1190, T1199, T1041</p>
+<p class="sources"><a href="https://therecord.media/artex-ai-tool-fbi-flash-alert" rel="noopener noreferrer">The Record</a> · <a href="https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/" rel="noopener noreferrer">Unit 42(ARTEX 해설)</a></p>
+</article>
+<article class="card reveal">
+<h3>OpenAI, AI 에이전트 모의해킹 ‘Daybreak Red Team’·패치 자동화 ‘Defense Factory’ 출시</h3>
+
+<p>Daybreak Red Team은 여러 AI 에이전트가 소스 코드와 앱 맥락을 바탕으로 웹 애플리케이션의 공격 경로를 조사하고 취약점을 검증하는 제품입니다. Guardian 검토 기능이 테스트 범위를 통제합니다. Defense Factory는 Wiz·Snyk·Endor Labs 결과까지 가져와 패치를 만들고, 엔지니어가 검토한 뒤 반영합니다.</p>
+<p class="sources"><a href="https://www.securityweek.com/openai-unveils-daybreak-red-team-defense-factory-security-tools/" rel="noopener noreferrer">SecurityWeek</a></p>
+</article>
+<article class="card reveal">
+<h3>Securelist: ESXi·vCenter 기능을 악용한 하이퍼바이저 랜섬웨어</h3>
+<div class="tags"><span class="tag attack">T1486</span><span class="tag attack">T1490</span></div>
+<p>게스트 VM 안의 EDR은 ESXi 쪽 프로세스가 VMDK를 변조하는 행위를 직접 볼 수 없습니다. Kaspersky는 vCenter를 Tier 0으로 다루고, 가상화 관리 계정을 분리하고, 로그 경로와 백업을 영향받는 호스트에서 독립시키라고 권고했습니다. Check Point 공격의 ESXi 와이퍼와 함께 보면 하이퍼바이저 계층이 탐지 사각지대라는 점이 드러납니다. T1486, T1490</p>
+<p class="sources"><a href="https://securelist.com/esxi-ransomware/121959/" rel="noopener noreferrer">Securelist</a></p>
+</article>
+<article class="card reveal">
+<h3>Railway 해킹으로 고객 AI 서비스 키 탈취, 무단 사용 약 74만 달러</h3>
+<div class="tags"><span class="tag attack">T1552.001</span></div>
+<p>10/20~21 공격자가 고객 환경변수 저장소에 접근해 AI 서비스 키를 집중적으로 찾아 복호화했습니다. AI 에이전트 키와 GitHub 토큰도 재설정 대상에 들어갔습니다. Railway를 쓰는 기업은 AI API 키를 교체하고 청구 내역을 대조해 봐야 합니다. T1552.001</p>
+<p class="sources"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209505" rel="noopener noreferrer">데일리시큐</a></p>
+</article>
+<article class="card reveal">
+<h3>Trezor Safe 5, 리셀러 판매분 3대에서 하드웨어 임플란트 확인</h3>
+<div class="tags"><span class="tag attack">T1200</span></div>
+<p>메인보드와 디스플레이 사이에 추가 회로가 심겨 있어 화면 입력을 가로채고 복구 문구를 셀룰러망으로 전송했습니다. 모두 8/20~9/23 인도네시아 리셀러에서 구매한 기기이고, 펌웨어 업데이트로 차단할 수 있습니다. 공급망 하드웨어 변조가 실제 사례로 확인된 것입니다. T1200</p>
+<p class="sources"><a href="https://www.bleepingcomputer.com/news/cryptocurrency/trezor-confirms-crypto-stealing-implants-in-three-wallets-releases-fix/" rel="noopener noreferrer">BleepingComputer</a></p>
+</article>
+<article class="card reveal">
+<h3>MS 11월 업데이트 후 인쇄 문제·Windows 정품 인증 실패 확인</h3>
+
+<p>Microsoft는 11월 보안 업데이트 이후 인쇄 문제와 정품 인증 실패가 발생한다고 인정했습니다. 엔드포인트 패치를 배포할 때 단계적으로 적용하고 롤백 계획을 세워 둘 필요가 있습니다.</p>
+<p class="sources"><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-says-november-security-updates-cause-printing-issues/" rel="noopener noreferrer">BleepingComputer(인쇄)</a> · <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-windows-activation-failures-after-november-updates/" rel="noopener noreferrer">BleepingComputer(정품 인증)</a></p>
+</article><nav class="issue-nav"><a href="../2026-11-13/index.html">이전 · 제15호 2026-11-13</a><a href="../../archive.html">아카이브</a><a href="../2026-11-15/index.html">다음 · 제17호 2026-11-15</a></nav>
+</div>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

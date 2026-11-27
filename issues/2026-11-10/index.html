@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-11-10(화) · 팀그록 보안 동향</title>
+<meta name="description" content="CISA KEV 신규 4건 (11/9 등재, 조치기한 11/12) *※ CVSS는 NVD에 게재된 CNA 제공 점수, EPSS는 FIRST 11/9 기준* CVE-2026-116779 SignalWire FreeSWITCH 코드 인젝션 CVSS 9.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-11-10/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[팀그록-보안 동향 리포트] 2026-11-10(화) · 팀그록 보안 동향">
+<meta property="og:description" content="CISA KEV 신규 4건 (11/9 등재, 조치기한 11/12) *※ CVSS는 NVD에 게재된 CNA 제공 점수, EPSS는 FIRST 11/9 기준* CVE-2026-116779 SignalWire FreeSWITCH 코드 인젝션 CVSS 9.">
+<meta property="og:url" content="https://taemire.github.io/teamgrok-secreport/issues/2026-11-10/">
+<meta property="og:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[팀그록-보안 동향 리포트] 2026-11-10(화) · 팀그록 보안 동향">
+<meta name="twitter:description" content="CISA KEV 신규 4건 (11/9 등재, 조치기한 11/12) *※ CVSS는 NVD에 게재된 CNA 제공 점수, EPSS는 FIRST 11/9 기준* CVE-2026-116779 SignalWire FreeSWITCH 코드 인젝션 CVSS 9.">
+<meta name="twitter:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
+<div class="wrap">
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제12호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-10(화)</h1><p class="issue-meta">제12호 · 2026-11-10(화) · 읽는 시간 약 6분<br>기준: 11/9 07:00 ~ 11/10 07:00 (KST)</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CISA KEV 신규 4건 (11/9 등재, 조치기한 11/12) CVE-2026-116779 SignalWire FreeSWITCH 코드 인젝션 · CVE-2026-123158 OpenSSH &#x27;SSHole&#x27; 인증 우회 · CVE-2026-123218 IBM Aspera Faspex 권한 우회 외 15건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="lead">CISA KEV 신규 4건 (11/9 등재, 조치기한 11/12)</p>
+<p class="lead"><em>※ CVSS는 NVD에 게재된 CNA 제공 점수, EPSS는 FIRST 11/9 기준</em></p>
+<article class="card reveal">
+<h3>CVE-2026-116779 SignalWire FreeSWITCH 코드 인젝션</h3>
+<div class="tags"><span class="tag cve">CVE-2026-116779</span></div>
+<p>CVSS 9.8 / EPSS 1.30%(상위 29%). 인바운드 SIP MESSAGE로 FreeSWITCH API 명령 실행, 설정·자격증명 노출·통화 제어 가능. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-116779" rel="noopener noreferrer">NVD</a> · <a href="https://github.com/signalwire/freeswitch/security/advisories/GHSA-mg63-h38w-8p9p" rel="noopener noreferrer">GitHub 권고</a></p>
+
+</article>
+<article class="card reveal">
+<h3>CVE-2026-123158 OpenSSH &#x27;SSHole&#x27; 인증 우회</h3>
+<div class="tags"><span class="tag cve">CVE-2026-123158</span></div>
+<p>CVSS 8.1 / EPSS 1.01%(상위 37%). musl libc·PAM 비활성 리눅스(Alpine, OpenWrt, Yocto 등)에서 257~1024자 비밀번호로 root 등 계정 로그인 가능. 봇넷·크립토마이너가 이미 악용 중이라 <strong>실무 최우선</strong>. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123158" rel="noopener noreferrer">NVD</a> · <a href="https://www.securityweek.com/hackers-exploiting-sshole-authentication-bypass-in-openssh/" rel="noopener noreferrer">SecurityWeek</a></p>
+
+</article>
+<article class="card reveal">
+<h3>CVE-2026-123218 IBM Aspera Faspex 권한 우회</h3>
+<div class="tags"><span class="tag cve">CVE-2026-123218</span></div>
+<p>CVSS 9.8 / EPSS 0.40%. NVD 분석 진행 중. 조작 메시지로 관리자 권한 획득, 5.0.19 PL1에서 수정. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123218" rel="noopener noreferrer">NVD</a> · <a href="https://www.ibm.com/support/pages/node/7295921" rel="noopener noreferrer">IBM 보안 공지</a></p>
+
+</article>
+<article class="card reveal">
+<h3>CVE-2026-102895 GPUStack 인증 우회</h3>
+<div class="tags"><span class="tag cve">CVE-2026-102895</span><span class="tag cve">CVE-2026-96652</span></div>
+<p>CVSS 9.8 / EPSS 0.33%. 루프백 신뢰(리버스 프록시·X-GPUStack-Real-IP 헤더)로 비인증 관리자 접근, API 키 생성·클라우드 시크릿 노출·코드 실행. AI 추론 인프라 대상. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102895" rel="noopener noreferrer">NVD</a> · <a href="https://github.com/gpustack/gpustack/security/advisories/GHSA-gj9m-f8ph-pmhr" rel="noopener noreferrer">GitHub 권고</a></p><p><strong>KEV 외 긴급</strong>: Plex Media Server &#x27;Plex2Shell&#x27; 4건 체인(CVE-2026-96652/96654/96655/96656)이 QNAP NAS에서 실제 악용, 시놀로지도 11/8 패치 공개. 비인증 원격 코드 실행 가능. <a href="https://www.securityweek.com/plex2shell-exploited-against-qnap-nas-users/" rel="noopener noreferrer">SecurityWeek</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209399" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<h2 class="sec" id="s2"><span class="num">2</span> 침해사고</h2>
+<article class="card reveal">
+<h3>Qubole 신뢰 AWS 계정 악용</h3>
+<div class="tags"><span class="tag attack">T1078.004</span><span class="tag attack">T1078</span><span class="tag attack">T1530</span></div>
+<p>10/14~26 공격자가 Qubole 플랫폼용 AWS 계정 자격증명으로 고객 IAM 역할을 AssumeRole, 시크릿·데이터 탈취(Wiz). 미사용 역할도 신뢰 정책이 남아 있어 뚫림. 10/1 이후 CloudTrail에서 계정 805246085872의 AWS 외부 IP AssumeRole 점검 권고. <a href="https://attack.mitre.org/techniques/T1078/004/" rel="noopener noreferrer">T1078.004</a>, <a href="https://attack.mitre.org/techniques/T1530/" rel="noopener noreferrer">T1530</a> · <a href="https://thehackernews.com/2026/11/hackers-exploit-quboles-trusted-aws.html" rel="noopener noreferrer">The Hacker News</a></p>
+
+</article>
+<article class="card reveal">
+<h3>독일 호스팅사 Mittwald, MCP 서버 취약점으로 침해</h3>
+<div class="tags"><span class="tag attack">T1190</span></div>
+<p>고객 AI 비서 연동용 MCP 서버 결함을 악용해 8일간 잠복, 고객 프로젝트 56개 침해. 회사는 단계 간 간격이 수 초에 불과해 AI 활용으로 추정. <a href="https://attack.mitre.org/techniques/T1190/" rel="noopener noreferrer">T1190</a> · <a href="https://therecord.media/cyberattack-germany-ai-mittwald" rel="noopener noreferrer">The Record</a></p>
+
+</article>
+<article class="card reveal">
+<h3>Vanderbilt 대학 사이버 공격</h3>
+<div class="tags"><span class="tag attack">T1486</span></div>
+<p>랜섬웨어 그룹 BYOD가 유출 사이트에 게시, 학교는 기기 종료·Wi-Fi 해제 지시. 최근 미시간주립대·뉴멕시코대도 같은 그룹 피해. <a href="https://attack.mitre.org/techniques/T1486/" rel="noopener noreferrer">T1486(추정)</a> · <a href="https://therecord.media/vanderbilt-cyberattack-ransomware-alert" rel="noopener noreferrer">The Record</a></p>
+
+</article>
+<article class="card reveal">
+<h3>Ethersphere bee-js 13.3.0·Swarm Desktop 0.56.2 공급망 공격</h3>
+<div class="tags"><span class="tag attack">T1195.002</span><span class="tag attack">T1195</span></div>
+<p>프로젝트 릴리스 자동화로 악성 버전 배포, postinstall 스크립트로 지갑 키 탈취·백도어 설치. <a href="https://attack.mitre.org/techniques/T1195/002/" rel="noopener noreferrer">T1195.002</a> · <a href="https://thehackernews.com/2026/11/hackers-compromise-etherspheres-bee-js.html" rel="noopener noreferrer">The Hacker News</a></p>
+
+</article>
+<article class="card reveal">
+<h3>Amplifon 미국 고객 정보 유출</h3>
+
+<p>1~2월 침해로 SSN·의료·보험 정보 유출, 텍사스 85,804명 신고. 집단소송 측은 총 1,332,826명 주장(회사 미확인). <a href="https://therecord.media/amplifon-hearing-aid-company-data-breach" rel="noopener noreferrer">The Record</a></p>
+
+</article>
+<h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+<article class="card reveal">
+<h3>줌줌투어 개인정보 유출 2건</h3>
+
+<p>11/4 회원 가입 공격자가 기능 취약점으로 고객·가이드 정보 조회(일부 주문 무단 취소 요청), 별도로 리뷰 페이지 개발 오류로 예약·동행자 정보가 약 2년간 노출. KISA·개인정보위 신고. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209422" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>개인정보위, 반복·중대 유출 시 매출액 최대 10% 과징금</h3>
+
+<p>9/11 시행 제도 소개, 매출 산정 기준도 3년 평균과 직전 연도 중 높은 쪽으로 강화. CEO·CPO 책임 강조. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209414" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>금융보안원, ASAP에 &#x27;AI 피싱지수&#x27; API 제공</h3>
+
+<p>카카오뱅크·토스뱅크·케이뱅크 연합학습 모델, 중소 금융사가 인프라 없이 API로 이용. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209397" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI</h2>
+<article class="card reveal">
+<h3>대만 단독 공격자, &#x27;BOSSAI&#x27; AI 에이전트로 119 출동 기록 탈취</h3>
+
+<p>안전장치 제거(abliterated) 로컬 모델로 11개국 수백 곳 겨냥, 약 10곳 침해(Acronis TRU). <a href="https://thehackernews.com/2026/11/taiwan-based-hacker-used-bossai-ai.html" rel="noopener noreferrer">The Hacker News</a></p>
+
+</article>
+<article class="card reveal">
+<h3>스틸리언 박찬암 대표 &quot;AI 공격 속도에 맞춰 탐지·패치·복구 자동화 필요&quot;</h3>
+
+<p>단, 패치 검증·오탐 교정엔 사람 개입 필수. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209419" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>PANW, AI 에이전트 비인간 ID 보안사 Clutch Security 인수 추진(약 5억 달러, 보도)</h3>
+
+<p>성사 시 올해 7번째 인수, CyberArk(Idira)와 연계. <a href="https://www.sdxcentral.com/news/palo-alto-networks-making-another-ai-agent-acquisition-report/" rel="noopener noreferrer">SDxCentral</a> · <a href="https://techcrunch.com/2026/11/05/palo-alto-networks-in-talks-to-buy-ai-agent-security-startup-clutch-for-500m/" rel="noopener noreferrer">TechCrunch</a></p>
+
+</article><nav class="issue-nav"><a href="../2026-11-09/index.html">이전 · 제11호 2026-11-09</a><a href="../../archive.html">아카이브</a><a href="../2026-11-11/index.html">다음 · 제13호 2026-11-11</a></nav>
+</div>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

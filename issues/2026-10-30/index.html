@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-10-30(금) · 팀그록 보안 동향</title>
+<meta name="description" content="CISA KEV 신규 등재 우선) CVE-2026-97229 GitLab CE/EE 원격 코드 실행 (KEV 10/29, 조치기한 11/1) CVSS 10. 0 (GitLab 제공, NVD 분석 중) · EPSS 0.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-10-30/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[팀그록-보안 동향 리포트] 2026-10-30(금) · 팀그록 보안 동향">
+<meta property="og:description" content="CISA KEV 신규 등재 우선) CVE-2026-97229 GitLab CE/EE 원격 코드 실행 (KEV 10/29, 조치기한 11/1) CVSS 10. 0 (GitLab 제공, NVD 분석 중) · EPSS 0.">
+<meta property="og:url" content="https://taemire.github.io/teamgrok-secreport/issues/2026-10-30/">
+<meta property="og:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[팀그록-보안 동향 리포트] 2026-10-30(금) · 팀그록 보안 동향">
+<meta name="twitter:description" content="CISA KEV 신규 등재 우선) CVE-2026-97229 GitLab CE/EE 원격 코드 실행 (KEV 10/29, 조치기한 11/1) CVSS 10. 0 (GitLab 제공, NVD 분석 중) · EPSS 0.">
+<meta name="twitter:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
+<div class="wrap">
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제3호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-10-30(금)</h1><p class="issue-meta">제3호 · 2026-10-30(금) · 읽는 시간 약 10분<br>기준: 10/29~10/30 오전(KST) 공개 소식</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>(CISA KEV 신규 등재 우선) CVE-2026-97229 GitLab CE/EE 원격 코드 실행 · CVE-2026-46300 Linux 커널 &quot;Fragnesia&quot; 권한 상승 · CVE-2026-76418 Cisco Secure Firewall ASA/FTD SSL VPN 서비스 거부 외 18건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="lead">(CISA KEV 신규 등재 우선)</p>
+<article class="card reveal">
+<h3>CVE-2026-97229 GitLab CE/EE 원격 코드 실행</h3>
+<div class="tags"><span class="tag cve">CVE-2026-97229</span></div>
+<p>(KEV 10/29, 조치기한 11/1)</p><p>CVSS 10.0 (GitLab 제공, NVD 분석 중) · EPSS 0.184 (상위 2.8%)</p><p>CI/CD 설정의 조작된 정규식으로 비인증 RCE. 근본 원인은 Ruby/Onigmo 정수 오버플로라서, 자체 Ruby로 GitLab을 돌리는 환경은 GitLab 업그레이드만으론 부족하고 Ruby 3.3.13/3.4.12/4.0.9 이상도 필요. Alpine Linux의 GitLab 서버가 실제 공격 시도를 받아 서버를 재구축했음.</p>
+<p class="sources"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97229" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-97229" rel="noopener noreferrer">CVE.org</a> · <a href="https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-4-2-released/" rel="noopener noreferrer">GitLab 패치 공지</a> · <a href="https://www.ruby-lang.org/en/news/2026/10/23/regexp-fixes-for-gitlab-cves" rel="noopener noreferrer">Ruby 공지</a> · <a href="https://thehackernews.com/2026/10/attacker-tried-to-exploit-alpine-linuxs.html" rel="noopener noreferrer">THN</a></p>
+</article>
+<article class="card reveal">
+<h3>CVE-2026-46300 Linux 커널 &quot;Fragnesia&quot; 권한 상승</h3>
+<div class="tags"><span class="tag cve">CVE-2026-46300</span><span class="tag cve">CVE-2026-109618</span></div>
+<p>(KEV 10/28, 조치기한 10/31)</p><p>CVSS 7.8 (NVD) · EPSS 0.157 (상위 3.1%)</p><p>PHP2Shell(CVE-2026-109618/109619)과 체인돼 웹셸 설치 후 root 권한 획득에 악용. 미국·일본·대만·한국의 서버 25대 루팅 사례 보고.</p>
+<p class="sources"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-46300" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-46300" rel="noopener noreferrer">CVE.org</a> · <a href="https://therecord.media/php2shell-successful-exploitation-reports-emerge" rel="noopener noreferrer">The Record</a></p>
+</article>
+<article class="card reveal">
+<h3>CVE-2026-76418 Cisco Secure Firewall ASA/FTD SSL VPN 서비스 거부</h3>
+<div class="tags"><span class="tag cve">CVE-2026-76418</span></div>
+<p>(KEV 10/29, 조치기한 11/1)</p><p>CVSS 8.6 (Cisco 제공, NVD 분석 중) · EPSS 0.0057</p><p>2차 인증이 설정된 터널 그룹에서 비인증 원격 공격자가 장비를 재부팅시킬 수 있음. 8월 이후 두 번째 ASA VPN 제로데이.</p>
+<p class="sources"><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-tunnel-dos-s6mgkb75" rel="noopener noreferrer">Cisco 권고</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-76418" rel="noopener noreferrer">NVD</a> · <a href="https://thehackernews.com/2026/10/cisco-patches-actively-exploited-asa.html" rel="noopener noreferrer">THN</a></p>
+</article>
+<article class="card reveal">
+<h3>CVE-2026-41709 VMware ESX 로깅 미흡</h3>
+<div class="tags"><span class="tag cve">CVE-2026-41709</span></div>
+<p>(KEV 10/28, 조치기한 11/11)</p><p>CVSS 2.7 (NVD) · EPSS 0.0076</p><p>점수는 낮지만 중국 연계 Warp Panda(구 UNC5221)가 제로데이로 써서 감사 로그를 피함(CrowdStrike). 관리자 권한을 이미 가진 공격자의 흔적 은폐용이라 침해 후 탐지 관점에서 중요.</p><p><strong>KEV 외 긴급 취약점</strong></p>
+<p class="sources"><a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/38017" rel="noopener noreferrer">Broadcom 권고</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-41709" rel="noopener noreferrer">NVD</a> · <a href="https://thehackernews.com/2026/10/china-linked-hackers-exploited-vmware.html" rel="noopener noreferrer">THN</a></p>
+</article>
+<article class="card reveal">
+<h3>CVE-2026-98432 Linux 커널 TCP use-after-free</h3>
+<div class="tags"><span class="tag cve">CVE-2026-98432</span></div>
+<p>CVSS 9.8 (커널 CNA 제공, NVD 접수 단계) · EPSS 0.0039. Anthropic AI가 MPTCP 리스너가 있는 서버에서 비인증 root 실행 익스플로잇을 작성. 10/29 기준 Ubuntu·RHEL 패치 미배포, Debian·SUSE·Oracle·Amazon Linux는 일부 배포. <a href="https://thehackernews.com/2026/10/linux-kernel-tcp-flaw-with-98-cvss.html" rel="noopener noreferrer">THN</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-98432" rel="noopener noreferrer">NVD</a></p>
+
+</article>
+<article class="card reveal">
+<h3>PHP2Shell (CVE-2026-109618/109619, CVSS 9.2, KEV 10/26)</h3>
+<div class="tags"><span class="tag cve">CVE-2026-109618</span><span class="tag cve">CVE-2026-109619</span></div>
+<p>인터넷에 노출된 Palo Alto Networks 관리 인터페이스 대상 실제 악용 확인, GreyNoise는 최소 6건 성공 악용 관측. <a href="https://unit42.paloaltonetworks.com/CVE-2026-109618-CVE-2026-109619/" rel="noopener noreferrer">Unit 42</a> · <a href="https://thehackernews.com/2026/10/attackers-exploit-php2shell-flaws-in.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<article class="card reveal">
+<h3>주니퍼 장비 치명적 취약점 18건(비인증 관리자 권한 탈취 가능), Adobe·Veeam도 치명적 취약점 패치. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209152" rel="noopener noreferrer">데일리시큐</a> · <a href="https://www.securityweek.com/adobe-veeam-juniper-networks-patch-critical-vulnerabilities/" rel="noopener noreferrer">SecurityWeek</a></h3>
+
+
+
+</article>
+<article class="card reveal">
+<h3>구글 크롬 보안 취약점 52건 수정(일부는 Claude로 발견). <a href="https://www.dailysecu.com/news/articleView.html?idxno=209156" rel="noopener noreferrer">데일리시큐</a></h3>
+
+
+
+</article>
+<h2 class="sec" id="s2"><span class="num">2</span> 침해사고</h2>
+<article class="card reveal">
+<h3>PHP2Shell + Fragnesia 체인 공격</h3>
+<div class="tags"><span class="tag attack">T1190</span><span class="tag attack">T1505.003</span><span class="tag attack">T1068</span><span class="tag attack">T1003</span><span class="tag attack">T1087.002</span></div>
+<p>중국 연계 추정 공격자가 방화벽 장비를 장악한 뒤 AD 공격, 자격증명 추출까지 진행(미국 정부 연계 환경 포함). T1190, T1505.003, T1068, T1003, T1087.002. <a href="https://therecord.media/php2shell-successful-exploitation-reports-emerge" rel="noopener noreferrer">The Record</a></p>
+
+</article>
+<article class="card reveal">
+<h3>Cisco SD-WAN(CVE-2026-20127) 악용 KeyDrift 악성코드</h3>
+<div class="tags"><span class="tag cve">CVE-2026-20127</span><span class="tag attack">T1190</span><span class="tag attack">T1078</span><span class="tag attack">T1552</span></div>
+<p>SD-WAN 컨트롤러에서 사이트 간 AES-256 키를 빼내도록 설계(Talos). Volt Typhoon의 &#x27;Silent Train&#x27; 네트워크와 연관 보도. T1190, T1078, T1552. <a href="https://thehackernews.com/2026/10/hackers-exploited-cisco-sd-wan-flaw-to.html" rel="noopener noreferrer">THN</a> · <a href="https://www.securityweek.com/cisco-sd-wan-zero-day-exploitation-tied-to-volt-typhoons-silent-train-network/" rel="noopener noreferrer">SecurityWeek</a></p>
+
+</article>
+<article class="card reveal">
+<h3>Warp Panda, VMware ESX 제로데이로 미국 법률 분야 공격</h3>
+<div class="tags"><span class="tag attack">T1562</span><span class="tag attack">T1550.004</span><span class="tag attack">T1098.005</span></div>
+<p>감사 로그 우회, 클라우드 세션 토큰 탈취, 불법 MFA 기기 등록. T1562, T1550.004, T1098.005. <a href="https://thehackernews.com/2026/10/china-linked-hackers-exploited-vmware.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<article class="card reveal">
+<h3>NetamLoader</h3>
+<div class="tags"><span class="tag attack">T1195.002</span><span class="tag attack">T1574.014</span></div>
+<p>아시아 정부용 맞춤 Windows 10 빌드를 노린 공급망 공격, Patch My PC 업데이트 경로와 AppDomainManager 인젝션 사용(Kaspersky). T1195.002, T1574.014. <a href="https://securelist.com/netamloader/121676/" rel="noopener noreferrer">Securelist</a></p><p>소니 계열 일본 ISP So-net 260만 건 탈취, 미 국토안보부(DHS) 직원 기록 4만1천여 건 유출, 벨기에 재무부 세금 포털 공격으로 서비스 중단(유출 정황은 아직 없음). <a href="https://www.securityweek.com/hackers-steal-2-6-million-records-from-sonys-japanese-isp-so-net/" rel="noopener noreferrer">SecurityWeek(So-net)</a> · <a href="https://www.securityweek.com/over-41000-dhs-employee-records-leaked-online/" rel="noopener noreferrer">SecurityWeek(DHS)</a> · <a href="https://therecord.media/cyberattack-disrupts-belgian-tax-services-before-deadline" rel="noopener noreferrer">The Record</a></p>
+
+</article>
+<h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+<article class="card reveal">
+<h3>빗썸</h3>
+<div class="tags"><span class="tag attack">T1078</span><span class="tag attack">T1213</span></div>
+<p>10/27 사내 모바일 그룹웨어(다우오피스)에 비인가 접근(약 59분), 고객 6,444명(이 중 844명 평문 확인, 5,600명은 암호화 상태)과 임직원·협력사 715명 정보 유출. 주민번호·신분증 사본 포함, 거래소 시스템 직접 침해 정황은 없다고 밝힘. T1078, T1213. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209174" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>진에어</h3>
+
+<p>회원정보 조회 API 공격으로 1,454명 유출. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209172" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>SK플래닛 기프티콘</h3>
+
+<p>유출 정황(쿠폰 일련번호·환급계좌 포함), <strong>한전</strong> 퇴직자 65명 추가 유출, <strong>마이리얼트립</strong>(여권번호 포함) 유출. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209175" rel="noopener noreferrer">SK플래닛</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209173" rel="noopener noreferrer">한전</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209150" rel="noopener noreferrer">마이리얼트립</a></p>
+
+</article>
+<article class="card reveal">
+<h3>개인정보위, 대교·영훈의료재단 해킹(84만여 명 유출)에 과징금 총 38억8,500만 원 부과. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209167" rel="noopener noreferrer">데일리시큐</a></h3>
+
+<p>금융보안원: 10/21 북한 IP 대역(175.45.176.0/22)발 스캔성 접근 약 440만 건 탐지는 사실이나, 북한 소행으로 단정할 수 없고 최근 금융권 사고와의 연관성도 확인 안 됨. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209162" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>한국 병원·제약사·대부업체를 노린 해커 &#x27;hize_hacker&#x27; 정황 공개. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209168" rel="noopener noreferrer">데일리시큐</a></h3>
+
+
+
+</article>
+<h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI</h2>
+<article class="card reveal">
+<h3>가짜 ChatGPT·Claude 데스크톱 앱(Yoba 캠페인)</h3>
+<div class="tags"><span class="tag attack">T1608.006</span><span class="tag attack">T1574.002</span><span class="tag attack">T1496</span></div>
+<p>가짜 GitHub 프로젝트와 SEO 포이즈닝으로 유포, OpenAI·Anthropic의 정상 서명 실행 파일 옆에 악성 DLL을 둬 사이드로딩 후 채굴기 설치(Check Point). T1608.006, T1574.002, T1496. <a href="https://thehackernews.com/2026/10/fake-chatgpt-and-claude-apps-abuse.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<article class="card reveal">
+<h3>AI 릴레이 서비스가 OpenAI Codex·Claude Code 샌드박스를 무력화하는 사례. <a href="https://www.darkreading.com/threat-intelligence/ai-relay-service-openai-codex-claude-code-sandboxes" rel="noopener noreferrer">Dark Reading</a></h3>
+
+
+
+</article>
+<article class="card reveal">
+<h3>공개 Gitee 저장소에서 유효한 클라우드·AI 자격증명 26,400건 노출. <a href="https://thehackernews.com/2026/10/26400-valid-cloud-and-ai-credentials.html" rel="noopener noreferrer">THN</a></h3>
+
+<p>AI의 공격 역량 급상승: 구글 Gemini 4 Carbon이 취약점 발견·익스플로잇·패치 벤치마크 1위, Claude 모델이 주요 브라우저·OS 익스플로잇 작성. <a href="https://thehackernews.com/2026/10/googles-gemini-4-carbon-leads.html" rel="noopener noreferrer">THN</a> · <a href="https://www.darkreading.com/application-security/claude-model-exploits-major-browsers-oses" rel="noopener noreferrer">Dark Reading</a></p>
+
+</article>
+<article class="card reveal">
+<h3>방어 쪽: GitHub npm 방화벽(설치 전 악성 패키지 차단), Cisco 오픈소스 Quarry(무해해 보이는 단계로 쪼갠 AI 에이전트 공격 탐지). <a href="https://thehackernews.com/2026/10/github-launches-npm-firewall-to-block.html" rel="noopener noreferrer">THN</a> · <a href="https://www.securityweek.com/cisco-open-sources-quarry-to-catch-ai-agent-attacks-hidden-in-harmless-steps/" rel="noopener noreferrer">SecurityWeek</a></h3>
+
+
+
+</article><nav class="issue-nav"><a href="../2026-10-29/index.html">이전 · 제2호 2026-10-29</a><a href="../../archive.html">아카이브</a><a href="../2026-10-31/index.html">다음 · 제4호 2026-10-31</a></nav>
+</div>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

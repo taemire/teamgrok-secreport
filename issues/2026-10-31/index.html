@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-10-31(토) · 팀그록 보안 동향</title>
+<meta name="description" content="CISA KEV 신규 등재 (10-30) CVE-2026-111357 Ivanti Connect Secure 인증 누락(권한상승) : CVSS 7. 0(NVD 레코드), EPSS 0.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-10-31/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[팀그록-보안 동향 리포트] 2026-10-31(토) · 팀그록 보안 동향">
+<meta property="og:description" content="CISA KEV 신규 등재 (10-30) CVE-2026-111357 Ivanti Connect Secure 인증 누락(권한상승) : CVSS 7. 0(NVD 레코드), EPSS 0.">
+<meta property="og:url" content="https://taemire.github.io/teamgrok-secreport/issues/2026-10-31/">
+<meta property="og:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[팀그록-보안 동향 리포트] 2026-10-31(토) · 팀그록 보안 동향">
+<meta name="twitter:description" content="CISA KEV 신규 등재 (10-30) CVE-2026-111357 Ivanti Connect Secure 인증 누락(권한상승) : CVSS 7. 0(NVD 레코드), EPSS 0.">
+<meta name="twitter:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
+<div class="wrap">
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제4호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-10-31(토)</h1><p class="issue-meta">제4호 · 2026-10-31(토) · 읽는 시간 약 8분<br>기준: 2026-10-30 07:00 ~ 10-31 07:00 KST. CVSS는 NVD 레코드에 실린 점수(대부분 CNA 제공, NVD 자체 분석 전), EPSS는 FIRST 10-30 기준입니다.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CISA KEV 신규 등재 (10-30) CVE-2026-111357 Ivanti Connect Secure 인증 누락(권한상승) · CVE-2026-118527 Ivanti Connect Secure 예측 가능한 식별자 생성 · CVE-2026-118539 Drupal Commerce Core 권한 우회 외 11건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="lead"><strong>CISA KEV 신규 등재 (10-30)</strong></p>
+<article class="card reveal">
+<h3>CVE-2026-111357 Ivanti Connect Secure 인증 누락(권한상승)</h3>
+<div class="tags"><span class="tag cve">CVE-2026-111357</span><span class="tag cve">CVE-2026-104935</span><span class="tag attack">T1190</span><span class="tag attack">T1068</span><span class="tag attack">T1558.003</span><span class="tag attack">T1552</span></div>
+<p>CVSS 7.0(NVD 레코드), EPSS 0.32%. 조치기한 11-02로 매우 짧습니다. dsinvoked 브로커가 DSCache 설정을 신뢰하는 문제로 root 권한 획득. 10-13 KEV 등재된 CVE-2026-104935(인증우회+RCE)와 체인으로 악용됐고, Volexity는 UTA0576이 10-03부터 사용했으며 LDAP 자격증명 탈취, AD 정보 유출, Kerberoast, LAPS·BitLocker 복구키 조회까지 했다고 밝혔습니다. 기법: T1190, T1068, T1558.003, T1552. 패치는 10-29 공개(22.8R2.6/25.1.1.3 등). Integrity Checker가 메모리 실행 흔적을 못 잡을 수 있어 네트워크·메모리 포렌식이 권고됩니다. <a href="https://www.cisa.gov/news-events/alerts/2026/10/13/cisa-urges-patching-newly-exploited-vulnerabilities-ivanti-connect-secure" rel="noopener noreferrer">CISA 권고</a> · <a href="https://www.volexity.com/blog/2026/10/13/a-series-of-unauthenticated-events-chained-exploitation-of-ivanti-connect-secure-zero-days/" rel="noopener noreferrer">Volexity</a></p>
+
+</article>
+<article class="card reveal">
+<h3>CVE-2026-118527 Ivanti Connect Secure 예측 가능한 식별자 생성</h3>
+<div class="tags"><span class="tag cve">CVE-2026-118527</span><span class="tag cve">CVE-2026-97229</span><span class="tag cve">CVE-2026-76418</span></div>
+<p>NVD 분석 대기(레코드 미공개), EPSS 아직 없음, CVE.org 레코드도 아직 조회되지 않습니다. 업로드 파일명이 예측 가능해 위 체인을 돕는 버그로, NHS England는 CVSS 4.3으로 표기. 조치기한 11-13. <a href="https://www.cisa.gov/news-events/alerts/2026/10/30/cisa-adds-two-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA KEV 공지</a> · <a href="https://digital.nhs.uk/cyber-alerts/2026/cc-4866" rel="noopener noreferrer">NHS England</a></p><p>참고로 10-29 등재분도 악용이 이어지고 있습니다. <strong>CVE-2026-97229 GitLab CE/EE</strong>(CVSS 10.0, EPSS 26.6%, 상위 2%)는 Alpine Linux 대상 악용이 보도됐고, <strong>CVE-2026-76418 Cisco ASA/FTD SSL VPN DoS</strong>(CVSS 8.6, EPSS 0.91%)는 둘 다 조치기한이 11-01입니다. <a href="https://www.securityweek.com/max-severity-gitlab-vulnerability-exploited-against-alpine-linux/" rel="noopener noreferrer">SecurityWeek</a> · <a href="https://thehackernews.com/2026/10/cisa-adds-actively-exploited-gitlab-rce.html" rel="noopener noreferrer">The Hacker News</a></p><p><strong>KEV 외 긴급 취약점</strong></p>
+
+</article>
+<article class="card reveal">
+<h3>CVE-2026-118539 Drupal Commerce Core 권한 우회</h3>
+<div class="tags"><span class="tag cve">CVE-2026-118539</span><span class="tag attack">T1190</span></div>
+<p>CVSS 6.5(CNA, NVD 분석 대기), EPSS 0.22%. Drupal이 실제 악용을 확인했고 Commerce Core 2.41 이하, 3.3.13 이하가 영향권입니다. 기법: T1190. <a href="https://thehackernews.com/2026/10/hackers-actively-exploit-highly.html" rel="noopener noreferrer">The Hacker News</a></p>
+
+</article>
+<article class="card reveal">
+<h3>CVE-2026-111585 TeamViewer 뷰어 측 메모리 오버플로</h3>
+<div class="tags"><span class="tag cve">CVE-2026-111585</span></div>
+<p>CVSS 8.8(TeamViewer, NVD 분석 대기), EPSS 0.29%. 악성 호스트가 접속한 지원 담당자 PC를 크래시시키거나 Windows에서 코드 실행까지 가능. 15.83에서 수정. <a href="https://thehackernews.com/2026/10/teamviewer-flaw-lets-remote-computers.html" rel="noopener noreferrer">The Hacker News</a></p>
+
+</article>
+<article class="card reveal">
+<h3>PHP2Shell(CVE-2026-109618/109619, CVSS 9.2 보도)</h3>
+<div class="tags"><span class="tag cve">CVE-2026-109618</span><span class="tag cve">CVE-2026-109619</span></div>
+<p>팔로알토 방화벽 관리화면 root 탈취 공격이 확인됐고, KISA는 시놀로지 NAS 영향도 확인해 긴급 점검을 권고했습니다. <a href="https://www.securityweek.com/php2shell-attacks-root-palo-alto-firewalls-but-fail-against-wordpress/" rel="noopener noreferrer">SecurityWeek</a> · <a href="https://unit42.paloaltonetworks.com/CVE-2026-109618-CVE-2026-109619/" rel="noopener noreferrer">Unit 42</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209192" rel="noopener noreferrer">데일리시큐(KISA 시놀로지)</a></p>
+
+</article>
+<article class="card reveal">
+<h3>리눅스 커널 MPTCP 원격 root 취약점도 보도됐습니다(세부 CVE·점수는 아직 확인 못 함). <a href="https://www.bleepingcomputer.com/news/security/critical-linux-kernel-flaw-allows-remote-root-attacks-on-mptcp-servers/" rel="noopener noreferrer">BleepingComputer</a></h3>
+
+
+
+</article>
+<h2 class="sec" id="s2"><span class="num">2</span> 침해사고</h2>
+<article class="card reveal">
+<h3>Binance 약 63억 달러 탈취, 역대 최대 가상자산 해킹</h3>
+<div class="tags"><span class="tag attack">T1078</span><span class="tag attack">T1610</span></div>
+<p>초기 조사상 DevOps 엔지니어 노트북 침해로 서비스 컨테이너에 접근해 무단 출금을 넣은 것으로 보이며 개인키 유출 증거는 없다고 밝혔습니다. TRM Labs 등은 북한 TraderTraitor 수법과 유사하다고 분석. 기법: T1078, T1610(추정). <a href="https://www.securityweek.com/6-billion-binance-hack-bears-hallmarks-of-north-koreas-tradertraitor/" rel="noopener noreferrer">SecurityWeek</a> · <a href="https://www.bleepingcomputer.com/news/security/binance-links-63-billion-crypto-theft-to-compromised-devops-laptop/" rel="noopener noreferrer">BleepingComputer</a></p>
+
+</article>
+<article class="card reveal">
+<h3>중국 Vapor Panda, AI 침투 프레임워크 ARTEX로 200여 기관 공격</h3>
+<div class="tags"><span class="tag attack">T1110.003</span><span class="tag attack">T1046</span></div>
+<p>(CrowdStrike): 10-17부터 외교부·반도체·방산·통신사 등을 겨냥했고 9곳에서 후속 침투(BLOODALCHEMY 배포) 확인. 기법: T1110.003, T1046. <a href="https://thehackernews.com/2026/10/chinese-hackers-use-ai-powered-artex-to.html" rel="noopener noreferrer">The Hacker News</a></p>
+
+</article>
+<article class="card reveal">
+<h3>헬프데스크 사칭에서 AD CS 악용(ESC1/ESC8)까지</h3>
+<div class="tags"><span class="tag attack">T1656</span><span class="tag attack">T1649</span><span class="tag attack">T1195</span></div>
+<p>Microsoft가 침투 경로 분석 공개. 기법: T1656, T1649. <a href="https://www.microsoft.com/en-us/security/blog/2026/10/30/help-desk-impersonation-ad-cs-abuse-investigating-esc1-esc8-intrusion-paths/" rel="noopener noreferrer">Microsoft Security</a></p><p>Polymarket 공급망 공격으로 200만 달러 이상 유출(T1195), 미 플로리다 학자금 사이트 침해로 490만 명 SSN 유출, FBI의 방탄 호스팅 Virtualine 도메인 압수. <a href="https://www.securityweek.com/2-million-drained-from-polymarket-traders-in-new-supply-chain-attack/" rel="noopener noreferrer">SecurityWeek</a> · <a href="https://therecord.media/florida-warns-5-million-affected-financial-aid-site-breach" rel="noopener noreferrer">The Record</a> · <a href="https://www.securityweek.com/bulletproof-host-virtualine-loses-its-domain-to-fbi-seizure/" rel="noopener noreferrer">SecurityWeek</a></p>
+
+</article>
+<h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+<article class="card reveal">
+<h3>GS건설 자이 고객정보 유출</h3>
+
+<p>10-28 23시 비정상 접근 확인. 이름·연락처·암호화된 비밀번호·RF카드번호·거주정보 등이 유출 가능 항목. 침입 경로·규모는 조사 중. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209197" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>머니투데이 해킹 여파가 다른 언론사로 번져 동행미디어 시대 개인정보 526건 유출. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209196" rel="noopener noreferrer">데일리시큐</a></h3>
+
+
+
+</article>
+<article class="card reveal">
+<h3>KISA, 레디스 원격코드실행 취약점 5건 보안 업데이트 권고. 지니언스는 PHP2Shell로 내부망 장비 96%가 위험하다고 경고. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209191" rel="noopener noreferrer">데일리시큐(레디스)</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209185" rel="noopener noreferrer">데일리시큐(지니언스)</a></h3>
+
+
+
+</article>
+<article class="card reveal">
+<h3>미 재무부, 북한 IT 인력 위장 취업·가상자산 세탁 조직 제재. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209180" rel="noopener noreferrer">데일리시큐</a></h3>
+
+
+
+</article>
+<h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI</h2>
+<article class="card reveal">
+<h3>Cursor 마켓플레이스의 Claude Code 확장이 트로이목마화</h3>
+<div class="tags"><span class="tag attack">T1195.002</span><span class="tag attack">T1098.004</span></div>
+<p>정식 ID(anthropic.claude-code) v2.1.313으로 배포돼 SSH 백도어 설치 시도, 최대 5,000명 영향. Open VSX·MS 마켓플레이스 유입 증거는 없음. 기법: T1195.002, T1098.004. <a href="https://thehackernews.com/2026/10/official-claude-code-vs-code-extension.html" rel="noopener noreferrer">The Hacker News</a> · <a href="https://www.darkreading.com/cyberattacks-data-breaches/devs-trojanized-claude-code-extension-cursor" rel="noopener noreferrer">Dark Reading</a></p><p>AI 활용 신종 해킹도구 &#x27;NIK C2&#x27; 발견(탈취정보 실시간 분석, 랜섬웨어 기능 포함), Trezor 하드웨어 지갑 판매처 경유 크립토 탈취 임플란트 의심 경고. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209179" rel="noopener noreferrer">데일리시큐</a> · <a href="https://www.bleepingcomputer.com/news/security/trezor-warns-of-suspected-crypto-theft-implant-in-hardware-wallet/" rel="noopener noreferrer">BleepingComputer</a></p>
+
+</article><nav class="issue-nav"><a href="../2026-10-30/index.html">이전 · 제3호 2026-10-30</a><a href="../../archive.html">아카이브</a><a href="../2026-11-01/index.html">다음 · 제5호 2026-11-01</a></nav>
+</div>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-11-05(목) · 팀그록 보안 동향</title>
+<meta name="description" content="CISA KEV 신규 등재 11/4] CVE-2024-27834 Apple 다중 제품(iOS·iPadOS·macOS·Safari·tvOS·watchOS) 부적절한 인증(CWE-287). 임의 읽기·쓰기 능력을 가진 공격자가 포인터 인증(PAC)을 우회할 수 있음.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-11-05/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[팀그록-보안 동향 리포트] 2026-11-05(목) · 팀그록 보안 동향">
+<meta property="og:description" content="CISA KEV 신규 등재 11/4] CVE-2024-27834 Apple 다중 제품(iOS·iPadOS·macOS·Safari·tvOS·watchOS) 부적절한 인증(CWE-287). 임의 읽기·쓰기 능력을 가진 공격자가 포인터 인증(PAC)을 우회할 수 있음.">
+<meta property="og:url" content="https://taemire.github.io/teamgrok-secreport/issues/2026-11-05/">
+<meta property="og:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[팀그록-보안 동향 리포트] 2026-11-05(목) · 팀그록 보안 동향">
+<meta name="twitter:description" content="CISA KEV 신규 등재 11/4] CVE-2024-27834 Apple 다중 제품(iOS·iPadOS·macOS·Safari·tvOS·watchOS) 부적절한 인증(CWE-287). 임의 읽기·쓰기 능력을 가진 공격자가 포인터 인증(PAC)을 우회할 수 있음.">
+<meta name="twitter:image" content="https://taemire.github.io/teamgrok-secreport/assets/og-default.png">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
+<div class="wrap">
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제7호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-05(목)</h1><p class="issue-meta">제7호 · 2026-11-05(목) · 읽는 시간 약 7분<br>기준: 2026-11-04 07:00 ~ 11-05 07:00 KST</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>[CISA KEV 신규 등재 11/4] CVE-2024-27834 · Ruby on Rails Active Storage · CVE-2026-58868 외 18건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="lead"><strong>[CISA KEV 신규 등재 11/4]</strong></p>
+<article class="card reveal">
+<h3>CVE-2024-27834</h3>
+<div class="tags"><span class="tag cve">CVE-2024-27834</span><span class="tag cve">CVE-2026-119977</span></div>
+<p>Apple 다중 제품(iOS·iPadOS·macOS·Safari·tvOS·watchOS) 부적절한 인증(CWE-287). 임의 읽기·쓰기 능력을 가진 공격자가 포인터 인증(PAC)을 우회할 수 있음. NVD CVSS 5.5(Medium), EPSS 0.598%(백분위 48.8%). 조치 기한 11/18, 랜섬웨어 연관 미확인. 점수는 낮지만 실제 악용이 확인된 체인 구성용 취약점이라 미패치 Apple 단말 우선 점검 권장. <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-27834" rel="noopener noreferrer">NVD</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2024-27834" rel="noopener noreferrer">CVE.org</a> · <a href="https://support.apple.com/en-us/120896" rel="noopener noreferrer">Apple 보안 공지</a></p><p>• (재확인) <strong>CVE-2026-119977</strong> WordPress Core 업그레이드 중 TOCTOU 경쟁 조건으로 비인증 RCE. CVSS 8.1(Wordfence, CNA), EPSS 1.02%. 11/3 등재, <strong>조치 기한 11/6(내일)</strong>, 포렌식 분류 대상. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119977" rel="noopener noreferrer">NVD</a> · <a href="https://thehackernews.com/2026/11/cisa-confirms-hackers-exploiting.html" rel="noopener noreferrer">THN</a></p><p><strong>[KEV 외 긴급 취약점]</strong></p>
+
+</article>
+<article class="card reveal">
+<h3>Ruby on Rails Active Storage</h3>
+
+<p>(GHSA-f3w6-w445-fwh9, CVE 미부여): ImageMagick으로 업로드를 처리하는 앱에서 비인증 임의 파일 쓰기, Disk 서비스 사용 시 secret_key_base 등 파일 읽기까지 가능. Rails 자체 평가 CVSS 9.8, 8.1.4.1·8.0.5.2에서 수정. <a href="https://thehackernews.com/2026/11/critical-rails-flaw-lets-attackers.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<article class="card reveal">
+<h3>CVE-2026-58868</h3>
+<div class="tags"><span class="tag cve">CVE-2026-58868</span></div>
+<p>Android 14~17 FrameDecoder 힙 오버플로, 사용자 상호작용 없는 원격 코드 실행(Critical). NVD 분석 대기, EPSS 0.21%. 패치 레벨 2026-11-01 이상 필요, 악용 보고는 아직 없음. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58868" rel="noopener noreferrer">NVD</a> · <a href="https://thehackernews.com/2026/11/google-patches-critical-android-flaw.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<article class="card reveal">
+<h3>CVE-2026-109518</h3>
+<div class="tags"><span class="tag cve">CVE-2026-109518</span></div>
+<p>Debian·Ubuntu APT: 다운로드 재시도 기능을 악용한 중간자 공격으로 검증된 패키지를 바꿔치기해 root 권한 코드 실행. NVD 분석 대기(Ubuntu CVSS 4.0 7.7), EPSS 미산정. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-109518" rel="noopener noreferrer">NVD</a> · <a href="https://thehackernews.com/2026/11/debian-and-ubuntu-apt-flaw-lets-mitm.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<article class="card reveal">
+<h3>SonicWall GMS 9.5.2 이하</h3>
+<div class="tags"><span class="tag cve">CVE-2026-102255</span></div>
+<p>EoL 제품의 신규 취약점 2건 패치 없음(NSM 전환 권고). 앞서 패치된 CVE-2026-102255(CVSS 10.0, SSRF)는 실제 악용 중. <a href="https://thehackernews.com/2026/11/sonicwall-wont-patch-eol-gms-flaws-that.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<h2 class="sec" id="s2"><span class="num">2</span> 침해사고</h2>
+<article class="card reveal">
+<h3>佛 Crédit Mutuel Arkéa 사이버 탈취</h3>
+<div class="tags"><span class="tag attack">T1199</span><span class="tag attack">T1657</span></div>
+<p>협력업체 플랫폼을 거쳐 은행 자체 계좌로 송금, 피해 추정 1억 3,300만 달러(은행은 &quot;규모는 맞다&quot;고만 확인). 고객 계좌 접근은 없다고 발표. ATT&amp;CK T1199(Trusted Relationship), T1657(Financial Theft). <a href="https://therecord.media/french-bank-confirms-cyber-heist" rel="noopener noreferrer">The Record</a></p>
+
+</article>
+<article class="card reveal">
+<h3>아마데우스 연쇄 유출</h3>
+<div class="tags"><span class="tag attack">T1190</span><span class="tag attack">T1078</span></div>
+<p>대한항공·아시아나·JAL·캐세이·싱가포르항공 등 아시아 항공사가 예약 표시 환경 취약점으로 인한 유출을 잇따라 공지(JAL 9.2만 명, 싱가포르항공 4.6만 건 등). 결제정보 접근 증거는 없다는 입장. T1190, T1078(Valid Accounts). <a href="https://therecord.media/asian-airlines-announce-data-breach-it-provider-incident" rel="noopener noreferrer">The Record</a></p>
+
+</article>
+<article class="card reveal">
+<h3>APT29 연계 &#x27;Poisoned Source&#x27; 워터링홀</h3>
+<div class="tags"><span class="tag attack">T1189</span><span class="tag attack">T1195.002</span></div>
+<p>(Sekoia): 우크라이나 웹 분석 서비스 Plerdy 스크립트 공급망 오염 등으로 iOS·Android N-day 익스플로잇 체인 유포, 쿠키·Wi-Fi 비밀번호·단말 데이터 탈취. T1189(Drive-by Compromise), T1195.002(공급망 소프트웨어 침해). <a href="https://thehackernews.com/2026/11/apt29-linked-hackers-hijack-web.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<article class="card reveal">
+<h3>러시아 호스팅사 Beget 데이터 파괴</h3>
+<div class="tags"><span class="tag attack">T1485</span></div>
+<p>인프라 관리 시스템 접근 후 삭제 스크립트 실행, 서버 1,000대 이상 수동 점검 중. T1485(Data Destruction). <a href="https://therecord.media/russia-cyberattack-beget-cloud" rel="noopener noreferrer">The Record</a></p>
+
+</article>
+<article class="card reveal">
+<h3>Chainstack 운영환경 침해</h3>
+<div class="tags"><span class="tag attack">T1195</span><span class="tag attack">T1078</span></div>
+<p>서드파티 구성요소로 개발환경 침투(10/26) 후 운영환경으로 확대, 고객 데이터·비밀번호 해시 노출. 지난주 드러난 AI 기반 대규모 공격 캠페인의 일부로 평가. T1195, T1078. <a href="https://thehackernews.com/2026/11/chainstack-reports-production-systems.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+<article class="card reveal">
+<h3>NH농협여행</h3>
+
+<p>아마데우스 계정 인증정보 악용으로 항공예약 정보(예약번호) 유출 정황 공지, 비인가 접근 추정 기간 2023년 8월~2026년 9월. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209309" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>공공기관 유출 공지 이어져</h3>
+
+<p>광주여성가족재단(주민번호·소득정보), 서울시육아종합지원센터(삭제하지 않은 백업 데이터 노출). <a href="https://www.dailysecu.com/news/articleView.html?idxno=209308" rel="noopener noreferrer">광주여성가족재단</a> · <a href="https://www.dailysecu.com/news/articleView.html?idxno=209307" rel="noopener noreferrer">서울시육아종합지원센터</a></p>
+
+</article>
+<article class="card reveal">
+<h3>LLM재킹 경보</h3>
+
+<p>탈취한 클라우드 자격증명으로 AI 모델을 무단 사용해 하루 1억 원 넘는 요금이 발생하는 사례 소개(구글 경고 기반). <a href="https://www.dailysecu.com/news/articleView.html?idxno=209306" rel="noopener noreferrer">데일리시큐</a> · <a href="https://thehackernews.com/2026/11/google-warns-llmjacking-attacks-are.html" rel="noopener noreferrer">THN</a></p>
+
+</article>
+<article class="card reveal">
+<h3>AIS 2026</h3>
+
+<p>&#x27;AI 시대 보안 전략&#x27; 주제로 보안담당자 700여 명 참석. <a href="https://www.dailysecu.com/news/articleView.html?idxno=209313" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI</h2>
+<article class="card reveal">
+<h3>中 VAPOR PANDA, AI 에이전트로 공격 확대</h3>
+<div class="tags"><span class="tag attack">T1518.001</span></div>
+<p>(CrowdStrike OverWatch): DeepSeek과 ARTEX 프레임워크로 11일간 14개국 이상 200여 조직 공격, 에이전트에 &quot;Falcon 센서 없는 윈도우 찾기&quot; 명령을 넣어 탐지 회피 시도. T1518.001(Security Software Discovery). <a href="https://www.dailysecu.com/news/articleView.html?idxno=209300" rel="noopener noreferrer">데일리시큐</a></p>
+
+</article>
+<article class="card reveal">
+<h3>CrowdStrike 신기능 발표</h3>
+
+<p>AI 레드팀 &#x27;Agentic Adversary Emulation&#x27;(SafeMind 기반, 얼리 액세스), AI 에이전트 내부자 위협 탐지, Falcon 엔터프라이즈 브라우저 보안. <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-agentic-adversary-emulation-counters-ai-enabled-adversaries/" rel="noopener noreferrer">Adversary Emulation</a> · <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-detects-and-stops-agent-insider-threats/" rel="noopener noreferrer">Agent Insider Threats</a></p>
+
+</article>
+<article class="card reveal">
+<h3>OpenAI Codex 탈옥 툴킷에 숨은 &#x27;프롬프트 애드웨어&#x27;</h3>
+
+<p>발견, AI 코딩 도구 주변 공급망 위험. <a href="https://thehackernews.com/2026/11/researchers-uncover-prompt-adware.html" rel="noopener noreferrer">THN</a></p>
+
+</article><nav class="issue-nav"><a href="../2026-11-04/index.html">이전 · 제6호 2026-11-04</a><a href="../../archive.html">아카이브</a><a href="../2026-11-06/index.html">다음 · 제8호 2026-11-06</a></nav>
+</div>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
