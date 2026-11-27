@@ -202,7 +202,7 @@ nav.toc a{
     </div>
   </div>
 
-  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a></nav>
+  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a><a href="#s5">5 시사점</a></nav>
 
   <h2 class="sec" id="s1"><span class="num">1</span> 취약점 (KEV·긴급)</h2>
   <details class="item reveal" open>
@@ -351,6 +351,11 @@ nav.toc a{
       <div class="links"><a href="https://www.crowdstrike.com/en-us/blog/supply-chain-risk-from-backdoored-lora-models/">CrowdStrike 블로그</a></div>
     </div>
   </details>
+
+  <h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+  <details class="item reveal" open><summary>무기화된 AI 모의해킹 도구</summary><div class="body"><p>ARTEX·Cairn 같은 공개 AI 모의해킹 프레임워크가 그대로 무기화돼 패치 직후 n-day와 AI 앱 기본 자격증명을 자동으로 훑고 있습니다. AI 앱 기본 자격증명을 없애고, 외부 노출면을 상시 점검하고 패치 직후 재검증하세요.</p></div></details>
+  <details class="item reveal" open><summary>위탁·연계 계정과 키</summary><div class="body"><p>정부 SSO, 대학 위탁 연구행정시스템, 두레이 비밀번호 찾기, Barracuda의 회수 안 한 협력사 키까지 이날 사고 대부분이 인증 흐름과 위탁 경로였습니다. 협력사 키 수명을 관리하고, 계정 복구 절차의 무차별 대입 방어를 점검하세요.</p></div></details>
+  <details class="item reveal" open><summary>AI 모델 공급망</summary><div class="body"><p>Unit 42는 AI 자율 공격(CL-STA-1238) 분석을, CrowdStrike는 백도어 LoRA 탐지 연구를 냈습니다. 외부 AI 모델과 어댑터를 들여올 때 출처와 무결성을 확인하세요.</p></div></details>
 
   <footer class="foot">
     [팀그록-보안 동향 리포트] 2026-11-17(화) · 기준 2026-11-16 07:00 ~ 2026-11-17 07:00 KST<br>

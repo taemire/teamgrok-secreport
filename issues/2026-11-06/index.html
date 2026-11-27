@@ -24,7 +24,7 @@
 <body>
 <div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
 <div class="wrap">
-<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제8호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-06(금)</h1><p class="issue-meta">제8호 · 2026-11-06(금) · 읽는 시간 약 6분<br>기준: 11/5 07:00 ~ 11/6 07:00 KST</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>최신 KEV 카탈로그(11/5 05:00 KST 갱신)의 마지막 추가 항목은 Apple CVE-2024-27834(포인터 인증 우회, NVD CVSS 5.5 / EPSS 1.41%, 상위 27%)입니다. 이후 APT29가 이 취약점을 iOS 공격 체인에 쓴 정황이 보도돼 iOS 17.5·macOS 14.5 이전 기기 점검이 필요합니다(패치 기한 11/18). THN 기사 · NVD CISA KEV 신규 등재: 지난 24시간 없음. · [최우선] Zyxel GS1900 스위치 패치 우회 제로데이 · OpenSSH 긴급 패치(10.6p2) 외 14건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제8호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-06(금)</h1><p class="issue-meta">제8호 · 2026-11-06(금) · 읽는 시간 약 6분<br>기준: 11/5 07:00 ~ 11/6 07:00 KST</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span><span class="tag">시사점</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>최신 KEV 카탈로그(11/5 05:00 KST 갱신)의 마지막 추가 항목은 Apple CVE-2024-27834(포인터 인증 우회, NVD CVSS 5.5 / EPSS 1.41%, 상위 27%)입니다. 이후 APT29가 이 취약점을 iOS 공격 체인에 쓴 정황이 보도돼 iOS 17.5·macOS 14.5 이전 기기 점검이 필요합니다(패치 기한 11/18). THN 기사 · NVD CISA KEV 신규 등재: 지난 24시간 없음. · [최우선] Zyxel GS1900 스위치 패치 우회 제로데이 · OpenSSH 긴급 패치(10.6p2) 외 14건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
 <article class="card reveal">
 <h3>CISA KEV 신규 등재: 지난 24시간 없음.</h3>
 <div class="tags"><span class="tag cve">CVE-2024-27834</span></div>
@@ -129,9 +129,28 @@
 
 <p>Falcon에 Agent Insider Threat Detection과 Agentic Adversary Emulation(자율 공격 경로 시뮬레이션, 얼리액세스)을 추가했습니다. <a href="https://securitybrief.com.au/story/crowdstrike-launches-tools-to-detect-risky-ai-agents" rel="noopener noreferrer">SecurityBrief 기사</a></p>
 
+</article>
+<h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+<article class="card reveal">
+<h3>상시 검증으로 전환</h3>
+
+<p>OpenAI가 익스플로잇 948개를 자동 생성하고 CrowdStrike가 자율 공격 에뮬레이션을 출시하면서 AI 기반 상시 모의해킹이 업계 표준이 되고 있습니다. 연 1회 점검을 지속 검증 체계로 바꾸는 것을 검토하세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>금융권 외부 노출 자산 점검</h3>
+
+<p>금융권 침해 40건과 약 580개사 전수점검, 금융보안원의 CSP 공격표면 평가 강화가 이어졌습니다. 금융사는 외부 노출 자산 점검과 모의해킹 일정을 앞당기세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>외부 스크립트 무결성</h3>
+
+<p>니케 런처와 APT29의 웹분석 스크립트 사례처럼 서드파티 스크립트와 CDN 변조가 잇따릅니다. 웹사이트에 들어간 외부 스크립트의 무결성을 점검하세요.</p>
+
 </article><nav class="issue-nav"><a href="../2026-11-05/index.html">이전 · 제7호 2026-11-05</a><a href="../../archive.html">아카이브</a><a href="../2026-11-07/index.html">다음 · 제9호 2026-11-07</a></nav>
 </div>
-<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:13 KST</footer>
 <script src="../../assets/site.js" defer></script>
 </body>
 </html>

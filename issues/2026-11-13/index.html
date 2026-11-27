@@ -24,7 +24,7 @@
 <body>
 <div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
 <div class="wrap">
-<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제15호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-13(금)</h1><p class="issue-meta">제15호 · 2026-11-13(금) · 읽는 시간 약 12분<br>기준: 2026-11-12 07:00 ~ 2026-11-13 07:00 KST · 점수는 NVD 게시 CVSS(괄호 안은 점수 제공 주체) / FIRST EPSS(백분위)</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CISA KEV 신규 등재: 지난 24시간 없음 (최신 카탈로그 갱신 11/11 04:03 KST). Barracuda ESG 2건(CVE-2026-116606·CVE-2026-111560)의 KEV 조치기한이 오늘(11/13)이니 확인하시기 바랍니다. N-able N-central &quot;4EverAble2Shell&quot; 제로데이, PoC 공개 몇 시간 만에 실제 악용 · Windows &quot;SignDrop&quot; 제로데이 PoC 공개(CVE 미할당이라 CVSS/EPSS 없음) · Apache HTTP Server mod_http2 RCE CVE-2026-119618 외 20건</p></aside><figure class="hero-fig reveal"><img src="summary.png" alt="CISA KEV 신규 등재: 지난 24시간 없음 (최신 카탈로그 갱신 11/11 04:03 KST). Barracuda ESG 2건(CVE-2026-116606·CVE-2026-111560)의 KEV 조치기한이 오늘(11/13)이니 확인하시기 바랍니다."><figcaption>2026-11-13 요약 인포그래픽</figcaption></figure><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제15호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-13(금)</h1><p class="issue-meta">제15호 · 2026-11-13(금) · 읽는 시간 약 13분<br>기준: 2026-11-12 07:00 ~ 2026-11-13 07:00 KST · 점수는 NVD 게시 CVSS(괄호 안은 점수 제공 주체) / FIRST EPSS(백분위)</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span><span class="tag">시사점</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CISA KEV 신규 등재: 지난 24시간 없음 (최신 카탈로그 갱신 11/11 04:03 KST). Barracuda ESG 2건(CVE-2026-116606·CVE-2026-111560)의 KEV 조치기한이 오늘(11/13)이니 확인하시기 바랍니다. N-able N-central &quot;4EverAble2Shell&quot; 제로데이, PoC 공개 몇 시간 만에 실제 악용 · Windows &quot;SignDrop&quot; 제로데이 PoC 공개(CVE 미할당이라 CVSS/EPSS 없음) · Apache HTTP Server mod_http2 RCE CVE-2026-119618 외 20건</p></aside><figure class="hero-fig reveal"><img src="summary.png" alt="CISA KEV 신규 등재: 지난 24시간 없음 (최신 카탈로그 갱신 11/11 04:03 KST). Barracuda ESG 2건(CVE-2026-116606·CVE-2026-111560)의 KEV 조치기한이 오늘(11/13)이니 확인하시기 바랍니다."><figcaption>2026-11-13 요약 인포그래픽</figcaption></figure><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
 <p class="lead"><strong>CISA KEV 신규 등재: 지난 24시간 없음</strong> (최신 카탈로그 갱신 11/11 04:03 KST). <strong>Barracuda ESG 2건(CVE-2026-116606·CVE-2026-111560)의 KEV 조치기한이 오늘(11/13)</strong>이니 확인하시기 바랍니다.</p>
 <p class="lead"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA KEV</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-116606" rel="noopener noreferrer">NVD-116606</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-111560" rel="noopener noreferrer">NVD-111560</a></p>
 <p class="lead"><strong>KEV 외 긴급 (우선순위순)</strong></p>
@@ -144,9 +144,34 @@
 
 <p>자격증명 유출과 의도치 않은 거래 위험을 이유로 들었습니다. 지난주 Bank of America도 에이전트와 ID·비밀번호를 공유하지 말라고 안내했습니다.</p><p>• SignDrop(1-②)은 EDR 탬퍼 방지 우회를 주장하고 있어, 엔드포인트 보안 관점에서 벤더 대응을 지켜봐야 합니다.</p>
 <p class="sources"><a href="https://therecord.media/united-airlines-to-block-customers-using-ai-agents" rel="noopener noreferrer">The Record</a></p>
+</article>
+<h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+<article class="card reveal">
+<h3>공격자 AI와 같은 방식으로 검증</h3>
+
+<p>AntiFox에 이어 Cairn까지, 공격자가 오픈소스 AI 펜테스트 프레임워크를 실제 작전에 쓴 사례가 연달아 공개됐습니다. 외부 노출면을 공격자 AI와 같은 방식과 속도로 검증하세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>위탁·주변 시스템이 사고 지점</h3>
+
+<p>금융보안원 평가 시스템, 거래소 그룹웨어, 금융사가 이용하는 교육 플랫폼이 잇따라 뚫렸습니다. 핵심 시스템이 아닌 제3자 시스템을 점검하고, 유출 정보를 이용한 표적 피싱에 대비한 훈련을 하세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>RMM·원격지원 도구 점검</h3>
+
+<p>N-central은 최신 핫픽스를 적용한 서버까지 악용됐고, ScreenConnect는 서드파티 확장을 거쳐 약 50개 조직이 침해됐습니다. RMM·원격지원 도구 목록을 정리하고 노출 여부를 점검하세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>패치 주기 단축</h3>
+
+<p>Prisma Browser 사용 조직은 157.19.4.39 이상으로 업데이트하세요. Apache HTTP/2 RCE가 AI 스캐너로 발견된 것처럼 AI 기반 취약점 발견이 빨라지고 있어 패치 주기를 앞당길 필요가 있습니다.</p>
+
 </article><nav class="issue-nav"><a href="../2026-11-12/index.html">이전 · 제14호 2026-11-12</a><a href="../../archive.html">아카이브</a><a href="../2026-11-14/index.html">다음 · 제16호 2026-11-14</a></nav>
 </div>
-<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:13 KST</footer>
 <script src="../../assets/site.js" defer></script>
 </body>
 </html>

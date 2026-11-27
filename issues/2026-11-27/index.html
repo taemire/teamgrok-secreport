@@ -212,7 +212,7 @@ nav.toc a{
     </div>
   </div>
 
-  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a></nav>
+  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a><a href="#s5">5 시사점</a></nav>
 
   <h2 class="sec" id="s1"><span class="num">1</span> 취약점 (KEV·긴급)</h2>
   <details class="item reveal" open>
@@ -377,6 +377,12 @@ nav.toc a{
       <div class="links"><a href="https://unit42.paloaltonetworks.com/ai-threat-horizon/">Unit 42(AI Threat Horizon)</a></div>
     </div>
   </details>
+
+  <h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+  <details class="item reveal" open><summary>오늘의 패치 우선순위</summary><div class="body"><p>Drupal CVE-2026-136716은 실제 악용 중이므로 11.4.14·11.3.23·10.6.23으로 바로 올리세요. 인증 없이 TCP 2049로 root를 얻는 Linux nfsd 「NFS2ROOT」(9.8)는 주요 배포판 패치가 늦어지고 있어, 패치 전까지 NFS 포트의 외부 노출을 막아 두세요.</p></div></details>
+  <details class="item reveal" open><summary>패치 후 재검증</summary><div class="body"><p>MiCollab 공격에서는 상용 AI API 연동 정황 속에 12분 만에 명령 실행, 30분 만에 root가 확인됐고, Unit 42는 AI 에이전트 공격의 명령 간격을 1.4초로 측정했습니다. Drupal처럼 패치 뒤에도 남는 공백이 있으니 패치 후 실제 공격 경로를 다시 검증하세요.</p></div></details>
+  <details class="item reveal" open><summary>사고 후 재침해 대비</summary><div class="body"><p>한국투자저축은행은 긴급조치 이틀 뒤 19분간 추가 유출이 났고, 다나와는 21시간 넘게 서비스가 멈췄으며, 올리브영·토큰포스트는 계정 탈취형 침해였습니다. 사고 대응 뒤 같은 경로와 우회 경로를 재검증하고 관리자 계정 2단계 인증·세션 통제, 공통 스크립트 변조 탐지를 갖추세요.</p></div></details>
+  <details class="item reveal" open><summary>엣지 탐지와 개발자 공급망</summary><div class="body"><p>Unit 42는 기계 속도 공격에 대응해 엔드포인트·NGFW의 엣지 AI와 기준선 탐지를 권고했고, PolinRider(저장소 7,609곳)·NuGet 악성 패키지 13종처럼 개발자 단말과 저장소를 노린 공격이 이어집니다. 엣지 탐지 정책과 개발 환경(GitHub 토큰·CI 워크플로)을 점검하세요.</p></div></details>
 
   <footer class="foot">
     [팀그록-보안 동향 리포트] 2026-11-27(금) · 기준 2026-11-26 07:00 ~ 2026-11-27 07:00 KST<br>

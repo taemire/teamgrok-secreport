@@ -217,7 +217,7 @@ nav.toc a{
     </div>
   </div>
 
-  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a></nav>
+  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a><a href="#s5">5 시사점</a></nav>
 
   <h2 class="sec" id="s1"><span class="num">1</span> 취약점 (KEV·긴급)</h2>
   <details class="item reveal" open>
@@ -345,6 +345,11 @@ nav.toc a{
       <div class="links"><a href="https://www.bleepingcomputer.com/news/security/signal-to-block-siri-gemini-ai-from-capturing-chats-on-ios-android/">BleepingComputer</a></div>
     </div>
   </details>
+
+  <h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+  <details class="item reveal" open><summary>계정·내부 이동 경로까지 점검</summary><div class="body"><p>KISA 시뮬레이션에서 AI는 확보한 계정과 허용 경로로 내부 DB·그룹웨어까지 넘어갔고, Cairn 에이전트는 인증 없는 AI 서버의 제로데이를 11분 만에 찾았습니다. 점검 범위를 외부 취약점에서 계정·SSO 범위·내부 이동 경로까지 넓히세요.</p></div></details>
+  <details class="item reveal" open><summary>유출 정보를 쓴 부정거래 대비</summary><div class="body"><p>한전 유출에 계좌·카드번호가 포함돼 금융당국에 이상거래 탐지 강화가 요청됐고, 예별손보(위탁 보험중개사)와 Cleverbridge(결제 대행)도 위탁 경로로 유출됐습니다. 위탁·연계 시스템을 목록화하고 사칭·부정거래 탐지 시나리오를 점검하세요.</p></div></details>
+  <details class="item reveal" open><summary>비관리 네트워크 장비</summary><div class="body"><p>GL.iNet 사례처럼 원격관리 SaaS를 거친 침해는 펌웨어 업데이트만으로 정리되지 않습니다. 지점·재택 환경의 비관리 라우터·KVM을 식별하고 이상 아웃바운드 연결을 탐지하세요.</p></div></details>
 
   <footer class="foot">
     [팀그록-보안 동향 리포트] 2026-11-23(월) · 기준 2026-11-22 07:00 ~ 2026-11-23 07:00 KST<br>

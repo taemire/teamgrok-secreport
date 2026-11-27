@@ -24,7 +24,7 @@
 <body>
 <div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
 <div class="wrap">
-<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제14호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-12(목)</h1><p class="issue-meta">제14호 · 2026-11-12(목) · 읽는 시간 약 10분<br>기준: 2026-11-11 07:00 ~ 2026-11-12 07:00 KST · 점수는 NVD 게시 CVSS(괄호 안은 점수 제공 주체) / FIRST EPSS</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CISA KEV 신규 등재: 지난 24시간 없음 (최신 카탈로그 갱신 11/11 04:03 KST, 어제 리포트에서 6건 다룸). Barracuda ESG 2건(CVE-2026-116606·111560)의 KEV 조치기한이 내일(11/13)입니다. 어제 등재된 Cisco BroadWorks·Openwave는 패치가 나왔는데도 실제 악용이 이어지고 있다는 후속 보도가 있었습니다. Xen Orchestra 인증 우회 + 제로데이, 실제 악용 · N-able N-central(RMM) 제로데이 공개 후 스캐닝 관측 · Ivanti EPM SQLi→비인증 RCE CVE-2026-121653 외 21건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제14호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-12(목)</h1><p class="issue-meta">제14호 · 2026-11-12(목) · 읽는 시간 약 10분<br>기준: 2026-11-11 07:00 ~ 2026-11-12 07:00 KST · 점수는 NVD 게시 CVSS(괄호 안은 점수 제공 주체) / FIRST EPSS</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span><span class="tag">시사점</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CISA KEV 신규 등재: 지난 24시간 없음 (최신 카탈로그 갱신 11/11 04:03 KST, 어제 리포트에서 6건 다룸). Barracuda ESG 2건(CVE-2026-116606·111560)의 KEV 조치기한이 내일(11/13)입니다. 어제 등재된 Cisco BroadWorks·Openwave는 패치가 나왔는데도 실제 악용이 이어지고 있다는 후속 보도가 있었습니다. Xen Orchestra 인증 우회 + 제로데이, 실제 악용 · N-able N-central(RMM) 제로데이 공개 후 스캐닝 관측 · Ivanti EPM SQLi→비인증 RCE CVE-2026-121653 외 21건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
 <p class="lead"><strong>CISA KEV 신규 등재: 지난 24시간 없음</strong> (최신 카탈로그 갱신 11/11 04:03 KST, 어제 리포트에서 6건 다룸). Barracuda ESG 2건(CVE-2026-116606·111560)의 <strong>KEV 조치기한이 내일(11/13)</strong>입니다. 어제 등재된 Cisco BroadWorks·Openwave는 패치가 나왔는데도 실제 악용이 이어지고 있다는 후속 보도가 있었습니다.</p>
 <p class="lead"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA KEV</a> · <a href="https://www.bleepingcomputer.com/news/security/cisa-flags-cisco-broadworks-flaw-as-actively-exploited-in-attacks/" rel="noopener noreferrer">BleepingComputer</a></p>
 <p class="lead"><strong>KEV 외 긴급 (우선순위순)</strong></p>
@@ -150,9 +150,34 @@
 
 <p>모델 가중치 공급망 검증의 필요성을 보여줍니다.</p><p>• 엔드포인트 관점에서는 위 1번의 <strong>N-able N-central(RMM)</strong>·<strong>Zoom Windows 클라이언트</strong>·<strong>Ivanti EPM</strong> 패치를 우선 적용해야 합니다.</p>
 <p class="sources"><a href="https://thehackernews.com/2026/11/microsoft-researchers-show-ai-agents.html" rel="noopener noreferrer">The Hacker News</a></p>
+</article>
+<h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+<article class="card reveal">
+<h3>AI 펜테스트 도구의 무기화</h3>
+
+<p>Artex·AntiFox 같은 오픈소스 AI 펜테스트 프레임워크가 실제 공격에 쓰이고 있습니다(Artex 콘솔 1,400여 개 노출, 금융기관 표적 사례 포함). 웹셸에서 클라우드 IAM 오남용으로 이어지는 경로를 점검 시나리오에 넣으세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>계정 생성·권한 부여·인증 예외 경로</h3>
+
+<p>금보원 침투가 허위 권한 계정 생성과 인증 장애용 임시 페이지 의혹으로 좁혀졌고, KISA도 자체 점검에 들어갔습니다. 계정 생성, 권한 부여, 인증 예외 경로를 집중 점검하세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>브라우저 계층 위협</h3>
+
+<p>Unit 42가 브라우저 안에서만 동작하는 C2(Falcon)를 공개했습니다. 브라우저 계층도 탐지 범위에 포함하세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>관리 콘솔 외부 노출</h3>
+
+<p>RMM(N-central), 가상화 관리(Xen Orchestra), 엔드포인트 관리(Ivanti EPM)에서 치명 결함이 동시에 나왔습니다. 관리 콘솔의 외부 노출을 점검하세요.</p>
+
 </article><nav class="issue-nav"><a href="../2026-11-11/index.html">이전 · 제13호 2026-11-11</a><a href="../../archive.html">아카이브</a><a href="../2026-11-13/index.html">다음 · 제15호 2026-11-13</a></nav>
 </div>
-<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:13 KST</footer>
 <script src="../../assets/site.js" defer></script>
 </body>
 </html>

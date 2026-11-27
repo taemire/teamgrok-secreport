@@ -217,7 +217,7 @@ nav.toc a{
     </div>
   </div>
 
-  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a></nav>
+  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a><a href="#s5">5 시사점</a></nav>
 
   <h2 class="sec" id="s1"><span class="num">1</span> 취약점 (KEV·긴급)</h2>
   <details class="item reveal" open>
@@ -399,6 +399,12 @@ nav.toc a{
       <div class="links"><a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-brings-human-advantage-aidr/">CrowdStrike 블로그</a><a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-named-leader-2026-gartner-mq-siem/">CrowdStrike(Gartner MQ)</a></div>
     </div>
   </details>
+
+  <h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+  <details class="item reveal" open><summary>AI 보안 도구와 위장 도구</summary><div class="body"><p>티오리 Xint는 AI 자동 분석으로 NGINX 결함 4건을 90분 만에 찾았지만, AuditTeam은 모의해킹 도구로 위장한 OpsAgent로 &#x27;컨설팅비&#x27;를 요구합니다. AI 보안 도구나 외부 테스트를 쓸 때는 범위, 로그, 보고 체계를 확인하세요.</p></div></details>
+  <details class="item reveal" open><summary>테스트 환경과 AI 개발 공급망</summary><div class="body"><p>라쿠텐증권은 테스트 환경의 실고객 데이터로 최대 447만 계좌가 노출될 수 있고, agent-framework 탈취는 CI 파이프라인의 클라우드 토큰을 노렸습니다. 테스트 데이터를 마스킹하고 AI·CI 의존성을 점검하세요.</p></div></details>
+  <details class="item reveal" open><summary>LiteLLM 등 KEV 우선 패치</summary><div class="body"><p>KEV 4건 중 LiteLLM(AI 게이트웨이, EPSS 상위 3%)·REDCap·Roller가 실제 악용 중이고, 정부는 Java4Shell 긴급 점검을 금융권까지 지시했습니다. NGINX HTTP/2, Java 실행환경, LLM 게이트웨이 노출 자산을 빠르게 식별해 완화하세요.</p></div></details>
+  <details class="item reveal" open><summary>KEV보다 먼저 오는 위협 인텔</summary><div class="body"><p>Unit 42 위협 노트(10/7)가 이번 KEV 등재보다 한 달 먼저 REDCap 악용을 알렸습니다. 벤더 위협 인텔리전스도 패치 우선순위에 반영하세요.</p></div></details>
 
   <footer class="foot">
     [팀그록-보안 동향 리포트] 2026-11-19(목) · 기준 2026-11-18 07:00 ~ 2026-11-19 07:00 KST<br>

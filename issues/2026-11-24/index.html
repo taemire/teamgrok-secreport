@@ -217,7 +217,7 @@ nav.toc a{
     </div>
   </div>
 
-  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a></nav>
+  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a><a href="#s5">5 시사점</a></nav>
 
   <h2 class="sec" id="s1"><span class="num">1</span> 취약점 (KEV·긴급)</h2>
   <details class="item reveal" open>
@@ -386,6 +386,11 @@ nav.toc a{
       <div class="links"><a href="https://thehackernews.com/2026/11/ai-assisted-cyberattacks-trigger.html">The Hacker News(CERT-In)</a></div>
     </div>
   </details>
+
+  <h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+  <details class="item reveal" open><summary>업무 승인 흐름 악용</summary><div class="body"><p>Cairn 에이전트가 찾은 MONAI Label 결함이 실제 악용으로 KEV에 올랐고, CERT-In은 에이전트형 도구가 승인 절차를 악용해 몇 시간 만에 무단 결제를 일으켰다고 경고했습니다. 기술 취약점뿐 아니라 업무 승인 흐름과 계정 권한 악용도 점검하세요.</p></div></details>
+  <details class="item reveal" open><summary>첨부 저장소와 사고 공시</summary><div class="body"><p>삼성증권은 VOC 첨부파일 저장소에서 8,241명 정보가 샜고, 롯데카드는 유출 위험 미공시로 약 10억 원 과징금을 받았습니다. 업로드·첨부 저장소와 레거시 ASP.NET 모듈(Idunno.AntiCsrf)을 점검하고 사고 시 공시 판단 절차를 정비하세요.</p></div></details>
+  <details class="item reveal" open><summary>클라우드 비밀값 보관</summary><div class="body"><p>Azure APIM 사례처럼 클라우드에 저장된 비밀값이 탈취되고 있습니다. 클라우드 비밀값의 저장 위치와 교체 주기를 점검하세요. CrowdStrike의 Zscaler 인수로 엔드포인트와 SASE 통합 흐름도 빨라지고 있습니다.</p></div></details>
 
   <footer class="foot">
     [팀그록-보안 동향 리포트] 2026-11-24(화) · 기준 2026-11-23 07:00 ~ 2026-11-24 07:00 KST<br>

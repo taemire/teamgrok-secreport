@@ -24,7 +24,7 @@
 <body>
 <div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
 <div class="wrap">
-<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제11호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-09(월)</h1><p class="issue-meta">제11호 · 2026-11-09(월) · 읽는 시간 약 7분<br>대상 기간: 11/8(일) 07:00 ~ 11/9(월) 07:00 KST (주말이라 해외 보도량이 적어 11/6~11/8 후속 보도 포함)</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>지난 24시간 CISA KEV 신규 등재는 없습니다. 가장 최근 등재는 11/6(미국 기준)입니다. (CISA KEV 카탈로그) [최우선] CVE-2026-123158 OpenSSH &#x27;SSHole&#x27; 인증 우회 · CVE-2026-19868 SonicWall SonicOS SSL-VPN SAML/MFA 우회 · 佛 Crédit Mutuel Arkéa 1억3,300만 달러 탈취 외 9건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제11호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-09(월)</h1><p class="issue-meta">제11호 · 2026-11-09(월) · 읽는 시간 약 7분<br>대상 기간: 11/8(일) 07:00 ~ 11/9(월) 07:00 KST (주말이라 해외 보도량이 적어 11/6~11/8 후속 보도 포함)</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span><span class="tag">시사점</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>지난 24시간 CISA KEV 신규 등재는 없습니다. 가장 최근 등재는 11/6(미국 기준)입니다. (CISA KEV 카탈로그) [최우선] CVE-2026-123158 OpenSSH &#x27;SSHole&#x27; 인증 우회 · CVE-2026-19868 SonicWall SonicOS SSL-VPN SAML/MFA 우회 · 佛 Crédit Mutuel Arkéa 1억3,300만 달러 탈취 외 9건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
 <p class="lead">지난 24시간 CISA KEV 신규 등재는 없습니다. 가장 최근 등재는 11/6(미국 기준)입니다. (<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA KEV 카탈로그</a>)</p>
 <article class="card reveal">
 <h3>[최우선] CVE-2026-123158 OpenSSH &#x27;SSHole&#x27; 인증 우회</h3>
@@ -100,9 +100,28 @@
 <div class="tags"><span class="tag attack">T1552</span></div>
 <p>비밀번호·키가 담긴 공개 사본 1,122개가 GitHub에서 발견됐습니다. 기법은 <a href="https://attack.mitre.org/techniques/T1552/" rel="noopener noreferrer">T1552</a>입니다. (<a href="https://thehackernews.com/2026/11/claude-codes-dont-ask-again-file.html" rel="noopener noreferrer">The Hacker News</a>)</p>
 
+</article>
+<h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+<article class="card reveal">
+<h3>AI 테스트 도구의 안전장치</h3>
+
+<p>WorkOS 사고처럼 AI 테스트 도구가 범위를 벗어날 수 있습니다. 샌드박스, 대상 허용 목록, 즉시 중단 장치를 갖추고 운영하세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>그룹웨어·외주 접점 점검</h3>
+
+<p>미래에셋증권 그룹웨어 사고와 Crédit Mutuel Arkéa의 공급망 경유 사기 이체가 이어졌습니다. 그룹웨어·외주 접점을 점검하고 계정 기반 피싱 대응을 강화하세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>패치 전 노출면 점검</h3>
+
+<p>SSHole은 공개 9시간 만에 악용됐고 SonicWall MFA 우회도 확인됐습니다. SSL-VPN(SAML) 구성과 Alpine 기반 컨테이너·임베디드 장비의 sshd 설정부터 빠르게 확인하세요.</p>
+
 </article><nav class="issue-nav"><a href="../2026-11-08/index.html">이전 · 제10호 2026-11-08</a><a href="../../archive.html">아카이브</a><a href="../2026-11-10/index.html">다음 · 제12호 2026-11-10</a></nav>
 </div>
-<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:13 KST</footer>
 <script src="../../assets/site.js" defer></script>
 </body>
 </html>

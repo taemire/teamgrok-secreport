@@ -24,7 +24,7 @@
 <body>
 <div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
 <div class="wrap">
-<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제9호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-07(토)</h1><p class="issue-meta">제9호 · 2026-11-07(토) · 읽는 시간 약 6분<br>수집 구간: 2026-11-06 07:00 ~ 2026-11-07 07:00 (KST) 전후 · 확인된 사실만 정리했습니다.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CVE-2026-19868 — SonicWall SonicOS SSLVPN Use of Single-factor Authentication Vulnerability [CISA KEV 신규] · [긴급·비KEV] · N0n 외 8건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제9호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-07(토)</h1><p class="issue-meta">제9호 · 2026-11-07(토) · 읽는 시간 약 7분<br>수집 구간: 2026-11-06 07:00 ~ 2026-11-07 07:00 (KST) 전후 · 확인된 사실만 정리했습니다.</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span><span class="tag">시사점</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CVE-2026-19868 — SonicWall SonicOS SSLVPN Use of Single-factor Authentication Vulnerability [CISA KEV 신규] · [긴급·비KEV] · N0n 외 8건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
 <article class="card reveal">
 <h3>[CISA KEV 신규]</h3>
 <div class="tags"><span class="tag cve">CVE-2026-19868</span></div>
@@ -94,9 +94,34 @@
 
 
 
+</article>
+<h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+<article class="card reveal">
+<h3>MFA만으로는 부족</h3>
+
+<p>SonicWall의 SAML/MFA 우회(KEV)는 &#x27;MFA를 켰다&#x27;는 것만으로 안심할 수 없음을 보여 줍니다. SSLVPN 인증 경로, 대체 로그인 비활성화, 노출면을 전수 점검하세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>AI 에이전트 접근통제</h3>
+
+<p>데스크톱·클라우드 AI 에이전트의 자격증명과 도구 호출 경계가 새 공격면입니다. PANW의 Clutch 인수 추진처럼 업계도 에이전트 접근통제에 집중하고 있습니다.</p>
+
+</article>
+<article class="card reveal">
+<h3>랜섬웨어의 방어 무력화 기법 대비</h3>
+
+<p>랜섬웨어가 BYOVD, 보안제품 킬러, Safe Mode 원격툴(Anubis/Lindnor)을 쓰고 있습니다. 드라이버 차단 목록, Safe Mode 정책, RMM 허용 목록을 다시 점검하세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>위탁·연동 구간의 데이터 통제</h3>
+
+<p>국내 AI·핀테크 SaaS(자비스)와 금융 데이터 가공 공급망(Scry Analytics→N0n) 사고는 위탁·백업·계열사 로그인 연동 구간의 개인정보와 결제키 통제가 핵심임을 보여 줍니다.</p>
+
 </article><nav class="issue-nav"><a href="../2026-11-06/index.html">이전 · 제8호 2026-11-06</a><a href="../../archive.html">아카이브</a><a href="../2026-11-08/index.html">다음 · 제10호 2026-11-08</a></nav>
 </div>
-<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:13 KST</footer>
 <script src="../../assets/site.js" defer></script>
 </body>
 </html>

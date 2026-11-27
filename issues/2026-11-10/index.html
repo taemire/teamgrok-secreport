@@ -24,7 +24,7 @@
 <body>
 <div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
 <div class="wrap">
-<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제12호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-10(화)</h1><p class="issue-meta">제12호 · 2026-11-10(화) · 읽는 시간 약 6분<br>기준: 11/9 07:00 ~ 11/10 07:00 (KST)</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CISA KEV 신규 4건 (11/9 등재, 조치기한 11/12) CVE-2026-116779 SignalWire FreeSWITCH 코드 인젝션 · CVE-2026-123158 OpenSSH &#x27;SSHole&#x27; 인증 우회 · CVE-2026-123218 IBM Aspera Faspex 권한 우회 외 15건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제12호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-10(화)</h1><p class="issue-meta">제12호 · 2026-11-10(화) · 읽는 시간 약 7분<br>기준: 11/9 07:00 ~ 11/10 07:00 (KST)</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span><span class="tag">시사점</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CISA KEV 신규 4건 (11/9 등재, 조치기한 11/12) CVE-2026-116779 SignalWire FreeSWITCH 코드 인젝션 · CVE-2026-123158 OpenSSH &#x27;SSHole&#x27; 인증 우회 · CVE-2026-123218 IBM Aspera Faspex 권한 우회 외 15건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
 <p class="lead">CISA KEV 신규 4건 (11/9 등재, 조치기한 11/12)</p>
 <p class="lead"><em>※ CVSS는 NVD에 게재된 CNA 제공 점수, EPSS는 FIRST 11/9 기준</em></p>
 <article class="card reveal">
@@ -119,9 +119,34 @@
 
 <p>성사 시 올해 7번째 인수, CyberArk(Idira)와 연계. <a href="https://www.sdxcentral.com/news/palo-alto-networks-making-another-ai-agent-acquisition-report/" rel="noopener noreferrer">SDxCentral</a> · <a href="https://techcrunch.com/2026/11/05/palo-alto-networks-in-talks-to-buy-ai-agent-security-startup-clutch-for-500m/" rel="noopener noreferrer">TechCrunch</a></p>
 
+</article>
+<h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+<article class="card reveal">
+<h3>MCP·AI 연동 API를 점검 범위에</h3>
+
+<p>MCP 서버가 실제 침해 경로가 됐고 AI 에이전트 공격도 실사례로 확인됐습니다. 보안 점검 범위에 MCP 서버와 AI 연동 API를 명시적으로 넣으세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>SSHole·미사용 IAM 신뢰 역할</h3>
+
+<p>임베디드 장비와 Alpine 컨테이너의 SSHole 노출, Qubole 사례 같은 미사용 IAM 신뢰 역할을 빠르게 점검하세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>웹 권한 검증 사전 점검</h3>
+
+<p>개인정보위의 매출 10% 과징금 방침과 줌줌투어 사례는 웹 권한 검증과 데이터 노출을 미리 점검해야 하는 이유입니다.</p>
+
+</article>
+<article class="card reveal">
+<h3>AI 에이전트·비인간 ID 관리</h3>
+
+<p>PANW가 AI 에이전트 ID 보안(Clutch) 인수를 추진하는 등 에이전트와 비인간 ID(NHI) 관리가 주요 과제로 떠올랐습니다. 조직의 에이전트 계정과 키 관리 계획을 세워 두세요.</p>
+
 </article><nav class="issue-nav"><a href="../2026-11-09/index.html">이전 · 제11호 2026-11-09</a><a href="../../archive.html">아카이브</a><a href="../2026-11-11/index.html">다음 · 제13호 2026-11-11</a></nav>
 </div>
-<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:13 KST</footer>
 <script src="../../assets/site.js" defer></script>
 </body>
 </html>

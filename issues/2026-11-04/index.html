@@ -24,7 +24,7 @@
 <body>
 <div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
 <div class="wrap">
-<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제6호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-04(수)</h1><p class="issue-meta">제6호 · 2026-11-04(수) · 읽는 시간 약 9분<br>기준: 11/3~11/4 07:00 KST 지난 24시간</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>(우선순위순) [KEV 신규] CVE-2026-119977 WordPress Core TOCTOU 경쟁 조건 → 비인증 RCE · [실제 악용·KEV 미등재] CVE-2026-58115 Siemens SIMATIC IoT2050(Node-RED) 인증 누락 · [진행 중] Ivanti Connect Secure 제로데이 체인 외 18건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제6호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-04(수)</h1><p class="issue-meta">제6호 · 2026-11-04(수) · 읽는 시간 약 9분<br>기준: 11/3~11/4 07:00 KST 지난 24시간</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span><span class="tag">시사점</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>(우선순위순) [KEV 신규] CVE-2026-119977 WordPress Core TOCTOU 경쟁 조건 → 비인증 RCE · [실제 악용·KEV 미등재] CVE-2026-58115 Siemens SIMATIC IoT2050(Node-RED) 인증 누락 · [진행 중] Ivanti Connect Secure 제로데이 체인 외 18건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
 <p class="lead">(우선순위순)</p>
 <article class="card reveal">
 <h3>[KEV 신규] CVE-2026-119977 WordPress Core TOCTOU 경쟁 조건 → 비인증 RCE</h3>
@@ -154,9 +154,34 @@
 
 
 <p class="sources"><a href="https://www.securityweek.com/google-dismantles-xcpe-botnet-of-1-3-million-android-devices/" rel="noopener noreferrer">SecurityWeek</a></p>
+</article>
+<h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+<article class="card reveal">
+<h3>AI 보안 테스트의 범위 확대</h3>
+
+<p>CrowdStrike가 AI 모델·에이전트 자동 보안 테스트(Dreadnode)를 플랫폼에 넣으면서 AI 기반 모의해킹이 주요 벤더의 정식 제품군이 됐습니다. 조직의 AI 에이전트와 LLM 앱도 정기 보안 테스트 범위에 넣으세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>서드파티 솔루션 노출면 점검</h3>
+
+<p>한양증권 그룹웨어, 더존비즈온 백업 사고처럼 피해가 서드파티 솔루션에서 번지고 있습니다. 그룹웨어·백업 등 외부 솔루션의 노출면을 점검하세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>점검 주기 단축</h3>
+
+<p>공격자는 ARTEX, CyberStrikeAI 같은 AI 자동화로 정찰부터 권한 탈취까지 며칠 안에 끝냅니다. 연 1회 점검으로는 이 속도를 따라가기 어렵습니다.</p>
+
+</article>
+<article class="card reveal">
+<h3>엣지·관리 인터페이스 노출 점검</h3>
+
+<p>Ivanti·Barracuda·Node-RED처럼 엣지 장비와 관리 인터페이스 노출이 계속 첫 침투 지점이 되고 있습니다. 외부 노출 자산을 점검하고 위협 인텔리전스와 대조하세요.</p>
+
 </article><nav class="issue-nav"><a href="../2026-11-01/index.html">이전 · 제5호 2026-11-01</a><a href="../../archive.html">아카이브</a><a href="../2026-11-05/index.html">다음 · 제7호 2026-11-05</a></nav>
 </div>
-<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:13 KST</footer>
 <script src="../../assets/site.js" defer></script>
 </body>
 </html>

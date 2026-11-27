@@ -239,7 +239,7 @@ nav.toc a{
     <a href="#s1">1 취약점</a>
     <a href="#s2">2 침해사고</a>
     <a href="#s3">3 국내 소식</a>
-    <a href="#s4">4 엔드포인트·AI</a>
+    <a href="#s4">4 엔드포인트·AI</a><a href="#s5">5 시사점</a>
     
   </nav>
 
@@ -402,6 +402,12 @@ nav.toc a{
       <div class="links"><a href="https://www.boannews.com/news/articleView.html?idxno=147266">보안뉴스</a></div>
     </div>
   </details>
+
+  <h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+  <details class="item reveal" open><summary>일 단위 패치 검증</summary><div class="body"><p>Cairn 사례는 AI 모의해킹 도구가 실제 침해 10건에 쓰였음을 보여 줬고, AI가 찾은 결함은 공개 하루 만에 악용됐습니다. 연 1회 점검이 아니라 일 단위로 패치 적용을 확인하세요.</p></div></details>
+  <details class="item reveal" open><summary>접근통제 완화와 API 키</summary><div class="body"><p>금보원은 편의를 위해 다시 열어 둔 유동 IP 접속과 SMS 인증 우회로, 두레이는 API 키 비정상 호출로 침해됐습니다. 외부 접속 IP 제한을 다시 점검하고, 협업·SaaS API 키를 목록화해 주기적으로 폐기하고, 관리자 기능 권한 검증을 점검하세요.</p></div></details>
+  <details class="item reveal" open><summary>Cairn IOC와 노출 장비</summary><div class="body"><p>Unit 42가 공개한 Cairn 인프라 IOC가 차단돼 있는지 확인하세요. N-central(최신 HF2도 뚫림)·NetScaler처럼 외부에 노출된 관리·게이트웨이 장비의 노출 현황과 이상 행위도 점검하세요.</p></div></details>
+  <details class="item reveal" open><summary>AI 코딩 도구와 CI 시크릿</summary><div class="body"><p>Cursor 사고는 AI 코딩 에이전트 기록 속 평문 자격증명이, wfx-loot는 CI 시크릿과 AI 서비스 키가 표적이었습니다. AI 코딩 도구의 개인정보·학습 제외 설정과 저장소 시크릿 노출을 점검하세요.</p></div></details>
 
   <footer class="foot">
     [팀그록-보안 동향 리포트] 2026-11-15(일) · 기준 2026-11-14 07:00 ~ 2026-11-15 07:00 KST<br>

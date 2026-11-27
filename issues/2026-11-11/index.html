@@ -24,7 +24,7 @@
 <body>
 <div class="mast"><div class="mast-inner"><a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="#0F766E"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="name">팀그록 보안 동향</span><span class="tagline">공개 출처 기반 매일 보안 브리핑</span></span></a><nav class="nav"><a href="../../index.html">홈</a><a href="../../archive.html">아카이브</a><a href="../../rss.xml">RSS</a></nav></div></div>
 <div class="wrap">
-<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제13호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-11(수)</h1><p class="issue-meta">제13호 · 2026-11-11(수) · 읽는 시간 약 7분<br>기준: 2026-11-10 07:00 ~ 2026-11-11 07:00 KST · 점수는 NVD 게시 CVSS(괄호 안은 점수 제공 주체) / FIRST EPSS(2026-11-10 기준)</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CISA KEV 신규 6건 (11/10 등재) Barracuda ESG 인증 우회 CVE-2026-116606 · Google Chromium XML Use-After-Free CVE-2026-125350 · Microsoft Outlook 스푸핑 제로데이 CVE-2026-124194 외 14건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
+<p class="back"><a href="../../archive.html">아카이브로 돌아가기</a></p><header class="issue-head"><div class="issue-kicker">제13호 · NEWSLETTER</div><h1>[팀그록-보안 동향 리포트] 2026-11-11(수)</h1><p class="issue-meta">제13호 · 2026-11-11(수) · 읽는 시간 약 8분<br>기준: 2026-11-10 07:00 ~ 2026-11-11 07:00 KST · 점수는 NVD 게시 CVSS(괄호 안은 점수 제공 주체) / FIRST EPSS(2026-11-10 기준)</p><div class="tags"><span class="tag kev">KEV</span><span class="tag">취약점</span><span class="tag">침해사고</span><span class="tag">국내</span><span class="tag">엔드포인트·AI</span><span class="tag">시사점</span></div></header><aside class="tldr reveal" id="tldr"><div class="lbl">TL;DR</div><p>CISA KEV 신규 6건 (11/10 등재) Barracuda ESG 인증 우회 CVE-2026-116606 · Google Chromium XML Use-After-Free CVE-2026-125350 · Microsoft Outlook 스푸핑 제로데이 CVE-2026-124194 외 14건</p></aside><h2 class="sec" id="s1"><span class="num">1</span> 취약점</h2>
 <p class="lead">CISA KEV 신규 6건 (11/10 등재)</p>
 <article class="card reveal">
 <h3>Barracuda ESG 인증 우회 CVE-2026-116606</h3>
@@ -106,9 +106,34 @@
 
 <p>엔터프라이즈 DLP를 Claude Code·Cursor 등 MCP 에이전트와 연결(고객 환경에 로컬 배포). <a href="https://www.paloaltonetworks.com/blog/sase/introducing-the-palo-alto-networks-data-security-mcp-server/" rel="noopener noreferrer">PANW 블로그</a></p>
 
+</article>
+<h2 class="sec" id="s5"><span class="num">5</span> 시사점</h2>
+<article class="card reveal">
+<h3>금융권 주변 제3자 경로</h3>
+
+<p>금융보안원·한일네트웍스·애자일소다(더존 백업)까지 금융권 주변 제3자 경로 사고가 겹쳤습니다. 위탁·백업·평가 시스템의 외부 노출면을 점검하세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>빨라지는 n-day 공격</h3>
+
+<p>Outlook 제로데이 발견에 Claude가 쓰였고, ZDI는 AI가 패치 역분석에 능해 n-day 공격이 빨라진다고 분석했습니다. 패치 직후 바로 적용·검증하는 절차를 갖추세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>AI 에이전트·MCP 서버 체크리스트</h3>
+
+<p>MCP 무인증 노출, 허용 목록 우회, 추론 엔진 RCE(NEAR AI) 사례를 AI 에이전트·MCP 서버 점검 체크리스트에 넣으세요.</p>
+
+</article>
+<article class="card reveal">
+<h3>엣지 장비 관리 UI 노출</h3>
+
+<p>Barracuda 사례처럼 관리 UI가 외부에 노출된 엣지 장비를 점검하세요.</p>
+
 </article><nav class="issue-nav"><a href="../2026-11-10/index.html">이전 · 제12호 2026-11-10</a><a href="../../archive.html">아카이브</a><a href="../2026-11-12/index.html">다음 · 제14호 2026-11-12</a></nav>
 </div>
-<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:06 KST</footer>
+<footer class="site-foot"><strong>공개 출처 기반 보안 동향 요약 · 팀그록</strong><br>생성 2026-11-27 23:13 KST</footer>
 <script src="../../assets/site.js" defer></script>
 </body>
 </html>
