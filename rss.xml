@@ -5,7 +5,14 @@
     <link>https://taemire.github.io/teamgrok-secreport/</link>
     <description>공개 출처 기반 매일 보안 브리핑</description>
     <language>ko</language>
-    <lastBuildDate>Mon, 30 Nov 2026 06:51:17 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 06:54:21 +0900</lastBuildDate>
+    <item>
+      <title>[팀그록-보안 동향 리포트] 2026-12-01(화)</title>
+      <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-01/</link>
+      <guid>https://taemire.github.io/teamgrok-secreport/issues/2026-12-01/</guid>
+      <pubDate>Tue, 01 Dec 2026 07:00:00 +0900</pubDate>
+      <description>KEV 신규 2건(Rejetto HFS·TYPO3) · HFS 기한 12/03 · WP Rocket·Cacti 실제 악용 · 한국거래소·금투협·인터넷우체국 침해</description>
+    </item>
     <item>
       <title>[팀그록-보안 동향 리포트] 2026-11-30(월)</title>
       <link>https://taemire.github.io/teamgrok-secreport/issues/2026-11-30/</link>

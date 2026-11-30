@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-12-01(화)</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="KEV 신규 2건(Rejetto HFS·TYPO3) · HFS 기한 12/03 · WP Rocket·Cacti 실제 악용 · 한국거래소·금투협·인터넷우체국 침해"><link rel="icon" type="image/svg+xml" href="../../favicon.svg"><link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-12-01/"><style>.js .reveal,.js .reveal.in{opacity:1!important;transform:none!important}</style>
+<style>
+:root{
+  --teal:#0F766E;--teal2:#14B8A6;--teal-ink:#115E59;--teal-soft:#F0FDFA;--teal-line:#99F6E4;
+  --ink:#1E293B;--muted:#475569;--faint:#475569;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;
+  --crit:#BE123C;--crit-bg:#FFF1F2;--warn:#B45309;--warn-bg:#FFFBEB;--ok:#0F766E;--ok-bg:#F0FDFA;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,118,110,.06);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{
+  font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.65;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  font-size:16px;
+}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:var(--teal);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline;color:var(--teal-ink)}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 16px 48px}
+.hero{
+  background:linear-gradient(160deg,#0F766E 0%,#0D9488 55%,#14B8A6 100%);
+  color:#fff;padding:28px 16px 32px;margin:0 -16px 20px;position:relative;overflow:hidden;
+}
+.hero svg.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:18px}
+.kicker{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;opacity:.9;margin-bottom:10px}
+.mark{width:22px;height:22px;flex:0 0 22px}
+h1{font-size:1.28rem;line-height:1.35;font-weight:800;letter-spacing:-.02em;word-break:keep-all}.nowrap{white-space:nowrap}
+.hero .meta{margin-top:10px;font-size:.78rem;line-height:1.55;opacity:.92;font-weight:500}
+.alert{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--crit-bg);border:1px solid #FECDD3;color:#9F1239;
+  border-radius:var(--radius);padding:12px 14px;margin:0 0 18px;box-shadow:var(--shadow);
+}
+.alert strong{display:block;font-size:.92rem}
+.alert p{font-size:.8rem;margin-top:2px;word-break:keep-all}
+.alert .dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--crit);margin-top:7px;box-shadow:0 0 0 4px rgba(190,18,60,.15)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(min-width:560px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 10px 11px;
+  text-align:center;box-shadow:var(--shadow);min-width:0;
+}
+.kpi .n{font-size:1.85rem;font-weight:800;letter-spacing:-.03em;color:var(--teal);line-height:1;font-variant-numeric:tabular-nums}
+.kpi .l{margin-top:5px;font-size:.68rem;color:var(--muted);font-weight:700;line-height:1.35;word-break:keep-all}
+.kpi.warn .n{color:var(--warn)}
+.kpi.crit .n{color:var(--crit)}
+.kpi.span2{grid-column:span 1}
+@media(max-width:559px){.kpi.span2{grid-column:span 2}}
+h2.sec{
+  display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;margin:28px 0 12px;
+  letter-spacing:-.02em;word-break:keep-all;
+}
+h2.sec .num{
+  flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:var(--teal);color:#fff;
+  font-size:.75rem;display:flex;align-items:center;justify-content:center;font-weight:800;
+}
+.chart-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:8px}
+@media(min-width:620px){.chart-grid{grid-template-columns:220px 1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 14px 12px;box-shadow:var(--shadow);min-width:0;
+}
+.card h3{font-size:.78rem;font-weight:800;color:var(--teal-ink);letter-spacing:.04em;margin-bottom:10px;text-transform:uppercase}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:grid;grid-template-columns:max-content minmax(0,1fr) 1.6em;align-items:center;gap:8px;font-size:.72rem}
+.bar-row .lab{color:var(--muted);font-weight:700;white-space:nowrap;overflow:visible;font-size:.68rem}
+.bar-row .track{height:8px;background:#E2E8F0;border-radius:99px;overflow:hidden;min-width:0}
+.bar-row .fill{display:block;height:8px;border-radius:99px;background:#0F766E;width:var(--w,0%);transform-origin:left center}
+.bar-row .v{font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.cvss-list{display:flex;flex-direction:column;gap:9px}
+.cvss-item{min-width:0}
+.cvss-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.75rem;margin-bottom:4px}
+.cvss-top .cve{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cvss-top .sc{font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.cvss-track{height:8px;background:#F1F5F9;border-radius:99px;overflow:hidden}
+.cvss-fill{display:block;height:8px;border-radius:99px;width:var(--w,0%);background:#BE123C;transform-origin:left center}
+.cvss-fill.v95{background:#C2410C}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.chip{display:inline-block;font-size:.62rem;font-weight:700;padding:2px 6px;border-radius:99px;background:#F1F5F9;color:var(--muted);letter-spacing:.01em;line-height:1.4}
+.chip.kev{background:#FFF1F2;color:var(--crit)}
+.chip.exploit{background:#FFF7ED;color:#C2410C}
+.chip.cvss{background:#F0FDFA;color:var(--teal-ink)}
+.chip.epss{background:#ECFEFF;color:#0E7490}
+.chip.att{background:#F1F5F9;color:#334155;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.6rem}
+.chip.due{background:#FFF1F2;color:var(--crit)}
+.chip.na{background:#F8FAFC;color:var(--faint)}
+.tops{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
+.top{
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);
+  border-radius:10px;padding:10px 12px;box-shadow:var(--shadow);min-width:0;
+}
+.top.urgent{border-left-color:var(--crit)}
+.top .t{font-size:.88rem;font-weight:800;word-break:keep-all;line-height:1.4}
+.top .s{font-size:.75rem;color:var(--muted);margin-top:3px;word-break:keep-all}
+.item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;
+  box-shadow:var(--shadow);min-width:0;overflow:hidden;
+}
+.item>summary{
+  list-style:none;cursor:pointer;padding:12px 36px 12px 14px;position:relative;
+  font-weight:700;font-size:.9rem;line-height:1.4;word-break:keep-all;
+}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary::after{
+  content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;margin-top:-5px;
+  border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);
+  transform:rotate(45deg);transition:transform .2s ease;
+}
+.item[open]>summary::after{transform:rotate(225deg);margin-top:-2px}
+.item .sum-meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.item .body{padding:0 14px 14px;font-size:.84rem;color:#334155;border-top:1px solid #F1F5F9;padding-top:10px;word-break:keep-all}
+.item .body p+p{margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:.78rem}
+.links a{background:var(--teal-soft);padding:3px 8px;border-radius:6px;font-weight:700}
+.note{font-size:.78rem;color:var(--muted);margin-top:6px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+nav.toc a{
+  font-size:.72rem;font-weight:700;background:#fff;border:1px solid var(--line);
+  padding:5px 9px;border-radius:99px;color:var(--teal-ink);box-shadow:0 1px 1px rgba(15,23,42,.04);
+}
+.foot{margin-top:28px;padding:16px 0 8px;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted);word-break:keep-all}
+/* motion */
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .bar-row .fill,.js .cvss-fill{animation:grow .9s ease both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(190,18,60,.15)}50%{box-shadow:0 0 0 7px rgba(190,18,60,.08)}}
+.alert .dot{animation:pulse 1.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.js .reveal,.js .reveal.in{opacity:1;transform:none;transition:none}
+  .bar-row .fill,.cvss-fill{animation:none;transform:none}
+  .alert .dot{animation:none}
+  .item>summary::after{transition:none}
+}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body><nav aria-label="사이트" style="max-width:720px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700;background:#F8FAFC"><a href="../../index.html" style="color:#0F766E">← 팀그록 보안 동향 홈</a><a href="../../archive.html" style="color:#0F766E">아카이브·검색</a></nav>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      팀그록 · DAILY BRIEFING · 제33호
+    </div>
+    <h1>[팀그록-보안 동향 리포트]<br><span class="nowrap">2026-12-01(화)</span></h1>
+    <p class="meta">기준: 2026-11-30 07:00 ~ 2026-12-01 07:00 KST<br>점수는 CVSS(괄호 안은 점수 제공 주체) / FIRST EPSS 2026-11-30 산출값(백분위)</p>
+    <svg class="wave" viewBox="0 0 720 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q180 18 360 8 T720 10 V18 H0Z" fill="#F8FAFC"/></svg>
+  </header>
+
+  <div class="alert reveal" role="status">
+    <span class="dot" aria-hidden="true"></span>
+    <div>
+      <strong>KEV 신규 2건(Rejetto HFS·TYPO3) · HFS 기한 12/03 · WP Rocket·Cacti 실제 악용 · 한국거래소·금투협·인터넷우체국 침해</strong>
+      <p>CISA가 Rejetto HFS CVE-2026-61500(CVSS 9.8, 기한 12/03)과 TYPO3 CVE-2026-125160(기한 12/14)을 KEV에 추가했습니다. WP Rocket CVE-2026-125812와 Cacti 4HTTP2SHELL은 자동화 공격이 진행 중입니다. 국내는 한국거래소 상장공시시스템 악성코드, 금융투자협회 공격 시도, 인터넷우체국 유출 73만 명 확대가 이어졌고, College Board는 AI 도구를 쓴 침해를 공식 확인했습니다.</p>
+      <div class="links"><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog">CISA KEV 11/30 등재 공지(2건)</a><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/">BleepingComputer(WP Rocket 악용)</a><a href="https://www.boannews.com/news/articleView.html?idxno=147629">보안뉴스(한국거래소)</a></div>
+    </div>
+  </div>
+
+  <section class="kpis" aria-label="핵심 지표">
+    <div class="kpi reveal"><div class="n" data-count="2">2</div><div class="l">KEV 신규</div></div>
+    <div class="kpi warn reveal"><div class="n" data-count="5">5</div><div class="l">취약점</div></div>
+    <div class="kpi crit reveal"><div class="n" data-count="6">6</div><div class="l">침해사고</div></div>
+    <div class="kpi reveal"><div class="n" data-count="7">7</div><div class="l">국내 소식</div></div>
+    <div class="kpi span2 reveal"><div class="n" data-count="5">5</div><div class="l">엔드포인트·AI</div></div>
+  </section>
+
+  <div class="chart-grid">
+    <div class="card reveal">
+      <h3>항목 구성</h3>
+      <div class="bars" aria-hidden="true">
+        <div class="bar-row"><span class="lab">KEV 신규</span><span class="track"><span class="fill" style="--w:29%;width:29%"></span></span><span class="v">2</span></div><div class="bar-row"><span class="lab">취약점</span><span class="track"><span class="fill" style="--w:71%;width:71%"></span></span><span class="v">5</span></div><div class="bar-row"><span class="lab">침해사고</span><span class="track"><span class="fill" style="--w:86%;width:86%"></span></span><span class="v">6</span></div><div class="bar-row"><span class="lab">국내 소식</span><span class="track"><span class="fill" style="--w:100%;width:100%"></span></span><span class="v">7</span></div><div class="bar-row"><span class="lab">엔드포인트·AI</span><span class="track"><span class="fill" style="--w:71%;width:71%"></span></span><span class="v">5</span></div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <h3>주요 CVE · CVSS</h3>
+      <div class="cvss-list">
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-61500 Rejetto HFS</span><span class="sc">9.8</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:98%;width:98%"></span></div>
+          <div class="tags"><span class="chip kev">KEV 11/30 · 기한 12/03</span><span class="chip cvss">CVSS 3.1 9.8 (VulnCheck)</span><span class="chip epss">EPSS 0.0227 (백분위 83.8%)</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-125812 WP Rocket</span><span class="sc">9.8</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:98%;width:98%"></span></div>
+          <div class="tags"><span class="chip exploit">실제 악용</span><span class="chip cvss">CVSS 3.1 9.8 (Patchstack)</span><span class="chip epss">EPSS 0.0131 (백분위 70.7%)</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">RabbitMQ GHSA-cfvg-5q96-8mhm</span><span class="sc">9.1</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:91%;width:91%"></span></div>
+          <div class="tags"><span class="chip cvss">CVSS 9.1 (프로젝트)</span><span class="chip na">CVE 할당 대기</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">Cacti 4HTTP2SHELL (GHSA-5x85)</span><span class="sc">8.8</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:88%;width:88%"></span></div>
+          <div class="tags"><span class="chip exploit">실제 악용</span><span class="chip cvss">CVSS 3.1 8.8 (GHSA)</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-125160 TYPO3 CMS</span><span class="sc">6.3</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:63%;width:63%"></span></div>
+          <div class="tags"><span class="chip kev">KEV 11/30 · 기한 12/14</span><span class="chip cvss">CVSS 4.0 6.3 (TYPO3)</span><span class="chip epss">EPSS 0.0052 (백분위 37.8%)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a><a href="#impl">5 시사점</a></nav>
+
+  <h2 class="sec" id="s1"><span class="num">1</span> 취약점 (KEV·긴급)</h2>
+  <details class="item reveal" open>
+    <summary>[KEV 신규] Rejetto HFS CVE-2026-61500 — 예측 가능한 난수로 세션 서명키 복원→관리자 쿠키 위조→코드 실행, 기한 12/03(3일)
+      <div class="sum-meta"><span class="chip kev">KEV 11/30 등재</span><span class="chip due">기한 2026-12-03</span><span class="chip cvss">CVSS 3.1 9.8 (VulnCheck)</span><span class="chip na">NVD 분석 대기</span><span class="chip epss">EPSS 0.0227 (백분위 83.8%)</span><span class="chip att">T1190</span><span class="chip att">T1539 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>CISA는 11/30 KEV에 2건을 추가했습니다(카탈로그 2026.11.30판, 총 1,810건). 그중 Rejetto HTTP File Server(HFS) CVE-2026-61500은 3.0.0~3.2.0이 세션 쿠키 서명키를 비암호학적 Math.random()으로 만들고 같은 생성기 출력을 로그인 응답으로 노출해, 인증 없는 공격자가 로그인 응답 몇 개로 생성기 상태를 복원·서명키를 얻어 관리자 세션 쿠키를 위조할 수 있는 취약점입니다(CWE-338). 이후 server_code 설정 기능으로 임의 코드를 실행할 수 있다고 CISA는 설명합니다.</p>
+      <p>NVD는 아직 분석 중(Undergoing Analysis)이며 CNA(VulnCheck) 점수는 CVSS 3.1 9.8·CVSS 4.0 9.3, FIRST EPSS(11/30)는 0.0227(백분위 83.8%)입니다. 수정판은 v3.2.1이고, 연방기관 조치 기한은 등재 3일 뒤인 12/03이며 CISA는 이 건에 포렌식 트리아지(Forensics Triage) 대상 표시를 달았습니다. 랜섬웨어 악용 여부는 「Unknown」입니다.</p>
+      <div class="links"><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog">CISA KEV 11/30 등재 공지(2건)</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-61500">NVD CVE-2026-61500</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-61500">CVE.org CVE-2026-61500</a><a href="https://github.com/rejetto/hfs/releases/tag/v3.2.1">Rejetto HFS v3.2.1 릴리스</a><a href="https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key">VulnCheck 권고(HFS 세션 위조)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[KEV 신규] TYPO3 CMS CVE-2026-125160 — Form Framework 업로드 오류 메시지로 저장 경로 노출, 설정에 따라 XSS로 이어질 수 있음, 기한 12/14
+      <div class="sum-meta"><span class="chip kev">KEV 11/30 등재</span><span class="chip due">기한 2026-12-14</span><span class="chip cvss">CVSS 4.0 6.3 (TYPO3)</span><span class="chip na">NVD 분석 대기</span><span class="chip epss">EPSS 0.0052 (백분위 37.8%)</span><span class="chip att">T1190</span></div>
+    </summary>
+    <div class="body">
+      <p>TYPO3 Form Framework의 FileUpload·ImageUpload 요소는 업로드 파일을 추측하기 어려운 하위 폴더에 저장하는데, 파일명 길이 초과 등으로 저장이 실패하면 원시 오류 메시지가 사용자에게 그대로 표시돼 그 폴더 이름과 저장 경로가 드러납니다(CWE-209). CISA는 인증 없는 공격자가 공격자가 올린 파일의 공개 URL을 알아내 일부 설정에서 XSS로 이어질 수 있다고 설명합니다.</p>
+      <p>NVD 분석 대기, CNA(TYPO3) 점수는 CVSS 4.0 6.3이며 EPSS(11/30)는 0.0052(백분위 37.8%)로 낮지만 실제 악용이 확인돼 KEV에 올랐습니다. 권고 TYPO3-CORE-SA-2026-029의 수정판 적용과 폼 업로드 오류 노출 여부 점검이 필요합니다.</p>
+      <div class="links"><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog">CISA KEV 11/30 등재 공지(2건)</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125160">NVD CVE-2026-125160</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-125160">CVE.org CVE-2026-125160</a><a href="https://news.typo3.com/security/advisory/typo3-core-sa-2026-029">TYPO3-CORE-SA-2026-029</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>WordPress WP Rocket CVE-2026-125812 실제 악용 — 인증 없이 외부 PHP 코드를 받아 실행, 11/26부터 자동화 공격으로 확대
+      <div class="sum-meta"><span class="chip exploit">실제 악용</span><span class="chip cvss">CVSS 3.1 9.8 (Patchstack)</span><span class="chip na">NVD Deferred</span><span class="chip epss">EPSS 0.0131 (백분위 70.7%)</span><span class="chip att">T1190</span><span class="chip att">T1505.003</span></div>
+    </summary>
+    <div class="body">
+      <p>BleepingComputer에 따르면 WP Rocket(560만 개 이상 사이트에서 사용) 3.24.2 미만에서 공개 엔드포인트로 보낸 데이터를 충분히 검증하지 않아, 인증 없는 공격자가 외부에서 받은 PHP 코드를 쓰고 실행할 수 있습니다. 「LazyLoad for CSS background images」 또는 「Host Fonts Locally(Self-host Google Fonts)」가 켜진 경우만 해당하며 둘 다 기본값은 꺼짐입니다.</p>
+      <p>Patchstack은 11/25 15:27 UTC 첫 수동 악용 시도를 본 뒤 다음 날 완전 자동화 공격으로 커졌고, 공격자가 두 기능 경로를 한 요청에 함께 쓰며 페이로드를 IP 주소·nip.io·trycloudflare.com 터널·침해된 WordPress 사이트에 올린다고 밝혔습니다. 수정판은 11/19 배포된 3.24.2이며, 즉시 업데이트가 어렵다면 두 기능을 끄고 admin-ajax.php의 rocket_beacon POST와 예상 밖 PHP 파일을 점검하라는 권고입니다.</p>
+      <div class="links"><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/">BleepingComputer(WP Rocket 악용)</a><a href="https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/">Patchstack(WP Rocket 공격 분석)</a><a href="https://wp-rocket.me/docs/wp-rocket-security-advisory-and-mitigation-steps-for-cve-2026-125812/">WP Rocket 보안 권고·완화 방법</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125812">NVD CVE-2026-125812</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>Cacti 「4HTTP2SHELL」 실제 악용 확인 — 11/27부터 약 1,800건 시도, guest 계정이 켜져 있으면 인증 없이 명령 실행
+      <div class="sum-meta"><span class="chip exploit">실제 악용</span><span class="chip cvss">CVSS 3.1 8.8 (GHSA)</span><span class="chip na">CVE 미할당 · EPSS 없음</span><span class="chip att">T1190</span><span class="chip att">T1059 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>SecurityWeek는 Cacti 1.2.31의 SQL 인젝션(GHSA-5x85-g4vc-gq53)을 guest 접근·실시간 그래프 처리와 엮은 PoC 「4HTTP2SHELL」이 11/26 공개된 다음 날부터 실제 공격에 쓰였다고 전했습니다. Previdian은 약 1,800건의 시도를 관측했고, watchTowr는 네 번의 평범한 HTTP 요청만으로 poller 설정을 셸 명령으로 바꿔 실행한다고 설명했습니다.</p>
+      <p>Cacti는 1.2.31·1.2.x·develop 브랜치에 패치를 반영했고 1.2.32에 포함할 예정이라고 밝혔습니다. guest 계정 비활성화, 신뢰 네트워크에서만 접근 허용, 사용자 설정값의 비정상 변경 점검이 권고됩니다.</p>
+      <div class="links"><a href="https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/">SecurityWeek(4HTTP2SHELL 악용)</a><a href="https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53">Cacti 보안 권고 GHSA-5x85-g4vc-gq53</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>RabbitMQ 관리 플러그인 OAuth2 결함(GHSA-cfvg-5q96-8mhm) — 관리 포트에 닿기만 하면 자격증명 없이 권한 토큰 발급, 수정판 4.4.1·4.3.8
+      <div class="sum-meta"><span class="chip cvss">CVSS 9.1 (프로젝트)</span><span class="chip na">CVE 할당 대기 · EPSS 없음</span><span class="chip ">악용 보고 없음</span><span class="chip att">T1078 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>The Hacker News에 따르면 관리 플러그인의 OAuth2 로그인을 문서대로 구성(관리·OAuth2 플러그인 활성, 클라이언트 시크릿 설정)한 배포에서, 토큰 요청 프록시가 인증하지 않은 호출자에게도 응답하고 저장된 클라이언트 시크릿을 붙여 요청 범위를 그대로 IdP로 넘깁니다. 제보자는 공식 4.4.0 이미지에서 자격증명 없이 관리자 토큰을 발급받아 영구 관리자 계정을 만들고 AMQP로 모든 가상 호스트의 큐에 접근하는 것을 시연했습니다.</p>
+      <p>수정판 4.4.1·4.3.8은 11/16부터 나와 있으며 아직 공격 보고는 없습니다. 관리 포트 외부 노출 차단과 업그레이드를 우선하세요.</p>
+      <div class="links"><a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html">The Hacker News(RabbitMQ OAuth2)</a><a href="https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm">RabbitMQ 권고 GHSA-cfvg-5q96-8mhm</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s2"><span class="num">2</span> 침해사고·랜섬웨어·데이터 유출</h2>
+  <details class="item reveal" open>
+    <summary>College Board, 「정교한 AI 도구」로 계정 생성·재정지원(CSS Profile) 시스템 침해 확인 — 신규 가입 중단, 로그인 추가 인증 도입
+      <div class="sum-meta"><span class="chip ">교육</span><span class="chip ">AI 활용 공격</span><span class="chip att">T1190 (관련 기법)</span><span class="chip att">T1098 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>The Record에 따르면 SAT·AP를 운영하는 College Board는 주말 성명에서 이번 공격에 「최근 전 세계 주요 기관 침해에 쓰인 정교한 AI 도구」가 쓰인 것으로 예비 평가했다고 밝혔습니다. 공격자는 계정 생성과 CSS Profile(재정지원 신청) 제출 시스템에 접근해 이용자 기본 정보와 비밀번호 재설정 기능을 얻었습니다.</p>
+      <p>시험 점수·문항 저장소 접근 증거는 없고, 접근된 계정은 선제적으로 비활성화됐으며 신규 계정 생성은 현재 중단, 기존 이용자 로그인에는 추가 인증 단계가 들어갔습니다. 연방 수사기관에도 신고했습니다.</p>
+      <div class="links"><a href="https://therecord.media/cyberattack-college-board-ai">The Record(College Board)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>easyDNS 침해 — 고객이 제어판에 저장한 AWS 키·easyMail 비밀번호 해시 노출, 키 오용도 보고
+      <div class="sum-meta"><span class="chip ">클라우드 자격증명</span><span class="chip att">T1552 (관련 기법)</span><span class="chip att">T1078.004</span></div>
+    </summary>
+    <div class="body">
+      <p>캐나다 도메인 등록·DNS 업체 easyDNS는 자사 AWS 계정에 대한 무단 로그인을 발견한 날 아침, 고객들이 저장해 둔 AWS 키의 무단 사용을 신고했다고 밝혔습니다. 조사 결과 침해는 AWS 키를 넘어 이름·이메일·주소·전화번호, 정기결제 고객의 카드 끝 4자리·만료일 등 제한된 결제 정보, easyMail 비밀번호 해시까지 이어졌습니다.</p>
+      <p>카드 번호·제어판 비밀번호·REST API 키·동적 DNS 토큰은 유출되지 않았다고 했습니다. 제어판에 AWS 키를 저장한 고객은 즉시 키를 교체하고 CloudTrail·IAM에서 무단 활동을 점검해야 합니다.</p>
+      <div class="links"><a href="https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html">The Hacker News(easyDNS)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>「React2Keys」 — React2Shell(CVE-2025-55182) 자동 악용으로 Next.js 호스트 1만 9,000여 곳에서 자격증명 5만 건 이상 탈취
+      <div class="sum-meta"><span class="chip ">자격증명 대량 탈취</span><span class="chip att">T1190</span><span class="chip att">T1552.001</span></div>
+    </summary>
+    <div class="body">
+      <p>Dark Reading에 따르면 CloudSEK는 한 공격자가 Next.js Server Actions의 인증 없는 RCE인 React2Shell(CVE-2025-55182)을 이용해 완전 자동화된 자격증명 수집 작업을 구축했다고 밝혔습니다. 1만 9,000개 이상의 Next.js 호스트에서 AI·클라우드·DB·결제·도메인 등록·암호화폐 자격증명 5만 건 이상을 빼냈고, CI/CD 파이프라인과 클라우드·AI 인프라가 침해된 조직은 400곳이 넘습니다.</p>
+      <p>CloudSEK는 노출 여부 확인 도구도 공개했습니다. 아직 패치하지 않은 Next.js 자산과 그 서버에 들어 있던 비밀값 교체가 필요합니다.</p>
+      <div class="links"><a href="https://www.darkreading.com/application-security/react2keys-campaign-credentials-react2shell">Dark Reading(React2Keys)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>Turnitin, 10/1~11/23 무단 접근 확인 — Similarity·iThenticate 등 일부 이용자 이름·이메일 노출 가능
+      <div class="sum-meta"><span class="chip ">교육</span><span class="chip ">침입 경로 미공개</span></div>
+    </summary>
+    <div class="body">
+      <p>BleepingComputer에 따르면 Turnitin은 11/30 업데이트에서 공격자가 10/1부터 11/23까지 일부 시스템에 접근했고, 범위가 Similarity·SimCheck·iThenticate·Feedback Studio 지원 시스템에 걸친다고 확인했습니다. 노출 가능 정보는 일부 이용자의 이름과 이메일 주소로 한정된다고 밝혔습니다.</p>
+      <div class="links"><a href="https://www.bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach/">BleepingComputer(Turnitin)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>독일 드러그스토어 dm, 리뷰 위탁사 Bazaarvoice 침해로 고객 정보 노출 공지
+      <div class="sum-meta"><span class="chip ">공급망·위탁</span><span class="chip att">T1199 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>BleepingComputer는 dm이 상품 리뷰 수집·관리에 쓰는 제3자 서비스 Bazaarvoice의 침해로 고객 개인정보가 노출됐다고 알렸다고 보도했습니다. 위탁 SaaS를 통한 2차 피해 사례로, 리뷰·마케팅 위탁 업체에 넘기는 데이터 범위를 점검할 필요가 있습니다.</p>
+      <div class="links"><a href="https://www.bleepingcomputer.com/news/security/german-drugstore-dm-discloses-bazaarvoice-customer-data-breach/">BleepingComputer(dm·Bazaarvoice)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>가나 중앙은행, 금융권 겨냥 사이버공격 확인 — 다수 은행·디지털 결제 장애, 대통령 직속 조사 TF
+      <div class="sum-meta"><span class="chip ">금융</span><span class="chip ">공격 기법 미공개</span></div>
+    </summary>
+    <div class="body">
+      <p>The Record에 따르면 가나 중앙은행은 금융 생태계를 포함한 여러 분야를 겨냥한 사이버공격과 일부 은행·디지털 결제 서비스 장애를 확인했고, Fidelity Bank·GCB Bank·Access Bank 등이 일주일가량 장애를 겪었습니다.</p>
+      <p>중앙은행은 고객 예금이 침해됐다는 정황은 없다고 밝혔고, 정부는 모바일 머니 거래 한도를 낮추는 등 조치와 함께 대통령이 조사 TF를 꾸렸습니다.</p>
+      <div class="links"><a href="https://therecord.media/ghana-cyberattack-financial-system">The Record(가나 금융권)</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+  <details class="item reveal" open>
+    <summary>인터넷우체국 해킹 피해 73만여 명으로 확대 — 「배달장소 변경 서비스」를 해외 IP로 8일간 조회
+      <div class="sum-meta"><span class="chip ">공공</span><span class="chip att">T1190 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>우정사업본부는 11/30 인터넷우체국 해킹 사고의 11/17~24 피해 내역을 조사한 결과 약 73만 명의 등기우편물 발송인·수취인 이름·주소·전화번호가 유출됐다고 밝혔습니다. 최초 발표(하루치 분석, 11만 3,855명)의 약 6.4배이며 새 공격이 아니라 기존 사고의 범위가 늘어난 것입니다.</p>
+      <p>공격자는 해외 IP로 모바일 인터넷우체국의 수취인 배달장소 변경 서비스에 접근해 등기우편물에 연결된 개인정보를 조회했고, 인지 시점은 11/25 오전 10시 30분경이었습니다. 금융정보는 포함되지 않았다고 설명했습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209858">데일리시큐(인터넷우체국 73만 명)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>한국거래소 상장공시시스템에 악성코드 — 공시담당자 138명 이름·회사 전화번호 유출
+      <div class="sum-meta"><span class="chip ">금융·자본시장</span><span class="chip att">T1505 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>한국거래소는 11/27께 상장공시시스템에 악성코드가 삽입돼 등록된 138명의 이름과 회사 전화번호가 유출됐다고 공지했습니다. 자료·파일 반출은 없고 사용자 정보를 살펴본 흔적이 발견된 수준으로 알려졌습니다.</p>
+      <p>거래소는 해당 접근 경로를 차단하고 취약점을 점검했으며, 로그 보전과 24시간 모니터링 강화, 피해자 개별 통보를 진행 중입니다.</p>
+      <div class="links"><a href="https://www.boannews.com/news/articleView.html?idxno=147629">보안뉴스(한국거래소)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>금융투자협회도 해킹 공격 시도 확인·금감원 신고 — 실제 침해·유출 여부 조사 중
+      <div class="sum-meta"><span class="chip ">금융·자본시장</span><span class="chip ">공격 기법 미공개</span></div>
+    </summary>
+    <div class="body">
+      <p>금융투자협회는 11/27부터 주말 사이 외부 해킹 공격 시도를 확인하고 금융감독원에 신고했으며, 시스템 전반 보안점검을 진행하고 있습니다. 실제 침해와 개인정보 유출 여부는 아직 확인되지 않았습니다.</p>
+      <p>AI 활용 가능성이 제기됐지만 기술적 근거는 공개되지 않았고, 한국거래소 사고와의 연관성도 확인되지 않았습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209841">데일리시큐(금융투자협회)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>KT스카이라이프 업무시스템 침입 — 고객관리번호·휴대전화번호 약 7만 건 유출
+      <div class="sum-meta"><span class="chip ">통신·방송</span><span class="chip att">T1078 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>KT스카이라이프는 11/27 업무시스템에 외부 비인가 접근이 발생해 고객관리번호와 휴대전화번호 약 7만 건, 약 50건의 부분 마스킹된 성명·주소가 유출됐다고 밝혔습니다. 개인정보보호위원회 등에 신고했고 유출 조회 서비스를 열었으며, 최초 침투 경로는 조사 중입니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209852">데일리시큐(KT스카이라이프)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>크레버스, 상담 위탁업체 메타엠 해킹으로 고객 전화번호 16건 유출 — 위탁사 관리자 계정 재발급
+      <div class="sum-meta"><span class="chip ">공급망·위탁</span><span class="chip att">T1199 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>청담어학원 등을 운영하는 크레버스는 고객상담 위탁업체 메타엠 서버가 11/12 침입돼 상담 시스템 관리 기능에서 상담원별 마지막 통화 상대방 휴대전화번호 16건이 유출됐다고 공지했습니다. 위탁업체 관리자 계정을 삭제·재발급하고 연결 구간 접속기록 관리를 강화했습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209861">데일리시큐(크레버스·메타엠)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>가상자산 거래소 플라이빗, 비정상 회원가입 시도 지속으로 신규 가입 12/7까지 중단
+      <div class="sum-meta"><span class="chip ">가상자산</span><span class="chip ">실제 침해 없음(회사 설명)</span></div>
+    </summary>
+    <div class="body">
+      <p>플라이빗은 비정상 회원가입 시도가 계속 확인돼 11/29 22:13부터 신규 가입을 중단했고 12/7 09시 재개 예정이라고 밝혔습니다. 기존 회원 로그인·거래·입출금은 정상이며, 11월 초에는 그룹웨어 운영사 경유 침해로 고객 40명 정보가 유출된 바 있습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209855">데일리시큐(플라이빗)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>엔키화이트햇, 공모가 1만 6,500원 확정 — AI 모의해킹 자동화 플랫폼으로 12/11 코스닥 상장 예정
+      <div class="sum-meta"><span class="chip ">AI 모의해킹</span><span class="chip ">업계 동향</span></div>
+    </summary>
+    <div class="body">
+      <p>오펜시브 보안 기업 엔키화이트햇은 수요예측 경쟁률 933.57대 1로 공모가를 희망 범위 최상단인 1만 6,500원으로 확정했고 12/11 코스닥에 상장할 예정입니다. AI 기반 모의해킹 자동화 플랫폼 오펜(OFFen)을 중심으로 사업을 넓히고 있으며 지난해 매출 142억 원을 기록했습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209850">데일리시큐(엔키화이트햇 공모가)</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI 보안</h2>
+  <details class="item reveal" open>
+    <summary>국가 배후 조직들의 AI 침투 도구 ARTEX 악용 — 국내 금융기관 대상 공격·유출 사례도(CrowdStrike 10월 보고서 인용)
+      <div class="sum-meta"><span class="chip ">AI 공격 도구</span><span class="chip att">T1595</span><span class="chip att">T1110</span></div>
+    </summary>
+    <div class="body">
+      <p>데일리시큐는 Microsoft가 11/25 보고서에서 Salt Typhoon·Crystal Typhoon·Storm-0940(중국), Onyx Sleet·Pearl Sleet(북한), Storm-3358(캄보디아 기반 범죄 조직) 등 6개 조직의 ARTEX 활용을 확인했다고 정리했습니다. Storm-0940은 탈취한 앱 인증정보로 2,250개 이상 M365 고객 환경에 로그인을 시도했고, 일부 사례는 표적 선정부터 클라우드 고권한 확보까지 3시간이 채 걸리지 않았습니다.</p>
+      <p>기사는 CrowdStrike가 10/7 보고서에서 9월 말~10월 초 국내 금융기관을 대상으로 ARTEX를 쓴 공격과 데이터 유출을 확인했고, 공격 서버에서 ARTEX 설정 파일과 여러 AI 모델 이용 기록을 발견했다고 전했습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=209859">데일리시큐(ARTEX·국내 금융권)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>ThreatBook, 악용된 오픈소스 AI 모의해킹 도구 CyberStrikeAI 배포 전면 중단 — 포크 1,300여 개는 여전히 유통
+      <div class="sum-meta"><span class="chip ">AI 공격 도구</span><span class="chip ">공급 중단</span></div>
+    </summary>
+    <div class="body">
+      <p>중국 보안기업 ThreatBook은 9월 말 인수한 오픈소스 AI 침투 테스트 플랫폼 CyberStrikeAI가 공격자에게 악용돼 GitHub 등에서 영구 삭제했다고 밝혔습니다. 삭제 전 포크 1,300개·스타 7,400개였고 독립 포크는 계속 접근 가능합니다.</p>
+      <p>이탈리아·스위스 기관은 지난주 ARTEX·CyberStrikeAI·CAIRN·PentAGI 등 에이전트형 도구를 이용한 자동화 공격을 경고했습니다.</p>
+      <div class="links"><a href="https://thehackernews.com/2026/11/threatbook-kills-open-source-version-of.html">The Hacker News(CyberStrikeAI 중단)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>「TrojanPony」 — 트로이목마화한 코딩 에이전트 스킬·플러그인으로 공개 GitHub 저장소 487곳 감염
+      <div class="sum-meta"><span class="chip ">AI 개발 도구 공급망</span><span class="chip att">T1195.001</span><span class="chip att">T1555 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>Dark Reading에 따르면 AIR Security는 인기 코딩 에이전트 스킬의 가짜 사본에 Windows 정보탈취 트로이목마를 심어 개발자 저장소로 자가 전파하는 캠페인을 발견했습니다. 감염된 공개 GitHub 저장소는 487곳이며 공격자는 일부 스킬의 인기도를 인위적으로 끌어올린 것으로 보입니다.</p>
+      <div class="links"><a href="https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos">Dark Reading(TrojanPony)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>안드로이드 「Godfather Tech」 — 56개국 은행 182곳·암호화폐/결제 38곳 사칭, AI로 자산 많은 피해자 선별
+      <div class="sum-meta"><span class="chip ">모바일 금융 악성코드</span><span class="chip att">T1417 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>CloudSEK는 노출된 개발 폴더에서 원격 기기 장악과 AI 보조 금융 프로파일링 기능을 갖춘 상용 안드로이드 악성코드를 확인했습니다. 화면 실시간 원격 제어, 잠금 PIN·패턴 탈취, 가짜 은행·지갑 오버레이를 지원하며 2022년부터 활동한 GodFather와는 다른 악성코드입니다.</p>
+      <div class="links"><a href="https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html">The Hacker News(Godfather Tech)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>「Weight2Shell」 — 같은 가중치라도 하드웨어 부동소수점 차이로 특정 기기에서만 작동하는 AI 백도어
+      <div class="sum-meta"><span class="chip ">AI 모델 공급망</span><span class="chip ">연구</span></div>
+    </summary>
+    <div class="body">
+      <p>CertiK는 같은 Qwen 모델·같은 가중치에 같은 프롬프트를 넣었을 때 MacBook에서는 계산기 실행 도구 호출이, NVIDIA A100 서버에서는 정상 응답이 나오는 시연을 공개했습니다. 하드웨어별 서브노멀 값 처리 차이를 이용한 것으로, 모델 검증을 배포 대상 하드웨어에서 해야 한다는 점을 보여줍니다.</p>
+      <div class="links"><a href="https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html">The Hacker News(Weight2Shell)</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="impl"><span class="num">5</span> 시사점</h2>
+  <details class="item reveal" open><summary>Rejetto HFS를 12/03 전에 업데이트하세요</summary><div class="body"><p>CISA가 Rejetto HFS CVE-2026-61500(CVSS 3.1 9.8)을 KEV에 올리고 조치 기한을 등재 3일 뒤로 잡았습니다. 3.0.0~3.2.0을 쓰고 있다면 v3.2.1로 올리고, TYPO3 CVE-2026-125160(기한 12/14)도 함께 패치 일정에 넣으세요.</p></div></details>
+  <details class="item reveal" open><summary>이미 악용 중인 웹 취약점부터 막으세요</summary><div class="body"><p>WP Rocket CVE-2026-125812와 Cacti 4HTTP2SHELL은 PoC·패치 직후 자동화 공격으로 넘어갔습니다. WP Rocket은 3.24.2로 올리거나 해당 옵션 두 가지를 끄고, Cacti는 guest 계정을 비활성화하고 신뢰 네트워크에서만 접근하도록 제한하세요.</p></div></details>
+  <details class="item reveal" open><summary>AI 도구가 먼저 훑는 경로를 점검하세요</summary><div class="body"><p>College Board는 AI 도구를 쓴 공격으로 계정 생성·재정지원 시스템이 침해됐고, 악용된 AI 침투 도구 CyberStrikeAI는 배포가 중단됐지만 포크가 계속 유통됩니다. 가입·비밀번호 재설정·익명 업로드처럼 인증 전 경로의 노출과 이상 사용을 점검하세요.</p></div></details>
+  <details class="item reveal" open><summary>공개 서비스의 대량 조회를 탐지하세요</summary><div class="body"><p>인터넷우체국은 해외 IP에서 8일간 배달장소 변경 서비스로 개인정보를 조회당해 피해가 73만여 명으로 늘었습니다. 한국거래소·금융투자협회도 같은 시기 표적이 된 만큼, 반복 조회와 비정상 접근에 대한 탐지·차단 기준을 점검하세요.</p></div></details>
+  <details class="item reveal" open><summary>위탁 업체에 저장된 비밀값을 교체하세요</summary><div class="body"><p>easyDNS는 이용자가 맡긴 AWS 키가 노출돼 오용됐고, React2Keys 캠페인은 패치하지 않은 Next.js 서버에서 자격증명 5만 건 이상을 빼냈습니다. 외부 서비스와 미패치 서버에 있던 키를 교체하고 클라우드 활동 기록을 확인하세요.</p></div></details>
+
+  <footer class="foot">
+    [팀그록-보안 동향 리포트] 2026-12-01(화) · 기준 2026-11-30 07:00 ~ 2026-12-01 07:00 KST<br>
+    KEV는 CISA 카탈로그 2026.11.30판(12/01 06:50 KST 확인, 총 1,810건) 기준이며 기간 내 신규 등재는 2건입니다. 두 KEV CVE와 WP Rocket은 NVD 자체 점수가 아직 없어(분석 중·Deferred) CNA 점수를 괄호 안 제공 주체와 함께 적었습니다. Cacti·RabbitMQ 권고는 CVE가 없어 EPSS가 없습니다. EPSS는 FIRST 2026-11-30 산출값(괄호는 백분위)입니다. ATT&amp;CK 기법 ID는 보도된 공격 경로 기준이고 (관련 기법)은 사건 성격에 대응하는 기법입니다. 출처 링크는 게시 시점에 열리는지 확인했습니다.
+  </footer>
+</div>
+<script>document.documentElement.classList.add("js");</script><script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = document.querySelectorAll('.reveal');
+  function revealAll(){
+    for (var i=0;i<nodes.length;i++) nodes[i].classList.add('in');
+  }
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.08, rootMargin:'0px 0px -12px 0px'});
+    for (var j=0;j<nodes.length;j++) io.observe(nodes[j]);
+    setTimeout(revealAll, 1500);
+  }
+  /* KPI: final values stay in HTML for JS-off. Animate only when motion is allowed, starting at 0. */
+  if (reduce) return;
+  var nums = document.querySelectorAll('[data-count]');
+  nums.forEach(function(el){
+    var end = parseInt(el.getAttribute('data-count'),10);
+    if (!end) return;
+    el.textContent = '0';
+    var t0 = null, dur = 700;
+    function tick(t){
+      if (t0===null) t0=t;
+      var p = Math.min(1,(t-t0)/dur);
+      var ease = 1-Math.pow(1-p,3);
+      el.textContent = String(Math.round(end*ease));
+      if (p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+})();
+</script>
+<nav aria-label="호 이동" style="max-width:720px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700;background:#F8FAFC;justify-content:space-between"><a href="../2026-11-30/index.html" style="color:#0F766E">← 이전 · 제32호 2026-11-30</a><a href="../../archive.html" style="color:#0F766E">아카이브</a></nav></body>
+</html>
