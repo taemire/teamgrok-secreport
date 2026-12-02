@@ -5,7 +5,14 @@
     <link>https://taemire.github.io/teamgrok-secreport/</link>
     <description>공개 출처 기반 매일 보안 브리핑</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 02 Dec 2026 06:52:32 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 07:04:46 +0900</lastBuildDate>
+    <item>
+      <title>[팀그록-보안 동향 리포트] 2026-12-03(목)</title>
+      <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-03/</link>
+      <guid>https://taemire.github.io/teamgrok-secreport/issues/2026-12-03/</guid>
+      <pubDate>Thu, 03 Dec 2026 07:00:00 +0900</pubDate>
+      <description>KEV 신규 0건 · AI 공격 13분 만에 ISP 서버 3대 장악 · Java4Shell EPSS 백분위 99.4% · 메타엠 위탁 유출 금융권 확산</description>
+    </item>
     <item>
       <title>[팀그록-보안 동향 리포트] 2026-12-02(수)</title>
       <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-02/</link>
