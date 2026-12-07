@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-12-08(화)</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="KEV 신규 1건(Exchange OWA 제로데이, 패치 없음·기한 12/10) · LG에너지솔루션 전 세계 생산 중단 · NHN클라우드 GPU 드라이버 침해 · 산업은행 13개 항목 유출"><link rel="icon" type="image/svg+xml" href="../../favicon.svg"><link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-12-08/"><style>.js .reveal,.js .reveal.in{opacity:1!important;transform:none!important}</style>
+<style>
+:root{
+  --teal:#0F766E;--teal2:#14B8A6;--teal-ink:#115E59;--teal-soft:#F0FDFA;--teal-line:#99F6E4;
+  --ink:#1E293B;--muted:#475569;--faint:#475569;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;
+  --crit:#BE123C;--crit-bg:#FFF1F2;--warn:#B45309;--warn-bg:#FFFBEB;--ok:#0F766E;--ok-bg:#F0FDFA;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,118,110,.06);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{
+  font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.65;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  font-size:16px;
+}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:var(--teal);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline;color:var(--teal-ink)}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 16px 48px}
+.hero{
+  background:linear-gradient(160deg,#0F766E 0%,#0D9488 55%,#14B8A6 100%);
+  color:#fff;padding:28px 16px 32px;margin:0 -16px 20px;position:relative;overflow:hidden;
+}
+.hero svg.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:18px}
+.kicker{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;opacity:.9;margin-bottom:10px}
+.mark{width:22px;height:22px;flex:0 0 22px}
+h1{font-size:1.28rem;line-height:1.35;font-weight:800;letter-spacing:-.02em;word-break:keep-all}.nowrap{white-space:nowrap}
+.hero .meta{margin-top:10px;font-size:.78rem;line-height:1.55;opacity:.92;font-weight:500}
+.alert{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--crit-bg);border:1px solid #FECDD3;color:#9F1239;
+  border-radius:var(--radius);padding:12px 14px;margin:0 0 18px;box-shadow:var(--shadow);
+}
+.alert strong{display:block;font-size:.92rem}
+.alert p{font-size:.8rem;margin-top:2px;word-break:keep-all}
+.alert .dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--crit);margin-top:7px;box-shadow:0 0 0 4px rgba(190,18,60,.15)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(min-width:560px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 10px 11px;
+  text-align:center;box-shadow:var(--shadow);min-width:0;
+}
+.kpi .n{font-size:1.85rem;font-weight:800;letter-spacing:-.03em;color:var(--teal);line-height:1;font-variant-numeric:tabular-nums}
+.kpi .l{margin-top:5px;font-size:.68rem;color:var(--muted);font-weight:700;line-height:1.35;word-break:keep-all}
+.kpi.warn .n{color:var(--warn)}
+.kpi.crit .n{color:var(--crit)}
+.kpi.span2{grid-column:span 1}
+@media(max-width:559px){.kpi.span2{grid-column:span 2}}
+h2.sec{
+  display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;margin:28px 0 12px;
+  letter-spacing:-.02em;word-break:keep-all;
+}
+h2.sec .num{
+  flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:var(--teal);color:#fff;
+  font-size:.75rem;display:flex;align-items:center;justify-content:center;font-weight:800;
+}
+.chart-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:8px}
+@media(min-width:620px){.chart-grid{grid-template-columns:220px 1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 14px 12px;box-shadow:var(--shadow);min-width:0;
+}
+.card h3{font-size:.78rem;font-weight:800;color:var(--teal-ink);letter-spacing:.04em;margin-bottom:10px;text-transform:uppercase}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:grid;grid-template-columns:max-content minmax(0,1fr) 1.6em;align-items:center;gap:8px;font-size:.72rem}
+.bar-row .lab{color:var(--muted);font-weight:700;white-space:nowrap;overflow:visible;font-size:.68rem}
+.bar-row .track{height:8px;background:#E2E8F0;border-radius:99px;overflow:hidden;min-width:0}
+.bar-row .fill{display:block;height:8px;border-radius:99px;background:#0F766E;width:var(--w,0%);transform-origin:left center}
+.bar-row .v{font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.cvss-list{display:flex;flex-direction:column;gap:9px}
+.cvss-item{min-width:0}
+.cvss-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.75rem;margin-bottom:4px}
+.cvss-top .cve{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cvss-top .sc{font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.cvss-track{height:8px;background:#F1F5F9;border-radius:99px;overflow:hidden}
+.cvss-fill{display:block;height:8px;border-radius:99px;width:var(--w,0%);background:#BE123C;transform-origin:left center}
+.cvss-fill.v95{background:#C2410C}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.chip{display:inline-block;font-size:.62rem;font-weight:700;padding:2px 6px;border-radius:99px;background:#F1F5F9;color:var(--muted);letter-spacing:.01em;line-height:1.4}
+.chip.kev{background:#FFF1F2;color:var(--crit)}
+.chip.exploit{background:#FFF7ED;color:#C2410C}
+.chip.cvss{background:#F0FDFA;color:var(--teal-ink)}
+.chip.epss{background:#ECFEFF;color:#0E7490}
+.chip.att{background:#F1F5F9;color:#334155;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.6rem}
+.chip.due{background:#FFF1F2;color:var(--crit)}
+.chip.na{background:#F8FAFC;color:var(--faint)}
+.tops{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
+.top{
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);
+  border-radius:10px;padding:10px 12px;box-shadow:var(--shadow);min-width:0;
+}
+.top.urgent{border-left-color:var(--crit)}
+.top .t{font-size:.88rem;font-weight:800;word-break:keep-all;line-height:1.4}
+.top .s{font-size:.75rem;color:var(--muted);margin-top:3px;word-break:keep-all}
+.item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;
+  box-shadow:var(--shadow);min-width:0;overflow:hidden;
+}
+.item>summary{
+  list-style:none;cursor:pointer;padding:12px 36px 12px 14px;position:relative;
+  font-weight:700;font-size:.9rem;line-height:1.4;word-break:keep-all;
+}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary::after{
+  content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;margin-top:-5px;
+  border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);
+  transform:rotate(45deg);transition:transform .2s ease;
+}
+.item[open]>summary::after{transform:rotate(225deg);margin-top:-2px}
+.item .sum-meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.item .body{padding:0 14px 14px;font-size:.84rem;color:#334155;border-top:1px solid #F1F5F9;padding-top:10px;word-break:keep-all}
+.item .body p+p{margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:.78rem}
+.links a{background:var(--teal-soft);padding:3px 8px;border-radius:6px;font-weight:700}
+.note{font-size:.78rem;color:var(--muted);margin-top:6px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+nav.toc a{
+  font-size:.72rem;font-weight:700;background:#fff;border:1px solid var(--line);
+  padding:5px 9px;border-radius:99px;color:var(--teal-ink);box-shadow:0 1px 1px rgba(15,23,42,.04);
+}
+.foot{margin-top:28px;padding:16px 0 8px;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted);word-break:keep-all}
+/* motion */
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .bar-row .fill,.js .cvss-fill{animation:grow .9s ease both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(190,18,60,.15)}50%{box-shadow:0 0 0 7px rgba(190,18,60,.08)}}
+.alert .dot{animation:pulse 1.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.js .reveal,.js .reveal.in{opacity:1;transform:none;transition:none}
+  .bar-row .fill,.cvss-fill{animation:none;transform:none}
+  .alert .dot{animation:none}
+  .item>summary::after{transition:none}
+}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body><nav aria-label="사이트" style="max-width:720px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700;background:#F8FAFC"><a href="../../index.html" style="color:#0F766E">← 팀그록 보안 동향 홈</a><a href="../../archive.html" style="color:#0F766E">아카이브·검색</a></nav>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      팀그록 · DAILY BRIEFING · 제40호
+    </div>
+    <h1>[팀그록-보안 동향 리포트]<br><span class="nowrap">2026-12-08(화)</span></h1>
+    <p class="meta">기준: 2026-12-07 07:00 ~ 2026-12-08 07:00 KST<br>점수는 CVSS(괄호 안은 점수 제공 주체) / FIRST EPSS 2026-12-07 산출값(백분위)</p>
+    <svg class="wave" viewBox="0 0 720 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q180 18 360 8 T720 10 V18 H0Z" fill="#F8FAFC"/></svg>
+  </header>
+
+  <div class="alert reveal" role="status">
+    <span class="dot" aria-hidden="true"></span>
+    <div>
+      <strong>KEV 신규 1건(Exchange OWA 제로데이, 패치 없음·기한 12/10) · LG에너지솔루션 전 세계 생산 중단 · NHN클라우드 GPU 드라이버 침해 · 산업은행 13개 항목 유출</strong>
+      <p>CISA가 Exchange Server CVE-2026-145693(9.3)을 KEV에 올렸습니다. 영구 패치는 없고 EEMS 긴급 완화가 유일한 대책입니다. TeamViewer는 CVSS 10.0 RCE 체인을 고쳤습니다. 국내에서는 LG에너지솔루션이 공격 탐지 뒤 15개 생산시설을 멈추고(12/07 밤 10곳 재가동) LG CNS 계열사 VDI에서도 침해 정황이 나왔으며, NHN클라우드 광주 리전 GPU 드라이버 악용 침해, 산업은행 퇴직연금 사이트 유출이 이어졌습니다. CrowdStrike는 LLM 보조 공격자의 Apereo CAS 연쇄 침해를 공개했습니다.</p>
+      <div class="links"><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693">MSRC 권고 CVE-2026-145693</a><a href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/">BleepingComputer(Exchange 제로데이)</a><a href="https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/">BleepingComputer(LG에너지솔루션)</a><a href="https://www.boannews.com/news/articleView.html?idxno=147808">보안뉴스(NHN클라우드)</a><a href="https://www.boannews.com/news/articleView.html?idxno=147818">보안뉴스(한국산업은행)</a><a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/">CrowdStrike(Apereo CAS LLM 보조 공격)</a></div>
+    </div>
+  </div>
+
+  <section class="kpis" aria-label="핵심 지표">
+    <div class="kpi reveal"><div class="n" data-count="1">1</div><div class="l">KEV 신규</div></div>
+    <div class="kpi warn reveal"><div class="n" data-count="6">6</div><div class="l">취약점</div></div>
+    <div class="kpi crit reveal"><div class="n" data-count="9">9</div><div class="l">침해사고</div></div>
+    <div class="kpi reveal"><div class="n" data-count="10">10</div><div class="l">국내 소식</div></div>
+    <div class="kpi span2 reveal"><div class="n" data-count="4">4</div><div class="l">엔드포인트·AI</div></div>
+  </section>
+
+  <div class="chart-grid">
+    <div class="card reveal">
+      <h3>항목 구성</h3>
+      <div class="bars" aria-hidden="true">
+        <div class="bar-row"><span class="lab">KEV 신규</span><span class="track"><span class="fill" style="--w:10%;width:10%"></span></span><span class="v">1</span></div><div class="bar-row"><span class="lab">취약점</span><span class="track"><span class="fill" style="--w:60%;width:60%"></span></span><span class="v">6</span></div><div class="bar-row"><span class="lab">침해사고</span><span class="track"><span class="fill" style="--w:90%;width:90%"></span></span><span class="v">9</span></div><div class="bar-row"><span class="lab">국내 소식</span><span class="track"><span class="fill" style="--w:100%;width:100%"></span></span><span class="v">10</span></div><div class="bar-row"><span class="lab">엔드포인트·AI</span><span class="track"><span class="fill" style="--w:40%;width:40%"></span></span><span class="v">4</span></div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <h3>주요 CVE · CVSS</h3>
+      <div class="cvss-list">
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-145693 Exchange OWA [KEV 12/07]</span><span class="sc">9.3</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:93%;width:93%"></span></div>
+          <div class="tags"><span class="chip kev">KEV 12/07</span><span class="chip cvss">CVSS 3.1 9.3 (Microsoft)</span><span class="chip epss">EPSS 미산출(신규)</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-125690 TeamViewer RCE</span><span class="sc">10.0</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:100%;width:100%"></span></div>
+          <div class="tags"><span class="chip cvss">CNA 10.0 (TeamViewer)</span><span class="chip na">NVD 분석 대기</span><span class="chip epss">EPSS 미산출(신규)</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-129817 Apache Submarine</span><span class="sc">9.8</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:98%;width:98%"></span></div>
+          <div class="tags"><span class="chip cvss">CISA-ADP 9.8</span><span class="chip na">패치 계획 없음</span><span class="chip epss">EPSS 0.0190 (백분위 80.4%)</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-136858 JetBrains TeamCity</span><span class="sc">9.1</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:91%;width:91%"></span></div>
+          <div class="tags"><span class="chip exploit">악용 보고</span><span class="chip cvss">CNA 9.1 (JetBrains)</span><span class="chip epss">EPSS 0.0166 (백분위 77.6%)</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-47511 NVIDIA GPU 드라이버(외 2건)</span><span class="sc">7.8</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:78%;width:78%"></span></div>
+          <div class="tags"><span class="chip cvss">CNA 7.8 (NVIDIA)</span><span class="chip epss">EPSS 0.0015 (백분위 4.0%)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a><a href="#impl">6 시사점</a></nav>
+
+  <h2 class="sec" id="s1"><span class="num">1</span> 취약점 (KEV·긴급)</h2>
+  <details class="item reveal" open>
+    <summary>[KEV 신규] Microsoft Exchange Server OWA 제로데이 CVE-2026-145693 — 패치 없음, 긴급 완화만 · 연방 기한 12/10
+      <div class="sum-meta"><span class="chip kev">KEV 12/07 등재</span><span class="chip due">기한 12/10</span><span class="chip exploit">실제 악용</span><span class="chip na">패치 미출시</span><span class="chip cvss">CVSS 3.1 9.3 (Microsoft, NVD 자체 점수 없음)</span><span class="chip epss">EPSS 미산출(신규)</span><span class="chip att">T1566</span><span class="chip att">T1114 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>CISA가 12/07(현지) KEV에 Microsoft Exchange Server CVE-2026-145693을 추가했습니다(카탈로그 2026.12.07판, 총 1,815건). CVE.org 명칭은 "Microsoft Exchange Server Spoofing Vulnerability"(CWE-79)이며, KEV 설명에 따르면 인증 없는 공격자가 조작한 메일을 보내 사용자가 Outlook on the web(OWA)에서 열면 해당 세션에서 공격자 스크립트가 실행돼 그 사용자로 메일을 읽거나 보낼 수 있습니다. CISA는 완화 조치 즉시 적용·확인과 포렌식 점검(Forensic Triage)을 요구했고 조치 기한은 12/10입니다.</p>
+      <p>Microsoft는 일요일(현지 12/06) "악용이 탐지됐다"며 Exchange SE를 영향 범위로 밝혔고, 지원이 끝난 Exchange 2016·2019도 취약하지만 패치는 나오지 않습니다. Exchange Online은 영향이 없습니다. 영구 업데이트 전까지는 5월 제로데이 CVE-2026-42897(EPSS 0.5796, 백분위 99.1%)과 같은 완화가 쓰이며, 6월 업데이트 이상 서버는 Exchange 긴급 완화 서비스(EEMS)가 자동 적용합니다. The Hacker News는 7월 업데이트 뒤 이 완화를 제거·차단하라는 안내가 있었던 만큼 서버별 적용·차단 상태(MitigationsApplied·MitigationsBlocked)를 먼저 확인해야 한다고 전했습니다. IE·Edge IE 모드에서는 완화가 보호하지 못하며, 폐쇄망은 EOMT 스크립트로 수동 적용합니다.</p>
+      <div class="links"><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693">MSRC 권고 CVE-2026-145693</a><a href="https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588">Microsoft Exchange 팀 블로그(완화 안내)</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145693">NVD CVE-2026-145693</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-145693">CVE.org CVE-2026-145693</a><a href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/">BleepingComputer(Exchange 제로데이)</a><a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html">The Hacker News(Exchange 제로데이)</a><a href="https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/">SecurityWeek(Exchange 제로데이)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[긴급 패치] TeamViewer 클라이언트 원격 코드 실행 체인 CVE-2026-125690 — CVSS 10.0, 악용 정황은 없음
+      <div class="sum-meta"><span class="chip ">긴급 패치</span><span class="chip cvss">NVD 분석 대기 · CNA 10.0 (TeamViewer)</span><span class="chip epss">EPSS 미산출(신규)</span><span class="chip att">T1210 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>TeamViewer는 12/07(현지) 모든 지원 플랫폼에 업데이트를 배포하고, 인증 없이 사용자 상호작용 없이 네트워크로 코드를 실행할 수 있는 취약점 체인 CVE-2026-125690(CVE.org 명칭 "Critical RCE Vulnerability in Teamviewer Clients")을 고쳤다고 밝혔습니다. TeamViewer Remote·Tensor·ONE이 대상이고 DEX·Frontline·Engage는 영향이 없습니다. 12/04 버그바운티로 보고됐으며 현재까지 악용 정황이나 공개 PoC는 없다고 했습니다.</p>
+      <p>예방 조치로 서버 측 보호를 적용해 취약 버전 기기는 이전에 연결된 적 있는 상대의 연결만 받게 했지만, 이는 업데이트를 대신하지 않습니다. 즉시 업데이트할 수 없으면 TeamViewer 앱·서비스를 멈추라고 권고했습니다. 상세 기술 정보는 업데이트 확산 뒤 공개할 예정입니다.</p>
+      <div class="links"><a href="https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/">BleepingComputer(TeamViewer)</a><a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html">The Hacker News(TeamViewer)</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125690">NVD CVE-2026-125690</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[국내 권고] KISA, NVIDIA GPU 드라이버 취약점 3건 업데이트 권고 — NHN클라우드 GPU 드라이버 악용 침해와 같은 날
+      <div class="sum-meta"><span class="chip ">국내 권고</span><span class="chip cvss">NVD 분석 대기 · CNA 7.8 (NVIDIA) ×3</span><span class="chip epss">EPSS 0.0015·0.0014·0.0014 (백분위 4.0%·3.7%·3.2%)</span><span class="chip att">T1068</span></div>
+    </summary>
+    <div class="body">
+      <p>KISA 보호나라는 12/07 NVIDIA GPU 디스플레이 드라이버의 경계 밖 쓰기 CVE-2026-47561·47511, 해제 후 사용 CVE-2026-47500 업데이트를 권고했습니다. 세 건 모두 커널 계층 결함으로 CNA 점수 7.8이며, 일반 권한 공격자의 권한 상승·코드 실행에 쓰일 수 있습니다. GeForce·RTX/Quadro/NVS·Tesla(리눅스 R580 580.178.04, R595 595.91.07, R610 610.57.04, R615 615.71.09)와 vGPU 게스트 드라이버·Virtual GPU Manager(19.6·20.2)가 대상입니다.</p>
+      <p>데일리시큐에 따르면 이 권고는 NHN클라우드 광주 리전이 GPU 드라이버 취약점으로 침해된 뒤 나왔지만, NHN클라우드 사고에 쓰인 CVE는 공개되지 않아 두 사안의 직접 연관성은 확인되지 않았습니다. GPU를 공유하는 클라우드·AI 인프라는 드라이버와 가상화 소프트웨어 패치 상태부터 확인해야 합니다.</p>
+      <div class="links"><a href="https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&amp;nttId=73303&amp;menuNo=205020">KISA 보호나라(NVIDIA 보안 업데이트 권고)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210050">데일리시큐(KISA NVIDIA 권고)</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-47511">NVD CVE-2026-47511</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[실제 악용 보고] JetBrains TeamCity 에이전트 등록 인증 우회 CVE-2026-136858 — 빌드 에이전트 장악
+      <div class="sum-meta"><span class="chip exploit">악용 보고(캐나다 사이버보안센터)</span><span class="chip cvss">NVD 분석 대기 · CNA 9.1 (JetBrains)</span><span class="chip epss">EPSS 0.0166 (백분위 77.6%)</span><span class="chip att">T1190</span><span class="chip att">T1195.002 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>데일리시큐에 따르면 캐나다 사이버보안센터가 12/04 공개된 공격 관측 보고를 근거로 자체 설치형 TeamCity의 에이전트 등록 인증 우회 CVE-2026-136858 악용 동향을 권고에 반영했습니다. 공격자는 이미 승인된 빌드 에이전트를 장악할 수 있습니다. 수정판은 2026.1.7, 2026.2.3, 2026.3입니다(12/02 공개).</p>
+      <p>패치와 함께 승인하지 않은 에이전트 연결이나 기존 에이전트의 이상 연결 기록을 확인하고, 해당 기간의 배포 키·빌드 작업을 대조해 영향받은 배포본 범위를 좁혀야 합니다. 최초 공격일과 피해 기업 수는 공개되지 않았습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210055">데일리시큐(팀시티)</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136858">NVD CVE-2026-136858</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[미패치] Apache Submarine API 인증 우회 CVE-2026-129817 — 은퇴 프로젝트라 패치 계획 없음
+      <div class="sum-meta"><span class="chip na">패치 계획 없음</span><span class="chip cvss">CVSS 3.1 9.8 (CISA-ADP, NVD 분석 보류)</span><span class="chip epss">EPSS 0.0190 (백분위 80.4%)</span><span class="chip att">T1190</span></div>
+    </summary>
+    <div class="body">
+      <p>Apache는 머신러닝 플랫폼 Submarine 전 버전에서 API 권한 규칙을 우회할 수 있는 CVE-2026-129817(CVE.org 명칭 "Apache Submarine: API authentication can be bypassed")을 공개했습니다. 프로젝트가 2024년 7월 Apache Attic으로 은퇴해 패치는 나오지 않습니다.</p>
+      <p>공개 인스턴스는 신뢰 사용자로 접근을 제한하고 API 로그를 점검하며 Kubeflow·MLflow·Ray·KServe 등으로 이전하라는 권고입니다. 같은 기사는 Apache HTTP Server mod_http2 CVE-2026-119618(9.8) 수정도 함께 전했습니다.</p>
+      <div class="links"><a href="https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html">The Hacker News(Apache Submarine)</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129817">NVD CVE-2026-129817</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[취급 제품 현황] PANW·Zscaler·Cato·CrowdStrike 기간 내 신규 보안 권고·장애 없음 — Zscaler 상하이 IV 점검 공지만
+      <div class="sum-meta"><span class="chip ">취급 제품</span><span class="chip ">신규 없음</span></div>
+    </summary>
+    <div class="body">
+      <p>Palo Alto Networks 보안권고 사이트의 최근 갱신은 여전히 12/01(Java CVE-2026-114938 영향 현황)이고, 상태 페이지에도 기간 내 새 장애는 없습니다(예정된 Prisma Cloud 릴리스 공지만 있음). Zscaler Trust(zscaler.net)에는 12/08 02:51 KST 중국 Premium Access 상하이 IV 데이터센터 네트워크 점검 공지가 올라왔고 장애 공지는 없습니다.</p>
+      <p>Cato Networks 블로그 최근 글은 12/03 그대로입니다. CrowdStrike는 12/07 Apereo CAS 대상 LLM 보조 공격 분석(4장 참조)과 SGNL 통합 발표를 냈고, 자사 제품 취약점·장애 공지는 없었습니다.</p>
+      <div class="links"><a href="https://security.paloaltonetworks.com/CVE-2026-114938">PANW 권고(최근 갱신 CVE-2026-114938)</a><a href="https://trust.zscaler.com/zscaler.net/posts/33066">Zscaler Trust 상하이 IV 점검 공지</a><a href="https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/">Cato Networks 블로그(최근 12/03)</a><a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-integrates-sgnl-into-falcon/">CrowdStrike 블로그(SGNL 통합)</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s2"><span class="num">2</span> 침해사고·랜섬웨어·데이터 유출</h2>
+  <details class="item reveal" open>
+    <summary>[대형 사고] LG에너지솔루션, 사이버 공격으로 전 세계 15개 생산시설 가동 중단 — LG CNS 계열사 클라우드PC 침해 정황도
+      <div class="sum-meta"><span class="chip ">침해사고</span><span class="chip ">제조</span><span class="chip ">랜섬웨어 추정</span><span class="chip att">T1486 (관련 기법·랜섬웨어 추정)</span><span class="chip att">T1133 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>LG에너지솔루션은 12/07 공시에서 12/06 새벽 외부 사이버 공격을 확인하고 확산을 막기 위해 네트워크를 선제 차단해 오창 1·2공장을 비롯한 국내외 생산활동이 중단됐다고 밝혔습니다. 생산중단 분야 매출은 7조6,616억원으로 2025년 연결 매출의 32.4%(국내 법인 기준)입니다. 회사 설명으로는 12/07 오후 3시 15곳 중 7곳, 오후 10시 10곳이 생산을 재개했습니다. 랜섬웨어로 추정되지만 침투 경로·공격 조직·암호화와 반출 여부는 확인되지 않았고, 연합뉴스 인용 보도로는 악성코드가 활성화되지 않은 것으로 확인됐다고 합니다. 이 회사는 11/27 VARS 시스템 API 위·변조로 임직원 정보가 유출된 지 9일 만에 다시 공격받았습니다.</p>
+      <p>같은 12/06 LG CNS가 운영하는 일부 LG 계열사 클라우드PC(VDI)에서도 침해 의심 정황이 발견돼 접속이 중단됐고, LG전자는 클라우드PC 접속을 중단, LG디스플레이는 비정상 외부 접속 시도를 확인해 차단했습니다. LG CNS는 개인정보·고객 정보 유출은 확인되지 않았고 일부 시스템을 복구했다고 밝혔으며, 두 사고의 연관성은 "확인 중"입니다. 경찰청 국가수사본부가 입건 전 조사에 착수했습니다.</p>
+      <div class="links"><a href="https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/">BleepingComputer(LG에너지솔루션)</a><a href="https://therecord.media/lg-energy-cyberattack-factories">The Record(LG에너지솔루션)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210018">데일리시큐(LG엔솔 생산 중단)</a><a href="https://www.boannews.com/news/articleView.html?idxno=147814">보안뉴스(LG엔솔)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210019">데일리시큐(LG그룹 긴급 대응)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210017">데일리시큐(LG CNS 클라우드PC)</a><a href="https://www.boannews.com/news/articleView.html?idxno=147815">보안뉴스(LG CNS VDI)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[공급망] HashiCorp GitHub 봇 계정 2개 탈취 — Vault·Terraform 공급자 등 12개 저장소에서 릴리스 서명 키 유출 추정
+      <div class="sum-meta"><span class="chip ">공급망</span><span class="chip att">T1195.002 (관련 기법)</span><span class="chip att">T1552.001</span></div>
+    </summary>
+    <div class="body">
+      <p>Aikido에 따르면 12/05 HashiCorp 봇 계정 2개가 12개 저장소에 CI/CD 비밀값과 클라우드 토큰을 훔치는 GitHub Actions 워크플로·Go 테스트를 넣었고, Vault·Packer·Terraform AWS/Google/Azure 공급자·개발자 포털 등 최소 6개 저장소에서 자격증명이 유출됐습니다. 운영·스테이징 릴리스 키, 서명 서비스 자격증명, Artifactory·Terraform Registry·Vercel·GitHub 토큰이 포함됐고, 공개 작업 로그를 Base64·16진수로 인코딩해 마스킹을 피했습니다.</p>
+      <p>기본·릴리스 브랜치나 배포본에 악성 코드가 들어간 흔적은 없지만 서명 키가 탈취돼 앞으로의 서명 릴리스를 자동 신뢰하지 말라는 권고입니다. 버전 고정, 자동 업그레이드 중단, Terraform lock 파일 유지가 권장되며 HashiCorp·IBM은 기사 시점까지 공식 입장을 내지 않았습니다.</p>
+      <div class="links"><a href="https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/">BleepingComputer(HashiCorp)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[데이터 유출] DoorDash 유출 이메일 2억7,390만 개 HIBP 등록 — AI 도구 활용 공격, 랜섬웨어 그룹 The Cabal 주장
+      <div class="sum-meta"><span class="chip ">데이터 유출</span><span class="chip ">AI 활용 공격</span><span class="chip att">T1190</span></div>
+    </summary>
+    <div class="body">
+      <p>Have I Been Pwned는 DoorDash 해킹에서 나온 것으로 알려진 고유 이메일 2억7,390만 개를 검증해 등록했고, 이 중 약 1억2,050만 개가 새로 노출된 주소입니다. DoorDash는 12/03 AI 도구를 쓴 공격자가 취약점을 악용해 이름·이메일·전화번호·배송지를 가져갔다고 밝혔지만 피해 인원은 공개하지 않았습니다. 신생 랜섬웨어 그룹 The Cabal이 12/04 690만 행 샘플을 공개하며 3억 건 이상을 주장했습니다.</p>
+      <div class="links"><a href="https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/">BleepingComputer(DoorDash)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[데이터 유출] UNHCR 난민 보건정보 시스템 침해 — 11개국 66만 명, 이 중 14만 명 건강정보
+      <div class="sum-meta"><span class="chip ">데이터 유출</span><span class="chip ">공공·인도주의</span><span class="chip att">T1190</span></div>
+    </summary>
+    <div class="body">
+      <p>유엔난민기구(UNHCR)는 통합 난민 보건정보 시스템(iRHIS)이 취약점을 통해 침해돼 방글라데시·에티오피아·케냐 등 11개국 66만 명의 정보가 노출됐고, 이 중 14만 명은 건강·진료 정보까지 포함됐다고 밝혔습니다. 공격 시점과 배후는 공개되지 않았습니다.</p>
+      <div class="links"><a href="https://therecord.media/unhcr-says-660000-impacted-data-breach-refugees">The Record(UNHCR)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[데이터 유출] 미국 전력사 NRG Energy, 고객 이름·주소·생년월일 유출 SEC 신고
+      <div class="sum-meta"><span class="chip ">데이터 유출</span><span class="chip ">에너지</span><span class="chip att">T1530 (관련 기법·경로 미공개)</span></div>
+    </summary>
+    <div class="body">
+      <p>NRG Energy는 SEC 공시에서 비인가 제3자가 일부 현재·잠재 고객의 이름·주소·생년월일을 포함한 회사 데이터를 가져갔다고 밝혔습니다. 발전소와 고객 서비스, 금융정보는 영향이 없다고 했고 탐지 시점·공격 주체는 공개하지 않았습니다.</p>
+      <div class="links"><a href="https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/">BleepingComputer(NRG Energy)</a><a href="https://www.securityweek.com/us-power-giant-nrg-reveals-customer-data-theft/">SecurityWeek(NRG)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[공공 침해] 그리스 정부 IT 인프라 공격 — 세무 포털 myAADE 약 3시간 중단, Taxisnet 비밀번호 변경 권고
+      <div class="sum-meta"><span class="chip ">공공기관</span><span class="chip ">진행 중</span></div>
+    </summary>
+    <div class="body">
+      <p>그리스 당국은 금요일(현지 12/04) 탐지된 정부 IT 인프라 공격을 조사 중이며, 공격이 진행 중이라고 밝혔습니다. 토요일 세무 포털 myAADE가 약 3시간 중단됐고(당국은 인프라 업그레이드라고 설명), 월요일 Taxisnet 비밀번호 변경을 권고했습니다. 개인정보 유출 증거는 아직 없습니다.</p>
+      <div class="links"><a href="https://therecord.media/greece-tax-portal-myaade-disruption">The Record(그리스 세무 포털)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[데이터 유출] 일본 109시네마즈, 포인트 회원 기록 약 170만 건 추가 유출 가능성 — 전 극장 휴관 12/09까지 연장
+      <div class="sum-meta"><span class="chip ">데이터 유출</span><span class="chip att">T1190 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>운영사 도큐레크리에이션은 12/01 공식 웹사이트 무단 접근 조사 중 회원번호·로그인 ID·이름·주소·전화번호·비밀번호 등 시네마포인트 회원 기록 약 170만 건이 추가로 유출됐을 가능성이 높다고 밝혔습니다. 결제정보는 포함되지 않았고, 전 극장 휴관을 12/09까지 연장했습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210054">데일리시큐(109시네마즈)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[사이버 첩보] Patchwork, 파키스탄 등 123개 조직 겨냥 BADNEWS 캠페인 · 카스퍼스키, 러시아 조직 EAGERBEE 백도어 2022년부터 활동
+      <div class="sum-meta"><span class="chip ">APT</span><span class="chip att">T1566.001</span><span class="chip att">T1574.002</span><span class="chip att">T1053.005</span></div>
+    </summary>
+    <div class="body">
+      <p>Group-IB는 인도 연계 그룹 Patchwork의 노출된 작업 공간 2곳을 분석해 123개 조직(100곳 이상 파키스탄, 약 5분의 3이 정부기관)이 표적이 됐다고 밝혔습니다. 탈취한 메일함에서 암호 걸린 RAR(LNK) 메일을 보내고, 1분마다 실행되는 예약 작업과 DLL 사이드로딩으로 BADNEWS 백도어를 올렸으며, Cisco Smart Install 악용으로 네트워크 장비 설정을 빼낸 증거도 나왔습니다.</p>
+      <p>카스퍼스키는 러시아·벨라루스 조직에서 EAGERBEE 백도어 흔적을 2022년 4월까지 확인했고, 감염 사례의 약 3분의 1에서 ShadowRelay가, 일부에서 PhantomNet이 함께 쓰였다고 밝혔습니다. 중국어권 그룹 CoughingDown과 겹치는 특징이 있지만 전체 배후는 확정되지 않았습니다.</p>
+      <div class="links"><a href="https://thehackernews.com/2026/12/patchwork-hackers-target-123.html">The Hacker News(Patchwork)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210057">데일리시큐(EAGERBEE 백도어)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[후속] Mixpanel, 오픈소스 구성요소 취약점 악용 확인 — 고객·내부 자격증명 일괄 재설정
+      <div class="sum-meta"><span class="chip ">후속</span><span class="chip att">T1190</span></div>
+    </summary>
+    <div class="body">
+      <p>SecurityWeek에 따르면 Mixpanel은 공격자가 11/26부터 웹 애플리케이션의 미디어 업로드 엔드포인트(제3자 오픈소스 소프트웨어 취약점)를 악용했고 11/30 탐지, 12/01 수정했다고 밝혔습니다. 사용자를 로그아웃시키고 API 비밀값·GDPR/OAuth 토큰·서비스 계정을 복구 없이 재설정해, 연동 쪽은 새 자격증명을 발급해 바꿔야 합니다.</p>
+      <div class="links"><a href="https://www.securityweek.com/mixpanel-resets-credentials-in-response-to-cyberattack/">SecurityWeek(Mixpanel)</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+  <details class="item reveal" open>
+    <summary>[클라우드 침해] NHN클라우드 광주 리전, NVIDIA GPU 드라이버 취약점으로 컨테이너 침해 — 일부 고객 VM 외부 통신, 공개 IP에서 ARTEX 콘솔 관측
+      <div class="sum-meta"><span class="chip ">침해사고</span><span class="chip ">클라우드</span><span class="chip att">T1068</span><span class="chip att">T1611 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>NHN클라우드는 11/29 오전 5시 25분께 일부 NVIDIA GPU 드라이버 취약점을 통한 침입으로 광주 리전 컨테이너 환경이 침해되고 악성코드가 설치됐으며, 침해된 하이퍼바이저의 일부 고객 인스턴스에서 외부 통신 흔적이 확인됐다고 밝혔습니다(12/05 인지). 개인정보 유출은 확인되지 않았고 공격 노드 격리, 유출 판단 권한 삭제, 운영 관리 도구 API 중지를 했습니다. 고객사에 공격 관련 IP 2개와의 통신 이력 확인을 요청했습니다. 11/16 계열사 NHN두레이 API 키·개인정보 유출에 이은 사고입니다.</p>
+      <p>데일리시큐는 공개된 IP 중 하나에서 12/01 AI 침투 테스트 도구 ARTEX 웹 콘솔이 관측됐다는 Offensive.Agency 기록을 확인했지만, 실제 공격에 쓰였는지는 단정할 수 없다고 전했습니다. 같은 기간 평촌 공공기관용 클라우드에 대한 디도스도 보도됐습니다.</p>
+      <div class="links"><a href="https://www.boannews.com/news/articleView.html?idxno=147808">보안뉴스(NHN클라우드)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210023">데일리시큐(NHN클라우드·ARTEX 정황)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[금융] 한국산업은행 퇴직연금·뱅킹 사이트 해킹 — 주민등록번호·계좌번호 등 13개 항목 유출, 금감원 현장점검
+      <div class="sum-meta"><span class="chip ">개인신용정보</span><span class="chip ">금융</span><span class="chip att">T1190</span></div>
+    </summary>
+    <div class="body">
+      <p>산업은행은 12/07 안내문에서 12/03 오후 1시경 퇴직연금·뱅킹 사이트 해킹으로 성명·나이·주민등록번호·고객번호·휴대전화·주소·이메일·계좌번호·퇴직연금 계약번호·거래명·계약일자·직장주소·직장연락처 13개 항목이 유출됐다고 밝혔습니다. 금융당국 보고 규모는 200여 명으로 알려졌고 금감원이 12/05 현장점검에 들어갔습니다.</p>
+      <p>전자신문은 산은이 9월 말 시작된 금융권 연쇄 해킹에서 여덟 번째로 유출이 확인된 은행이며, 앞선 사고들은 웹 화면 조회 결과를 긁어 가는 방식이라 당국이 AI 도구를 쓴 자동화 공격으로 본다고 전했습니다(동일 주체·AI 사용은 미확인). 산은 정보보호 전담인력은 19명으로 NH농협은행(118명)·우리은행(101명)의 5분의 1에도 못 미칩니다.</p>
+      <div class="links"><a href="https://www.boannews.com/news/articleView.html?idxno=147818">보안뉴스(한국산업은행)</a><a href="https://www.etnews.com/20261207000149">전자신문(산은 보안인력)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[유통] LF몰 개인정보처리시스템 비인가 접근 — 아이디·암호화 비밀번호·휴대전화 등 7개 항목
+      <div class="sum-meta"><span class="chip ">개인정보 유출</span><span class="chip att">T1078 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>LF몰은 12/04 오후 2시 1분께 외부 비인가자가 개인정보처리시스템에 접근한 사실을 확인했고, 아이디·암호화 비밀번호·이름·생년월일·휴대전화·성별·이메일이 유출됐다고 12/07 공지했습니다. 피해 규모와 침투 경로는 공개하지 않았고 개인정보위·KISA·수사기관에 신고했습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210040">데일리시큐(LF몰)</a><a href="https://www.boannews.com/news/articleView.html?idxno=147825">보안뉴스(LF몰)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[위탁] 메타엠 추가 공지 — 임직원 로그인 ID·제출 비밀번호까지 유출, 최초 침입 11/04
+      <div class="sum-meta"><span class="chip ">위탁·공급망</span><span class="chip att">T1078</span><span class="chip att">T1199</span></div>
+    </summary>
+    <div class="body">
+      <p>고객상담 위탁기업 메타엠은 최초 침입을 11/04경으로 확인했고(11/12 장애로 인지), 고객 전화번호·통화 시각, 상담 직원 센터명·ID·성명, 임직원 성명·이메일·직위·로그인 ID·서버로 제출된 비밀번호가 유출됐다고 추가 공지했습니다. 코인원·번개장터·삼성화재·에어프레미아 등 고객사 안내가 이어졌고, 탈취 인증정보로 고객사 시스템이 침해됐는지는 확인되지 않았습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210041">데일리시큐(메타엠 추가 공지)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[의료] 굿닥 데이터 580만 행 주장 다크웹 판매글 — 일부 샘플 실제 데이터로 분석
+      <div class="sum-meta"><span class="chip ">다크웹</span><span class="chip ">의료</span></div>
+    </summary>
+    <div class="body">
+      <p>11/27 API 인증 취약점으로 9만3,332명 정보가 유출된 굿닥과 관련해, 12/07 다크웹 포럼에 "굿닥 데이터 580만 행" 판매글이 올라왔습니다. 다크넷즈는 일부 샘플이 실제 데이터로 보인다고 했지만 이번 유출과의 관련성과 전체 규모는 확인되지 않았습니다.</p>
+      <div class="links"><a href="https://www.boannews.com/news/articleView.html?idxno=147822">보안뉴스(굿닥 다크웹)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[위탁] 행복ICT 서버 침해 — 세종로컬푸드 회원·생산자 정산계좌, 2022년 종료한 김포로컬푸드 정보까지
+      <div class="sum-meta"><span class="chip ">위탁·공급망</span><span class="chip ">개인정보 파기</span></div>
+    </summary>
+    <div class="body">
+      <p>스마트로컬푸드 시스템 운영사 행복ICT는 12/04 DB 서버 비인가 접근을 인지했고, 서버 내부에서 회원·생산자·관리자 정보가 담긴 DB 덤프 파일을 발견했습니다. 회원 이름·전화번호·주소·생년월일, 생산자 정산계좌(은행·계좌번호·예금주), 관리자 ID·암호화 비밀번호가 대상이며, 2022년 서비스를 종료한 김포로컬푸드 정보도 남아 있어 개인정보보호법 제21조 파기 의무 문제가 제기됐습니다. 실제 반출 여부는 미확인입니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210043">데일리시큐(행복ICT·세종)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210044">데일리시큐(행복ICT·김포)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[공공] 부산시설공단 구형 주차정보시스템 악성코드 · 부산디자인진흥원 아시아디자인플랫폼 해킹
+      <div class="sum-meta"><span class="chip ">공공기관</span><span class="chip att">T1190 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>부산시설공단은 12/04경 공영주차장 구형 주차정보시스템에서 악성코드에 의한 유출 의심 정황을 확인했고, 이름·차량번호·휴대전화와 일부 신용카드 번호가 대상일 수 있다고 공지했습니다. 유출 대상자는 특정하지 못했습니다.</p>
+      <p>부산디자인진흥원은 12/03 아시아디자인플랫폼(ADP) 첨부파일 무단 다운로드를 확인해 서비스를 중단했습니다. 조사 기간은 10/03~12/04이며 회원정보와 증빙자료 속 주민등록번호·금융정보 추가 유출 가능성이 있습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210046">데일리시큐(부산시설공단)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210045">데일리시큐(부산디자인진흥원)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[레저·물류] 레고랜드 코리아 11/22 추가 비인가 접근(입장권 바코드 노출) · DHL코리아 임직원 1,031명 유출
+      <div class="sum-meta"><span class="chip ">위탁·공급망</span></div>
+    </summary>
+    <div class="body">
+      <p>레고랜드 코리아는 예약 시스템 운영사 Accesso에서 11/22 추가 비인가 접근이 있었고 성명·주소 정보·입장권 바코드가 노출됐다고 12/07 공지했습니다. 11월 1차 사고 뒤 조치 이후 다시 발생했습니다.</p>
+      <p>DHL코리아는 8/29~10/8 만족도 조사 위탁업체, 11/6·9~10 교육관리 시스템(CIS 포털) 등 두 차례 침해됐고, 두 번째 사고에서 임직원 1,031명의 성명·사번·ID·업무 이메일·직급이 유출됐습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210047">데일리시큐(레고랜드 코리아)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210048">데일리시큐(DHL코리아)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[정부] 과기정통부, LG에너지솔루션·LG CNS·NHN클라우드 침해 신고 접수·조사 — 민관합동조사단 가능성 · 법원, KISA 원장 해임 집행정지
+      <div class="sum-meta"><span class="chip ">정부 대응</span></div>
+    </summary>
+    <div class="body">
+      <p>과기정통부는 12/07 세 회사의 침해사고 신고를 접수해 사실관계를 조사 중이며, 심의를 거쳐 민관합동조사단을 꾸릴 수 있지만 아직 결정되지 않았습니다.</p>
+      <p>서울행정법원은 12/07 이상중 전 KISA 원장의 해임처분 집행정지 신청을 인용해 본안 판결 후 30일까지 효력이 정지됐습니다. 대형 침해가 잇따르는 시점이라 KISA 지휘체계 정리가 과제로 꼽혔습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210051">데일리시큐(과기정통부 조사)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210042">데일리시큐(KISA 원장 집행정지)</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s31"><span class="num">3-1</span> 관련 법안·규제</h2>
+  <details class="item reveal" open>
+    <summary>[개인정보위] 개인정보 본인전송요구권, 2027-02-20부터 민간 전 분야로 확대
+      <div class="sum-meta"><span class="chip ">법안·규제</span><span class="chip ">개인정보보호법</span></div>
+    </summary>
+    <div class="body">
+      <p>개인정보위는 12/07 본인전송요구권을 보건의료·통신·에너지에서 유통·플랫폼 등 전 분야로 확대한다고 발표했습니다. 매출 1,800억원 초과이면서 정보주체 100만 명 이상 또는 민감·고유식별정보 5만 명 이상을 처리하는 개인정보처리자가 의무 대상이고, 스크래핑 사업자는 전송자와 목적·항목·방법을 사전 협의해야 합니다. 12/10 설명회, 12/11~31 수요조사가 예정돼 있습니다. 데일리시큐는 부정 전송 요청·대량 수집·전송 시스템 취약점에 대비한 본인확인·이상 탐지가 필요하다고 지적했습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210049">데일리시큐(본인전송요구권 확대)</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI 보안</h2>
+  <details class="item reveal" open>
+    <summary>[AI 공격] CrowdStrike, LLM 보조 공격자가 Apereo CAS 3곳을 5일간 연쇄 침해 — CVE 없는 SpEL 결함, TOTP 시드 약 9,000개 유출
+      <div class="sum-meta"><span class="chip ">AI 공격</span><span class="chip att">T1190</span><span class="chip att">T1552</span><span class="chip att">T1098.004</span></div>
+    </summary>
+    <div class="body">
+      <p>CrowdStrike Counter Adversary Operations는 10/04~09 미확인 공격자가 사람이 지시하는 LLM 에이전트로 오픈소스 SSO인 Apereo CAS를 미국 물류사·다국적 보험사·미국 보험사 순으로 침해했고, 매번 더 빠르고 정교해졌다고 12/07 공개했습니다. 초기 경로는 9월 수정됐지만 CVE가 없어 스캐너·패치 관리가 놓치기 쉬운 인증 없는 SpEL 주입 RCE로 추정됩니다. 세 번째 침해에서는 호스트에 있던 도구만으로 독자 암호화 클래스를 6분 안에 역분석했습니다.</p>
+      <p>The Hacker News에 따르면 공격자는 Oracle MFA DB의 TOTP 시드 약 9,000개, Kerberos keytab, SAML·OAuth/JWT 서명 키를 빼내고 SSH 키("root@blackfyre")를 심었으며, 초기 접근 브로커(IAB)와 비슷한 행동을 보였습니다. 거부 응답이 없어 검열 해제 모델 사용이 의심되며, LotL 기법과 짧은 체류로 시그니처·IOC 탐지가 거의 통하지 않았다고 CrowdStrike는 평가했습니다.</p>
+      <div class="links"><a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/">CrowdStrike(Apereo CAS LLM 보조 공격)</a><a href="https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html">The Hacker News(Apereo CAS)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[AI 모의해킹] 타이거팀, 오픈소스 ARTEX 기반 "ARTEX 타이거팀 에디션"으로 2027년 자율 모의해킹 서비스 — 자체 시험 DVWA 20분 43건
+      <div class="sum-meta"><span class="chip ">AI 모의해킹</span><span class="chip ">국내</span></div>
+    </summary>
+    <div class="body">
+      <p>타이거팀은 ARTEX를 재설계해 XSS·SSRF·RCE 점검과 공격 재현 증거·통신 기록 연결, 조직·작업별 실행 범위 통제와 명시적 활성화가 필요한 공격 검증 기능을 넣었다고 밝혔습니다. 자체 시험에서 DVWA 취약점 43건을 약 20분에 찾았고, 네트워크 실험에서 공개판 ARTEX 4건 대비 VARO-RED가 57건을 찾았다고 했습니다(회사 자체 수치). 2027년 전문가 수행형·온프레미스부터 제공하고 SaaS로 넓힐 계획입니다.</p>
+      <p>같은 날 FBI의 AI 자동화 공격 경고(12/05)도 국내에 소개됐습니다. FBI는 ARTEX 외 도구까지 포함해 표적 탐색부터 자료 반출까지 자동화하는 공격을 경고하고 사고 대응 자동화를 권고했습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210030">데일리시큐(타이거팀 ARTEX 에디션)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210056">데일리시큐(FBI AI 공격 경고)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[금융 AI 방어] 산은 포함 5개 특수은행, 올해 모의해킹 13건 중 AI 에이전트 활용 0건
+      <div class="sum-meta"><span class="chip ">AI 모의해킹</span><span class="chip ">금융</span></div>
+    </summary>
+    <div class="body">
+      <p>전자신문에 따르면 산은을 포함한 5개 특수은행은 올해 8월까지 모의해킹 13건을 실시했지만 AI 에이전트를 활용한 경우는 한 건도 없었습니다. 4대 시중은행은 내년 정보보호 예산을 55.4% 늘린 최소 3,914억원으로 잡은 반면, 산은 상반기 정보보호 예산은 전년보다 2.2% 줄었습니다.</p>
+      <div class="links"><a href="https://www.etnews.com/20261207000149">전자신문(산은 보안인력)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[AI 거버넌스] 미 법무부, AI 관련 기업 기소 판단 시 AI 접근통제·제3자 위험·보안 시험을 본다는 지침
+      <div class="sum-meta"><span class="chip ">AI 거버넌스</span><span class="chip ">해외 규제</span></div>
+    </summary>
+    <div class="body">
+      <p>SecurityWeek에 따르면 미 법무부는 AI(행정명령상 "Super Intelligence") 관련 위법 사건에서 검사가 AI 에이전트의 민감 데이터 접근 제한, 악성 지시·탈취 자격증명을 통한 장악 방지, 제3자 AI 공급자 위험 관리, 기록 보존, 안전장치 우회 시도를 포함한 보안 시험과 차단 장치를 평가한다는 지침을 냈습니다. 새 법적 의무는 아니지만 기소·합의 판단 요소입니다.</p>
+      <div class="links"><a href="https://www.securityweek.com/doj-outlines-how-prosecutors-will-assess-corporate-ai-safeguards/">SecurityWeek(DOJ AI 안전장치 지침)</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="impl"><span class="num">6</span> 시사점</h2>
+  <details class="item reveal" open><summary>Exchange OWA는 완화 적용 상태부터 확인하세요</summary><div class="body"><p>CISA가 KEV에 올린 Exchange Server CVE-2026-145693은 조작한 메일을 OWA에서 열면 사용자 세션에서 스크립트가 실행되는 제로데이로, 아직 영구 패치가 없고 연방기관 조치 기한은 12/10입니다. 서버별로 긴급 완화 서비스(EEMS)의 완화가 적용됐는지, 7월 이후 차단된 상태로 남아 있지 않은지 확인하고, 지원이 끝난 Exchange 2016·2019는 패치가 나오지 않으니 OWA 외부 노출을 줄이세요.</p></div></details>
+  <details class="item reveal" open><summary>원격 접속·빌드 도구를 바로 업데이트하세요</summary><div class="body"><p>TeamViewer는 인증 없이 원격 코드 실행이 가능한 CVSS 10.0 취약점 체인 CVE-2026-125690을 고쳤고, TeamCity 에이전트 등록 인증 우회 CVE-2026-136858은 실제 악용이 보고됐습니다. 즉시 업데이트가 어려운 TeamViewer는 서비스를 멈추고, TeamCity는 패치와 함께 승인하지 않은 에이전트 연결 기록을 점검하세요.</p></div></details>
+  <details class="item reveal" open><summary>GPU 드라이버와 컨테이너 격리를 점검하세요</summary><div class="body"><p>NHN클라우드 광주 리전이 GPU 드라이버 취약점으로 침해돼 일부 이용자 가상서버에서 외부 통신 흔적이 나왔고, KISA는 NVIDIA GPU 드라이버 취약점 3건의 업데이트를 권고했습니다. GPU를 쓰는 클라우드·AI 인프라는 드라이버와 vGPU 소프트웨어 버전을 확인하고, 컨테이너 권한과 비정상 외부 통신을 점검하세요.</p></div></details>
+  <details class="item reveal" open><summary>IT 침해가 생산 중단으로 번지지 않게 대비하세요</summary><div class="body"><p>LG에너지솔루션은 사이버 공격 탐지 뒤 네트워크를 선제 차단하면서 전 세계 15개 생산시설이 멈췄고, 같은 날 계열사 클라우드PC(VDI)에서도 침해 정황이 확인됐습니다. 업무망과 생산망의 분리, 사업장별 독립 운영 가능성, VDI 관리자 계정과 중앙 인증 체계를 점검하세요.</p></div></details>
+  <details class="item reveal" open><summary>웹 조회 자동 수집과 위탁 경로를 막으세요</summary><div class="body"><p>한국산업은행은 퇴직연금·뱅킹 사이트에서 주민등록번호·계좌번호 등 13개 항목이 유출됐고, 당국은 금융권 연쇄 사고를 웹 화면 조회 결과를 긁어 가는 자동화 공격으로 보고 있습니다. 조회 API의 권한 검증과 대량 조회 탐지를 강화하고, 메타엠·행복ICT 사례처럼 위탁 업체 계정과 종료된 서비스의 데이터 보관 상태도 점검하세요.</p></div></details>
+
+  <footer class="foot">
+    [팀그록-보안 동향 리포트] 2026-12-08(화) · 기준 2026-12-07 07:00 ~ 2026-12-08 07:00 KST<br>
+    KEV는 CISA 카탈로그 2026.12.07판(총 1,815건) 기준이며 기간 내 신규 등재는 1건(CVE-2026-145693)입니다. NVD 자체 점수가 없는 CVE는 CNA·CISA-ADP 점수를 괄호 안 제공 주체와 함께 적었습니다. EPSS는 FIRST 2026-12-07 산출값(괄호는 백분위)이며, 신규 CVE는 아직 산출되지 않았습니다. ATT&amp;CK 기법 ID는 보도된 공격 경로 기준이고 (관련 기법)은 사건 성격에 대응하는 기법입니다. 출처 링크는 게시 시점에 열리는지 확인했습니다.
+  </footer>
+</div>
+<script>document.documentElement.classList.add("js");</script><script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = document.querySelectorAll('.reveal');
+  function revealAll(){
+    for (var i=0;i<nodes.length;i++) nodes[i].classList.add('in');
+  }
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.08, rootMargin:'0px 0px -12px 0px'});
+    for (var j=0;j<nodes.length;j++) io.observe(nodes[j]);
+    setTimeout(revealAll, 1500);
+  }
+  /* KPI: final values stay in HTML for JS-off. Animate only when motion is allowed, starting at 0. */
+  if (reduce) return;
+  var nums = document.querySelectorAll('[data-count]');
+  nums.forEach(function(el){
+    var end = parseInt(el.getAttribute('data-count'),10);
+    if (!end) return;
+    el.textContent = '0';
+    var t0 = null, dur = 700;
+    function tick(t){
+      if (t0===null) t0=t;
+      var p = Math.min(1,(t-t0)/dur);
+      var ease = 1-Math.pow(1-p,3);
+      el.textContent = String(Math.round(end*ease));
+      if (p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+})();
+</script>
+<nav aria-label="호 이동" style="max-width:720px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700;background:#F8FAFC;justify-content:space-between"><a href="../2026-12-07/index.html" style="color:#0F766E">← 이전 · 제39호 2026-12-07</a><a href="../../archive.html" style="color:#0F766E">아카이브</a></nav></body>
+</html>
