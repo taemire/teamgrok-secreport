@@ -5,7 +5,14 @@
     <link>https://taemire.github.io/teamgrok-secreport/</link>
     <description>공개 출처 기반 매일 보안 브리핑</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 08 Dec 2026 06:59:12 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 06:54:39 +0900</lastBuildDate>
+    <item>
+      <title>[팀그록-보안 동향 리포트] 2026-12-09(수)</title>
+      <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-09/</link>
+      <guid>https://taemire.github.io/teamgrok-secreport/issues/2026-12-09/</guid>
+      <pubDate>Wed, 09 Dec 2026 07:00:00 +0900</pubDate>
+      <description>KEV 신규 0건 · Exchange OWA 제로데이 기한 12/10(MSRC KB 미등록) · MS 12월 역대 최대 패치 · NHN페이코 570만·현대카드 80만·예탁결제원 침해</description>
+    </item>
     <item>
       <title>[팀그록-보안 동향 리포트] 2026-12-08(화)</title>
       <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-08/</link>
