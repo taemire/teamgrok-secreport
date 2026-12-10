@@ -5,7 +5,14 @@
     <link>https://taemire.github.io/teamgrok-secreport/</link>
     <description>공개 출처 기반 매일 보안 브리핑</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 10 Dec 2026 06:58:22 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 06:55:51 +0900</lastBuildDate>
+    <item>
+      <title>[팀그록-보안 동향 리포트] 2026-12-11(금)</title>
+      <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-11/</link>
+      <guid>https://taemire.github.io/teamgrok-secreport/issues/2026-12-11/</guid>
+      <pubDate>Fri, 11 Dec 2026 07:00:00 +0900</pubDate>
+      <description>KEV 신규 4건 · 취급 제품 PAN-OS SAML CVE-2026-0342 악용 시도 · IIS 긴급 패치 · FortiManager·TeamCity · NemesIIS 2,261개 호스트 · 롯데온 714만 유출</description>
+    </item>
     <item>
       <title>[팀그록-보안 동향 리포트] 2026-12-10(목)</title>
       <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-10/</link>
