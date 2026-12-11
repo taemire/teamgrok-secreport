@@ -5,7 +5,14 @@
     <link>https://taemire.github.io/teamgrok-secreport/</link>
     <description>공개 출처 기반 매일 보안 브리핑</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 11 Dec 2026 06:55:51 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 06:57:02 +0900</lastBuildDate>
+    <item>
+      <title>[팀그록-보안 동향 리포트] 2026-12-12(토)</title>
+      <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-12/</link>
+      <guid>https://taemire.github.io/teamgrok-secreport/issues/2026-12-12/</guid>
+      <pubDate>Sat, 12 Dec 2026 07:00:00 +0900</pubDate>
+      <description>KEV 신규 1건 · Vite dev 서버 CVE-2026-140097 악용(기한 12/14) · 취급 제품 PAN-OS SAML 권고 갱신(구버전 핫픽스 12/16) · NemesIIS 3,247대 · 금융위 관리자 이중인증 의무화</description>
+    </item>
     <item>
       <title>[팀그록-보안 동향 리포트] 2026-12-11(금)</title>
       <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-11/</link>
