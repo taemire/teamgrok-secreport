@@ -5,7 +5,14 @@
     <link>https://taemire.github.io/teamgrok-secreport/</link>
     <description>공개 출처 기반 매일 보안 브리핑</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 12 Dec 2026 06:57:02 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 06:59:56 +0900</lastBuildDate>
+    <item>
+      <title>[팀그록-보안 동향 리포트] 2026-12-13(일)</title>
+      <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-13/</link>
+      <guid>https://taemire.github.io/teamgrok-secreport/issues/2026-12-13/</guid>
+      <pubDate>Sun, 13 Dec 2026 07:00:00 +0900</pubDate>
+      <description>KEV 신규 0건(주말) · IIS CVE-2026-105519 기한 오늘·EPSS 0.55로 급등 · 취급 제품 PAN-OS 0342·0343 구버전 핫픽스 출시 · Zscaler Cloud NSS 장애 · 삼성증권 계좌 비밀번호 유출</description>
+    </item>
     <item>
       <title>[팀그록-보안 동향 리포트] 2026-12-12(토)</title>
       <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-12/</link>

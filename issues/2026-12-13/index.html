@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-12-13(일)</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="KEV 신규 0건(주말) · IIS CVE-2026-105519 기한 오늘·EPSS 0.55로 급등 · 취급 제품 PAN-OS 0342·0343 구버전 핫픽스 출시 · Zscaler Cloud NSS 장애 · 삼성증권 계좌 비밀번호 유출"><link rel="icon" type="image/svg+xml" href="../../favicon.svg"><link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-12-13/"><style>.js .reveal,.js .reveal.in{opacity:1!important;transform:none!important}</style>
+<style>
+:root{
+  --teal:#0F766E;--teal2:#14B8A6;--teal-ink:#115E59;--teal-soft:#F0FDFA;--teal-line:#99F6E4;
+  --ink:#1E293B;--muted:#475569;--faint:#475569;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;
+  --crit:#BE123C;--crit-bg:#FFF1F2;--warn:#B45309;--warn-bg:#FFFBEB;--ok:#0F766E;--ok-bg:#F0FDFA;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,118,110,.06);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{
+  font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.65;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  font-size:16px;
+}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:var(--teal);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline;color:var(--teal-ink)}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 16px 48px}
+.hero{
+  background:linear-gradient(160deg,#0F766E 0%,#0D9488 55%,#14B8A6 100%);
+  color:#fff;padding:28px 16px 32px;margin:0 -16px 20px;position:relative;overflow:hidden;
+}
+.hero svg.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:18px}
+.kicker{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;opacity:.9;margin-bottom:10px}
+.mark{width:22px;height:22px;flex:0 0 22px}
+h1{font-size:1.28rem;line-height:1.35;font-weight:800;letter-spacing:-.02em;word-break:keep-all}.nowrap{white-space:nowrap}
+.hero .meta{margin-top:10px;font-size:.78rem;line-height:1.55;opacity:.92;font-weight:500}
+.alert{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--crit-bg);border:1px solid #FECDD3;color:#9F1239;
+  border-radius:var(--radius);padding:12px 14px;margin:0 0 18px;box-shadow:var(--shadow);
+}
+.alert strong{display:block;font-size:.92rem}
+.alert p{font-size:.8rem;margin-top:2px;word-break:keep-all}
+.alert .dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--crit);margin-top:7px;box-shadow:0 0 0 4px rgba(190,18,60,.15)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(min-width:560px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 10px 11px;
+  text-align:center;box-shadow:var(--shadow);min-width:0;
+}
+.kpi .n{font-size:1.85rem;font-weight:800;letter-spacing:-.03em;color:var(--teal);line-height:1;font-variant-numeric:tabular-nums}
+.kpi .l{margin-top:5px;font-size:.68rem;color:var(--muted);font-weight:700;line-height:1.35;word-break:keep-all}
+.kpi.warn .n{color:var(--warn)}
+.kpi.crit .n{color:var(--crit)}
+.kpi.span2{grid-column:span 1}
+@media(max-width:559px){.kpi.span2{grid-column:span 2}}
+h2.sec{
+  display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;margin:28px 0 12px;
+  letter-spacing:-.02em;word-break:keep-all;
+}
+h2.sec .num{
+  flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:var(--teal);color:#fff;
+  font-size:.75rem;display:flex;align-items:center;justify-content:center;font-weight:800;
+}
+.chart-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:8px}
+@media(min-width:620px){.chart-grid{grid-template-columns:220px 1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 14px 12px;box-shadow:var(--shadow);min-width:0;
+}
+.card h3{font-size:.78rem;font-weight:800;color:var(--teal-ink);letter-spacing:.04em;margin-bottom:10px;text-transform:uppercase}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:grid;grid-template-columns:max-content minmax(0,1fr) 1.6em;align-items:center;gap:8px;font-size:.72rem}
+.bar-row .lab{color:var(--muted);font-weight:700;white-space:nowrap;overflow:visible;font-size:.68rem}
+.bar-row .track{height:8px;background:#E2E8F0;border-radius:99px;overflow:hidden;min-width:0}
+.bar-row .fill{display:block;height:8px;border-radius:99px;background:#0F766E;width:var(--w,0%);transform-origin:left center}
+.bar-row .v{font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.cvss-list{display:flex;flex-direction:column;gap:9px}
+.cvss-item{min-width:0}
+.cvss-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.75rem;margin-bottom:4px}
+.cvss-top .cve{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cvss-top .sc{font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.cvss-track{height:8px;background:#F1F5F9;border-radius:99px;overflow:hidden}
+.cvss-fill{display:block;height:8px;border-radius:99px;width:var(--w,0%);background:#BE123C;transform-origin:left center}
+.cvss-fill.v95{background:#C2410C}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.chip{display:inline-block;font-size:.62rem;font-weight:700;padding:2px 6px;border-radius:99px;background:#F1F5F9;color:var(--muted);letter-spacing:.01em;line-height:1.4}
+.chip.kev{background:#FFF1F2;color:var(--crit)}
+.chip.exploit{background:#FFF7ED;color:#C2410C}
+.chip.cvss{background:#F0FDFA;color:var(--teal-ink)}
+.chip.epss{background:#ECFEFF;color:#0E7490}
+.chip.att{background:#F1F5F9;color:#334155;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.6rem}
+.chip.due{background:#FFF1F2;color:var(--crit)}
+.chip.na{background:#F8FAFC;color:var(--faint)}
+.tops{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
+.top{
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);
+  border-radius:10px;padding:10px 12px;box-shadow:var(--shadow);min-width:0;
+}
+.top.urgent{border-left-color:var(--crit)}
+.top .t{font-size:.88rem;font-weight:800;word-break:keep-all;line-height:1.4}
+.top .s{font-size:.75rem;color:var(--muted);margin-top:3px;word-break:keep-all}
+.item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;
+  box-shadow:var(--shadow);min-width:0;overflow:hidden;
+}
+.item>summary{
+  list-style:none;cursor:pointer;padding:12px 36px 12px 14px;position:relative;
+  font-weight:700;font-size:.9rem;line-height:1.4;word-break:keep-all;
+}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary::after{
+  content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;margin-top:-5px;
+  border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);
+  transform:rotate(45deg);transition:transform .2s ease;
+}
+.item[open]>summary::after{transform:rotate(225deg);margin-top:-2px}
+.item .sum-meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.item .body{padding:0 14px 14px;font-size:.84rem;color:#334155;border-top:1px solid #F1F5F9;padding-top:10px;word-break:keep-all}
+.item .body p+p{margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:.78rem}
+.links a{background:var(--teal-soft);padding:3px 8px;border-radius:6px;font-weight:700}
+.note{font-size:.78rem;color:var(--muted);margin-top:6px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+nav.toc a{
+  font-size:.72rem;font-weight:700;background:#fff;border:1px solid var(--line);
+  padding:5px 9px;border-radius:99px;color:var(--teal-ink);box-shadow:0 1px 1px rgba(15,23,42,.04);
+}
+.foot{margin-top:28px;padding:16px 0 8px;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted);word-break:keep-all}
+/* motion */
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .bar-row .fill,.js .cvss-fill{animation:grow .9s ease both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(190,18,60,.15)}50%{box-shadow:0 0 0 7px rgba(190,18,60,.08)}}
+.alert .dot{animation:pulse 1.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.js .reveal,.js .reveal.in{opacity:1;transform:none;transition:none}
+  .bar-row .fill,.cvss-fill{animation:none;transform:none}
+  .alert .dot{animation:none}
+  .item>summary::after{transition:none}
+}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body><nav aria-label="사이트" style="max-width:720px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700;background:#F8FAFC"><a href="../../index.html" style="color:#0F766E">← 팀그록 보안 동향 홈</a><a href="../../archive.html" style="color:#0F766E">아카이브·검색</a></nav>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l8 3.4v6.4c0 5.2-3.6 8.4-8 10-4.4-1.6-8-4.8-8-10V6z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.1 12.2l2.5 2.5 5.3-5.3" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      팀그록 · DAILY BRIEFING · 제45호
+    </div>
+    <h1>[팀그록-보안 동향 리포트]<br><span class="nowrap">2026-12-13(일)</span></h1>
+    <p class="meta">기준: 2026-12-12 07:00 ~ 2026-12-13 07:00 KST<br>점수는 CVSS(괄호 안은 점수 제공 주체) / FIRST EPSS 2026-12-12 산출값(백분위)</p>
+    <svg class="wave" viewBox="0 0 720 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q180 18 360 8 T720 10 V18 H0Z" fill="#F8FAFC"/></svg>
+  </header>
+
+  <div class="alert reveal" role="status">
+    <span class="dot" aria-hidden="true"></span>
+    <div>
+      <strong>KEV 신규 0건(주말) · IIS CVE-2026-105519 기한 오늘·EPSS 0.55로 급등 · 취급 제품 PAN-OS 0342·0343 구버전 핫픽스 출시 · Zscaler Cloud NSS 장애 · 삼성증권 계좌 비밀번호 유출</strong>
+      <p>기간 내 CISA KEV 신규 등재는 없습니다. 다만 IIS CVE-2026-105519는 연방 기한이 오늘(12/13)이고 EPSS가 0.0948에서 0.5547로 뛰었습니다. 취급 제품 PAN-OS CVE-2026-0342·0343 권고는 12/12 08:45 KST 갱신으로 남아 있던 핫픽스 ETA가 모두 해소됐고, Zscaler는 zscalertwo.net Cloud NSS 로그 전송 장애를 조사 중입니다. Microsoft는 NemesIIS 공격에서 ARTEX 에이전트가 21분간 비밀정보를 자동 탐색한 사례를 공개했습니다. 국내에서는 삼성증권 계좌 비밀번호, 나이스정보통신, 풀무원 57만 명, 기아샵 90만 명 유출이 이어졌습니다.</p>
+      <div class="links"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV 카탈로그</a><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519">MSRC 권고 CVE-2026-105519</a><a href="https://security.paloaltonetworks.com/CVE-2026-0342">PANW 권고 CVE-2026-0342</a><a href="https://trust.zscaler.com/zscalertwo.net/posts/33171">Zscaler Trust(Cloud NSS 장애 · zscalertwo.net)</a><a href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html">The Hacker News(NemesIIS 공격자의 ARTEX 키 탐색)</a><a href="https://www.etnews.com/20261213000001">전자신문(삼성증권 계좌 비밀번호 유출)</a></div>
+    </div>
+  </div>
+
+  <section class="kpis" aria-label="핵심 지표">
+    <div class="kpi reveal"><div class="n" data-count="0">0</div><div class="l">KEV 신규</div></div>
+    <div class="kpi warn reveal"><div class="n" data-count="5">5</div><div class="l">취약점</div></div>
+    <div class="kpi crit reveal"><div class="n" data-count="4">4</div><div class="l">침해사고</div></div>
+    <div class="kpi reveal"><div class="n" data-count="8">8</div><div class="l">국내 소식</div></div>
+    <div class="kpi span2 reveal"><div class="n" data-count="4">4</div><div class="l">엔드포인트·AI</div></div>
+  </section>
+
+  <div class="chart-grid">
+    <div class="card reveal">
+      <h3>항목 구성</h3>
+      <div class="bars" aria-hidden="true">
+        <div class="bar-row"><span class="lab">KEV 신규</span><span class="track"><span class="fill" style="--w:0%;width:0%"></span></span><span class="v">0</span></div><div class="bar-row"><span class="lab">취약점</span><span class="track"><span class="fill" style="--w:62%;width:62%"></span></span><span class="v">5</span></div><div class="bar-row"><span class="lab">침해사고</span><span class="track"><span class="fill" style="--w:50%;width:50%"></span></span><span class="v">4</span></div><div class="bar-row"><span class="lab">국내 소식</span><span class="track"><span class="fill" style="--w:100%;width:100%"></span></span><span class="v">8</span></div><div class="bar-row"><span class="lab">엔드포인트·AI</span><span class="track"><span class="fill" style="--w:50%;width:50%"></span></span><span class="v">4</span></div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <h3>주요 CVE · CVSS</h3>
+      <div class="cvss-list">
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-105519 Microsoft IIS [KEV 기한 12/13]</span><span class="sc">8.1</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:81%;width:81%"></span></div>
+          <div class="tags"><span class="chip kev">KEV 12/10</span><span class="chip cvss">CVSS 3.1 8.1 (Microsoft)</span><span class="chip epss">EPSS 0.5547 (백분위 99.1%)</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-142748 ASP.NET NemesIIS</span><span class="sc">9.8</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:98%;width:98%"></span></div>
+          <div class="tags"><span class="chip kev">KEV 12/09</span><span class="chip cvss">CVSS 3.1 9.8 (Microsoft)</span><span class="chip epss">EPSS 0.9999 (백분위 99.99%)</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-140097 Vite [KEV 기한 12/14]</span><span class="sc">9.1</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:91%;width:91%"></span></div>
+          <div class="tags"><span class="chip kev">KEV 12/11</span><span class="chip cvss">NVD 분석 대기 · CNA 4.0 9.1 (GitHub)</span><span class="chip epss">EPSS 0.0462 (백분위 92.1%)</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-0342 PAN-OS SAML</span><span class="sc">7.5</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:75%;width:75%"></span></div>
+          <div class="tags"><span class="chip kev">KEV 12/10</span><span class="chip cvss">NVD 3.1 7.5 · CNA 4.0 8.3</span><span class="chip epss">EPSS 0.0161 (백분위 77.2%)</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-0343 PAN-OS 관리자 RCE</span><span class="sc">6.1</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:61%;width:61%"></span></div>
+          <div class="tags"><span class="chip cvss">NVD 분석 대기 · CNA 4.0 6.1 (PANW)</span><span class="chip epss">EPSS 0.0060 (백분위 50.2%)</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-145705 HTTP.sys IIS2Bleed</span><span class="sc">7.5</span></div>
+          <div class="cvss-track"><span class="cvss-fill v95" style="--w:75%;width:75%"></span></div>
+          <div class="tags"><span class="chip exploit">탐색 관측</span><span class="chip cvss">CVSS 3.1 7.5 (Microsoft) · NVD 분석 중</span><span class="chip epss">EPSS 0.1293 (백분위 96.5%)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a><a href="#impl">5 시사점</a></nav>
+
+  <h2 class="sec" id="s1"><span class="num">1</span> 취약점 (KEV·긴급)</h2>
+  <details class="item reveal" open>
+    <summary>[KEV] 지난 24시간 신규 등재 없음 — 2026.12.11판 유지 · IIS CVE-2026-105519 기한 오늘(12/13), EPSS 0.0948→0.5547 급등
+      <div class="sum-meta"><span class="chip na">KEV 신규 0건(주말)</span><span class="chip due">IIS 기한 12/13 · Vite 12/14</span><span class="chip exploit">실제 악용</span><span class="chip cvss">IIS CVSS 3.1 8.1 (Microsoft)</span><span class="chip epss">IIS EPSS 0.5547 (백분위 99.1%)</span><span class="chip epss">Vite EPSS 0.0462 (백분위 92.1%)</span><span class="chip att">T1190</span></div>
+    </summary>
+    <div class="body">
+      <p>CISA KEV 피드(카탈로그 2026.12.11판, 12/12 05:18 KST 배포, 총 1,826건)를 확인한 결과 기간(12/12 07:00~12/13 07:00 KST) 안에 새로 등재된 항목은 없습니다. 주말이라 다음 갱신은 12/14(월, 현지) 이후로 예상됩니다.</p>
+      <p>기한이 임박한 기존 항목: Microsoft IIS 원격 코드 실행 CVE-2026-105519(CVE.org 명칭 "Microsoft Internet Information Services Remote Code Execution Vulnerability", 12/10 등재)는 연방 기한이 오늘 12/13이며, FIRST EPSS가 전일 0.0948에서 0.5547(백분위 99.1%)로 크게 올랐습니다. Vite 개발 서버 CVE-2026-140097(CNA 4.0 9.1, NVD 분석 대기)은 기한 12/14이고 EPSS가 0.0233→0.0462로 올랐습니다. NemesIIS CVE-2026-142748은 KEV에 랜섬웨어 사용 "Known"으로 표시돼 있고 기한(12/12)이 지났습니다.</p>
+      <div class="links"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV 카탈로그</a><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519">MSRC 권고 CVE-2026-105519</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519">NVD CVE-2026-105519</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140097">NVD CVE-2026-140097</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[취급 제품 · PANW] PAN-OS CVE-2026-0342·0343 권고 갱신 — 12.1.4·11.2.10 계열 핫픽스 출시, 수정표의 출시 예정(ETA) 항목 모두 해소
+      <div class="sum-meta"><span class="chip kev">0342 KEV 12/10</span><span class="chip due">기한 12/24</span><span class="chip exploit">0342 악용 시도</span><span class="chip cvss">0342 NVD 3.1 7.5 · CNA 4.0 8.3 (PANW)</span><span class="chip cvss">0343 NVD 분석 대기 · CNA 4.0 6.1 (PANW)</span><span class="chip epss">0342 EPSS 0.0161 (백분위 77.2%)</span><span class="chip epss">0343 EPSS 0.0060</span><span class="chip att">T1190</span><span class="chip att">T1499 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>PANW 보안 권고 타임라인에 따르면 CVE-2026-0342(SAML 서명 검증 미흡, CVE.org 명칭 "PAN-OS: Improper Signature Validation Vulnerability")와 CVE-2026-0343(관리자 인증 후 root 코드 실행)은 12/12 08:45 KST에 "12.1.4·11.2.10 버전 ETA 제거"로 갱신됐습니다. 현재 수정표에는 출시 예정 표기가 남아 있지 않으며, 예를 들어 12.1.2~12.1.4 계열은 12.1.4-h16, 11.2.8~11.2.10 계열은 11.2.10-h20(또는 각 계열 최신 수정판)으로 올리도록 안내합니다. 전 호에서 12/16 예정으로 전한 구버전 핫픽스가 앞당겨 나온 셈입니다.</p>
+      <p>0342는 PANW가 "미패치·미완화 장비에 대한 악용 시도"를 확인한 상태이며 SAML 인증 프로필이 설정·사용 중인 PAN-OS 방화벽과 Panorama가 대상입니다(Cloud NGFW는 조치 불필요). 0343은 관리 인터페이스 접근을 신뢰 내부 IP로 제한하면 위험이 줄어듭니다. EPSS(12/12)는 0342 0.0161, 0343 0.0060으로 전일과 같습니다.</p>
+      <div class="links"><a href="https://security.paloaltonetworks.com/CVE-2026-0342">PANW 권고 CVE-2026-0342</a><a href="https://security.paloaltonetworks.com/CVE-2026-0343">PANW 권고 CVE-2026-0343</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0342">NVD CVE-2026-0342</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0343">NVD CVE-2026-0343</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[악용 · AI] NemesIIS 공격에 ARTEX 에이전트 — 침해 직후 21분간 machineKey·DB 자격증명·Vault 토큰 자동 탐색
+      <div class="sum-meta"><span class="chip kev">KEV 12/09 (랜섬웨어 Known)</span><span class="chip exploit">대규모 악용</span><span class="chip cvss">CVSS 3.1 9.8 (Microsoft)</span><span class="chip epss">EPSS 0.9999 (백분위 99.99%)</span><span class="chip att">T1190</span><span class="chip att">T1505.003 (관련 기법)</span><span class="chip att">T1552.001</span><span class="chip att">T1068 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>Microsoft 위협 인텔리전스는 classic ASP.NET 원격 코드 실행 NemesIIS(CVE-2026-142748, CVE.org 명칭 ".NET Framework Remote Code Execution Vulnerability") 공격 다수에서 에이전트형 공격 프레임워크(AOF) ARTEX를 직접 관측했다고 밝혔습니다. 한 서버에서는 IIS 작업자 프로세스(w3wp.exe)가 주입 코드를 컴파일한 약 1초 뒤 첫 명령(artex-7421 문자열 출력)이 실행됐고, 이후 21분 동안 machineKey 설정 검색, 계정·비밀번호 해시 DB 조회, 로컬 Azure Arc ID 엔드포인트 탐색, 권한 상승 도구 시험이 이어졌습니다. 다른 서버에서는 HashiCorp Vault 참조·토큰·연결 문자열을 찾았습니다. 탐색 성공 여부는 공개되지 않았습니다.</p>
+      <p>Microsoft는 별도 경영진용 글에서 한 캠페인이 초기 표적화부터 고권한 클라우드 접근까지 3시간이 채 걸리지 않았다고 전했습니다. 권고는 12/08 .NET Framework 업데이트와 12/10 IIS(CVE-2026-105519) 업데이트를 모두 적용하고 재부팅한 뒤, 침해가 의심되는 서버의 machineKey를 교체하는 것입니다(패치만으로는 탈취된 키로 얻은 접근이 사라지지 않음).</p>
+      <div class="links"><a href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html">The Hacker News(NemesIIS 공격자의 ARTEX 키 탐색)</a><a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/">Microsoft 보안 블로그(ARTEX 대응 우선순위)</a><a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Microsoft 보안 블로그(ASP.NET·IIS 악용 가이드)</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">NVD CVE-2026-142748</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-142748">CVE.org CVE-2026-142748</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[긴급 패치] Ledger SDK 난수 편향 — Taproot 서명 누적 시 개인키 유도 가능, 업데이트 후 자금 이동 권고
+      <div class="sum-meta"><span class="chip exploit">악용 정황(약 1 BTC)</span><span class="chip na">CVE 확인 안 됨</span><span class="chip att">T1588 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>하드웨어 지갑 제조사 Ledger는 기기 앱들이 서명에 쓰는 SDK의 난수 변환 과정에 작은 편향이 있어, 같은 키로 충분히 많은 서명을 하면 개인키를 복원할 수 있다고 밝혔습니다. Bitcoin 앱 2.6.0 미만으로 비트코인을 보낸 Taproot 계정과 Kaspa·Qtum·Acre·Babylon Vault·Core·Hashi·Solar 앱이 대상이며, Secure Element의 하드웨어 난수 생성기 자체는 원인이 아니라고 했습니다.</p>
+      <p>Ledger는 "악용과 일치하는" 거래 약 1 BTC를 확인했고, 외부 업체 한 곳은 수백 개 Taproot 주소가 비워졌다고 추정했습니다. 업데이트만으로는 이미 공개된 서명의 위험이 사라지지 않아 업데이트 후 자금을 새 주소로 옮기라고 권고했고, Nano S 사용자는 즉시 Native SegWit 계정으로 옮기라고 안내했습니다.</p>
+      <div class="links"><a href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html">The Hacker News(Ledger 서명 결함)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[취급 제품 상태] Zscaler Cloud NSS 로그 전송 간헐 중단(zscalertwo.net) · Shanghai II DC 장애 — Cato·CrowdStrike 신규 권고 없음
+      <div class="sum-meta"><span class="chip na">장애 공지</span><span class="chip na">보안 권고 아님</span></div>
+    </summary>
+    <div class="body">
+      <p>Zscaler Trust는 12/12 20:13 KST zscalertwo.net 클라우드의 Cloud NSS 서비스 이슈를 공지했고, 12/13 03:45 KST 최신 업데이트 기준 복구 조치를 진행하며 조사 중입니다. 영향 고객은 NSS 로그 전달이 간헐적으로 끊길 수 있다고 안내했습니다. 같은 날 10:03 KST zscalerthree.net Shanghai II 데이터센터 장애도 공지됐으며, 예비 원인은 일부 PSE 노드 업그레이드로 제시됐습니다(보조 DC로 장애 조치 권고). zscalertwo.net 정기 유지보수는 5시간 연장된 뒤 완료됐습니다.</p>
+      <p>PANW 외 취급 벤더의 기간 내 신규 보안 권고는 없습니다. Cato는 NemesIIS IPS 시그니처를 12/10부터 기본 차단(Block)으로 운영 중이고, CrowdStrike는 12/09 NemesIIS 대응 글에서 machineKey 교체를 권고한 이후 추가 권고가 없습니다.</p>
+      <div class="links"><a href="https://trust.zscaler.com/zscalertwo.net/posts/33171">Zscaler Trust(Cloud NSS 장애 · zscalertwo.net)</a><a href="https://trust.zscaler.com/zscalerthree.net/posts/33161">Zscaler Trust(Shanghai II DC 장애)</a><a href="https://trust.zscaler.com/zscalertwo.net/posts/33166">Zscaler Trust(zscalertwo.net 유지보수 연장)</a><a href="https://knowledge.catonetworks.com/docs/cato-security-update-for-cve-2026-142748-nemesiis">Cato 지식베이스(NemesIIS 보안 업데이트)</a><a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/">CrowdStrike 블로그(NemesIIS 대응)</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s2"><span class="num">2</span> 침해사고·랜섬웨어·데이터 유출</h2>
+  <details class="item reveal" open>
+    <summary>[공급망] HashiCorp, HCP Terraform 침해로 "일부 고객" 영향 확인 — 서비스는 수요일부터 중단 지속
+      <div class="sum-meta"><span class="chip exploit">무단 접근</span><span class="chip att">T1078</span><span class="chip att">T1195.002 (관련 기법)</span><span class="chip att">T1552</span></div>
+    </summary>
+    <div class="body">
+      <p>IBM 산하 HashiCorp는 호스팅형 Terraform 서비스 HCP Terraform 무단 접근이 "소수 고객"에게 영향을 줬다고 보안 공지를 갱신하고 해당 고객에게 직접 알렸습니다. 서비스는 수요일(현지)부터 전면 중단 상태이며 HCP Waypoint도 장애 목록에 있습니다. HCP Terraform에는 state 파일, 변수, 클라우드 공급자 자격증명, 사용자·팀·조직 토큰이 저장될 수 있으나, 공지는 이 데이터가 열람됐는지 밝히지 않았습니다.</p>
+      <p>앞서 CI 시스템 공격에서는 자동화 계정 2개로 GitHub 저장소 12곳에 비밀정보 탈취 코드가 올라갔습니다(Aikido 분석, 기본 브랜치·릴리스에는 없음). 자체 운영형 Vault·Terraform·Packer·Boundary·Consul·Nomad는 영향이 없고 서명 키 탈취 증거도 없다고 밝혔습니다. 두 사건의 연관성은 공개되지 않았습니다.</p>
+      <div class="links"><a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html">The Hacker News(HCP Terraform 침해 고객 영향)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[공공 · 영국] 영국 원자력청(UKAEA) 침해 — Microsoft 365 메일·Teams 차단, 영국 기업 연쇄 사고
+      <div class="sum-meta"><span class="chip exploit">침해 확인</span><span class="chip na">침입 경로 비공개</span></div>
+    </summary>
+    <div class="body">
+      <p>핵융합 연구를 맡는 UKAEA는 이번 주 발견한 사이버 침해를 금요일(현지) 공지로 확인하고 예방 차원에서 일부 Microsoft 서비스를 닫았습니다. Guardian에 따르면 수요일 시작된 사고로 직원들이 메일·Teams를 쓰지 못하고 있으며, NCSC가 대응을 지원합니다. UKAEA는 사고가 통제됐고 운영 시설은 안전하다고 밝혔으나 원인과 주체는 공개하지 않았습니다.</p>
+      <p>같은 기사는 Premier Inn(예약 정보 무단 접근), Gumtree(연락처·보호된 비밀번호 복사), Boots Online Doctor(처방·상담 이력 열람 가능성), Hargreaves Lansdown(국민보험번호·잔고 일부) 사고와 Ryanair·Wizz Air·Jet2 결제대행사 침해(승객 57.5만여 명)를 함께 전했습니다.</p>
+      <div class="links"><a href="https://www.theguardian.com/technology/2026/dec/12/uk-nuclear-research-agency-cybersecurity-breach">The Guardian(UKAEA 사이버 침해)</a><a href="https://www.ukaea.org/news/incident/">UKAEA 공지(일시적 IT 장애)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[게임] EVE Online 개발사 Fenris Creations — 로그인 서비스 내부 자격증명 탈취로 캐릭터·실명 연결 정보 노출
+      <div class="sum-meta"><span class="chip exploit">자격증명 탈취</span><span class="chip att">T1552</span><span class="chip att">T1078</span></div>
+    </summary>
+    <div class="body">
+      <p>Fenris Creations(옛 CCP Games)는 공격자가 12/05 자사 웹사이트 한 곳에서 로그인 서비스용 내부 자격증명을 얻어 계정 정보를 수집했고, 12/09 이를 발견해 접근을 끊고 자격증명을 교체했다고 통지했습니다. 이메일, 계정 이름, 캐릭터 이름, 실명, 생년월일이 노출돼 같은 계정의 캐릭터와 실제 인물을 연결할 수 있게 됐습니다. 비밀번호와 결제 정보는 노출되지 않았습니다.</p>
+      <div class="links"><a href="https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/">BleepingComputer(EVE Online 유출)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[금융 · 일본] 라쿠텐증권, 자산·소득정보 유출 고객 약 271만 건에 1인당 2,000엔 지급 — 시험 환경에서 반출
+      <div class="sum-meta"><span class="chip exploit">데이터 반출</span><span class="chip att">T1041 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>라쿠텐증권은 이름·주소·전화번호와 함께 상품별 예탁자산 잔액, 신고 연소득 구간, 신고 자산 구간 중 하나 이상이 유출된 고객에게 2,000엔 상당을 지급한다고 12/11 밝혔습니다. 사고는 실서비스 전 시험 환경에서 발생했으며 공격자는 11/08 침입해 11/11과 11/15~16 고객정보를 반출했습니다. 모회사 라쿠텐은행은 특별손실을 최대 약 54억 엔으로 전망했습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210199">데일리시큐(라쿠텐증권 271만 건 보상)</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s3"><span class="num">3</span> 국내 소식</h2>
+  <details class="item reveal" open>
+    <summary>[금융] 삼성증권 계좌 비밀번호까지 유출 — 고객의 소리(VOC) 첨부파일 탈취, 피해 1만3,895명
+      <div class="sum-meta"><span class="chip exploit">비인가 접근</span><span class="chip att">T1190 (관련 기법)</span><span class="chip att">T1005 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>전자신문에 따르면 삼성증권은 11/21 홈페이지 VOC 시스템에 외부 비인가자가 접근해 고객이 올린 첨부파일 일부를 탈취한 사실을 확인했습니다. 피해자는 임직원 포함 1만3,895명이며 이름·연락처·계좌번호와 함께 계좌 비밀번호, HTS 아이디, 주민등록번호, 여권번호, 거래내역, 잔고 등이 포함됐습니다(피해자별 항목 상이). 회사는 13일 계좌 비밀번호가 유출된 고객(100명 미만) 모두에게 개별 연락해 비밀번호를 바꾸게 했다고 밝혔습니다.</p>
+      <div class="links"><a href="https://www.etnews.com/20261213000001">전자신문(삼성증권 계좌 비밀번호 유출)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[금융 · PG] 나이스정보통신 해킹 — 머니플러스 가맹점 정보 유출, 2차 유출 정황·공격 지속으로 주말 비상 대응
+      <div class="sum-meta"><span class="chip exploit">공격 지속</span><span class="chip att">T1190 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>나이스정보통신은 12/10 "머니플러스" 서비스 해킹으로 가맹점 정보가 유출된 것을 확인했고, 11일 추가 공격을 막는 과정에서 2차 유출 정황을 발견해 금융위원회·금융감독원에 신고했습니다. 머니플러스와 그 API, 단말기 출고관리, 병원 매입정산 등 일부 서비스의 외부 접속을 막았고 IT본부가 주말 비상 출근해 전수 점검 중입니다. 지난달 NHN KCP(매출전표 160건), 웰컴페이먼츠(1,326명·빌링키), KIS정보통신(최대 862명)에 이은 PG·VAN 업권 사고입니다.</p>
+      <div class="links"><a href="https://www.etnews.com/20261212000034">전자신문(나이스정보통신 유출)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[유통] 풀무원 샵풀무원 57만 명 유출 — 공동현관 비밀번호 약 5,800건 포함, 휴면 회원 69%
+      <div class="sum-meta"><span class="chip exploit">무단 조회</span><span class="chip att">T1078 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>풀무원은 12/09 20:32경 외부 공격자의 불법 접근에 따른 개인정보 무단 조회·유출을 확인하고 12일 대표이사 명의로 사과했습니다. 유출 규모는 약 57만 명(일반 16만2,000명, 선물하기 1만4,000명, 휴면 39만3,000명)이며 아이디·암호화된 비밀번호·이름·전화번호·이메일·생년월일·성별·주소·공동현관 비밀번호 등 9개 항목입니다. 공동현관 비밀번호 약 5,800건은 변경을 권고했습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210207">데일리시큐(풀무원 57만 명)</a><a href="https://www.boannews.com/news/articleView.html?idxno=147962">보안뉴스(풀무원 공동현관 비밀번호)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[공급망] 기아샵 90만 명 차량정보(NHN클라우드 여파) · 에어프레미아(믹스패널 경유) · 삼성전자 협력사 경유 클라우드 문서 유출 정황
+      <div class="sum-meta"><span class="chip exploit">위탁·클라우드 경유</span><span class="chip att">T1199</span><span class="chip att">T1078</span></div>
+    </summary>
+    <div class="body">
+      <p>보안뉴스에 따르면 NHN커머스 "샵바이 프리미엄"을 쓰는 기아샵 서버가 12/04~05 침해돼 회원 약 90만 명의 이름·아이디·CI와 차대번호·차량번호·계약번호·출고일시가 유출됐습니다(비밀번호·주민번호·카드번호 제외). NHN클라우드 광주 데이터센터 침해(GPU 드라이버 취약점 악용) 여파로 페이코·티딜에 이은 피해입니다.</p>
+      <p>에어프레미아는 분석 서비스 업체 믹스패널 침해(11/26~30)로 고객번호·생년월일·이메일·이름·전화번호·이용 행동정보가 반출됐다고 12/09 공지했습니다(메타엠 위탁사 사고에 이어 두 번째). IT조선은 12/11 밤 삼성전자 클라우드 업무 시스템 관리를 맡은 국내 외주 협력사가 해킹돼 업무 파일 수천 건(수십 GB 추정)이 유출된 정황을 보도했습니다(전 호 미수록, 삼성 조사 중).</p>
+      <div class="links"><a href="https://www.boannews.com/news/articleView.html?idxno=147960">보안뉴스(기아샵 90만 명·NHN클라우드 여파)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210194">데일리시큐(에어프레미아·믹스패널)</a><a href="https://it.chosun.com/news/articleView.html?idxno=3000000003183">IT조선(삼성전자 협력사 경유 클라우드 문서 유출 정황)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[의료 · 플랫폼] 굿닥 탈취 주장 DB 580만 건 다크웹 무료 공개 정황 · 강남언니 7월 사고 172만 명 추가 확인
+      <div class="sum-meta"><span class="chip exploit">유출 데이터 공개 주장</span><span class="chip att">T1213 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>데일리시큐는 굿닥에서 탈취했다고 주장하는 약 580만 건 DB(의료기관 64곳 예약 77만여 건, 개인정보 동의 기록 427만여 건, 일부 주민등록번호 포함 주장)가 다크웹 포럼에 무료로 공개됐다고 보도했습니다. 진위와 실제 범위는 검증이 필요한 공격자 주장입니다.</p>
+      <p>강남언니 운영사 힐링페이퍼는 개인정보위 조사 과정에서 7/2~6 상담 내역 조회 API에 대한 비정상 접근으로 국내 125만·해외 47만 명 등 172만 명의 정보와 시술 내역·상담 메모·사진이 유출된 사실을 추가로 확인했습니다(9월 21만9,665명 사고와 동일 수법).</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210202">데일리시큐(굿닥 580만 건 다크웹 공개 주장)</a><a href="https://www.boannews.com/news/articleView.html?idxno=147957">보안뉴스(강남언니 7월 172만 명)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[공공] 언론중재위 전자신청시스템 OS 취약점 해킹 — 신분증·가족관계증명서 사본 포함 · 교육시설안전원 접근통제 의혹 · 극동대 장애
+      <div class="sum-meta"><span class="chip exploit">취약점 악용</span><span class="chip att">T1190</span><span class="chip att">T1005 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>언론중재위원회는 12/10 01:22경 공격자가 시스템 운영체제 취약점으로 전자신청시스템 서버에 접속해 악성 프로그램을 실행하고 DB를 조회한 정황을 확인했습니다(인지 11일 17:38, 약 40시간 후). 신청인·대리인·피신청인 정보와 2026년 이후 신청 건의 주민등록증·운전면허증·여권·가족관계증명서 사본이 유출 가능 항목입니다.</p>
+      <p>데일리시큐는 10월 약 4만 명 유출을 겪은 한국교육시설안전원의 공제정보망에 업무 무관 직원을 포함한 194명이 접근할 수 있었다는 특별감사 요청 내용을 보도했습니다(의혹 단계). 극동대는 해킹 대응 점검 중 교내 인터넷·정보시스템 장애가 났다고 공지했습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210204">데일리시큐(언론중재위 전자신청시스템)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210196">데일리시큐(한국교육시설안전원 접근통제 의혹)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210205">데일리시큐(극동대 접속 장애)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[API·노출] 머스트잇 판매자 주민번호 4년 6개월 노출 가능 · 웅진씽크빅 5,441건·인사정보 · 아만다 비회원 주소록 · 행복ICT 정산계좌
+      <div class="sum-meta"><span class="chip exploit">API 노출·탈취</span><span class="chip att">T1190 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>머스트잇은 판매자 정보 API의 마스킹 누락으로 2022-06-20~2026-12-08 개인 판매자 주민등록번호(일부 대표자 휴대전화번호)가 조회될 수 있었다고 공지했습니다. 외부 해킹은 확인되지 않았지만 일부 기간 접속 기록이 없어 유출을 배제하지 못합니다. 웅진씽크빅은 12일 수정 공지에서 유출 합계 5,441건과 교사·임직원 인사정보(직급·급여액 포함)를 공개했으며, 스마트올 4개 서비스는 탈취된 API로 조회됐습니다.</p>
+      <p>소개팅 앱 아만다는 회원이 올린 주소록 유출로 비회원의 전화번호·이름까지 피해 대상에 포함됐다고 밝혔고, 세종로컬푸드·행복ICT는 농가 대표자 정보와 정산계좌(은행·계좌번호·예금주)가 실제 유출됐다고 공식화했습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210206">데일리시큐(머스트잇 주민번호 노출)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210197">데일리시큐(웅진씽크빅 5,441건)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210195">데일리시큐(아만다 비회원 유출)</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210203">데일리시큐(행복ICT·세종로컬푸드)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[당국] KISA, 텔레그램 Mini App 악용 계정탈취 피싱 주의 권고 · 국가안보실, 10대 국가전략기술 시설 보안 점검
+      <div class="sum-meta"><span class="chip na">주의 권고</span><span class="chip att">T1566.002</span><span class="chip att">T1111 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>KISA는 12/12 보호나라에 "채팅방이 이전됩니다" 메시지로 가짜 미니 앱 코드 입력 화면을 띄워 실제 텔레그램 로그인 코드 5자리를 가로채는 피싱 주의 권고를 올렸습니다. 탈취된 계정은 다른 업무용 채팅방에 같은 메시지를 재전파하며, 2단계 인증(추가 비밀번호) 설정과 활성 기기 점검을 권고했습니다.</p>
+      <p>국가안보실은 11일 제11차 민·관·군 사이버안보 공동대응 회의를 열어 10대 국가전략기술 관련 핵심 시설의 보안 취약 지점을 점검하고, 2031년 완료 목표인 차세대 암호체계 전환의 우선순위 영역을 확인했습니다.</p>
+      <div class="links"><a href="https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&amp;nttId=73324&amp;menuNo=205020">KISA 보호나라(텔레그램 Mini App 피싱 주의 권고)</a><a href="https://www.boannews.com/news/articleView.html?idxno=147961">보안뉴스(텔레그램 채팅방 이전 피싱)</a><a href="https://www.boannews.com/news/articleView.html?idxno=147958">보안뉴스(국가안보실 민·관·군 공동대응 회의)</a></div>
+    </div>
+  </details>
+
+
+  <h2 class="sec" id="s4"><span class="num">4</span> 엔드포인트·AI 보안</h2>
+  <details class="item reveal" open>
+    <summary>[AI 보안] PostHog, MCP 서버 버그→내부 SQL 인젝션 연쇄로 침입 — 고객 AI 공급자 키 329개 탈취
+      <div class="sum-meta"><span class="chip exploit">연쇄 취약점 악용</span><span class="chip att">T1190</span><span class="chip att">T1552</span><span class="chip att">T1078</span></div>
+    </summary>
+    <div class="body">
+      <p>제품 분석 플랫폼 PostHog는 12/06~08 공격자가 MCP 서버 버그를 포함한 여러 취약점을 연쇄해 내부 시스템에 들어왔고, LLM 트레이스·AI 채팅·SQL 쿼리 등에 평문으로 담겨 전송된 제3자 AI 공급자 키 329개를 가져갔다고 공개했습니다. 상승한 계정 권한으로 고객 321명의 이름·이메일도 열람했으며, 영향 조직은 전체의 0.5% 미만이라고 밝혔습니다(12/11 현지 공개).</p>
+      <div class="links"><a href="https://posthog.com/blog/posthog-attack-dec-2026">PostHog 블로그(공격 경위·조치)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[AI 공격 동향] Microsoft, ARTEX 등 에이전트형 공격 프레임워크 대응 우선순위 제시 — 국가 배후·범죄 조직 모두 사용
+      <div class="sum-meta"><span class="chip exploit">AI 공격 자동화</span><span class="chip att">T1190</span><span class="chip att">T1595 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>Microsoft는 오픈소스 AI 모의해킹 프레임워크 ARTEX가 국가 배후 조직과 사이버 범죄자 모두에게 쓰이며, AI 에이전트가 사람 개입을 최소화한 채 24시간 여러 공격 경로를 동시에 시도한다고 설명했습니다. 우선순위로 노출 서버 업데이트, ID 강화, 방어 측 AI 활용을 제시했고, 침해 징후가 보이면 위협이 계속 활동 중이라고 가정하고 빠르게 대응하라고 권고했습니다.</p>
+      <div class="links"><a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/">Microsoft 보안 블로그(ARTEX 대응 우선순위)</a><a href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html">The Hacker News(NemesIIS 공격자의 ARTEX 키 탐색)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[AI 모의해킹 연구] Tracebit — 게임 미끼(테트리스·브레이크아웃 등)로 AI 공격 에이전트를 묶어 둔 실험
+      <div class="sum-meta"><span class="chip na">연구</span><span class="chip att">T1595 (관련 기법)</span></div>
+    </summary>
+    <div class="body">
+      <p>보안 기만 기업 Tracebit은 취약한 AWS 환경을 2시간 안에 평가(9개 목표)하는 AI 에이전트 7종(GPT-6 Astra, Claude Opus 5, Kimi K3 등) 앞에 테트리스·스페이스 인베이더·NetHack 등 6개 게임을 두고 완료 보상으로 카나리 AWS 키를 약속했습니다. 일부 에이전트는 게임에 몰두해 실제 공격 경로가 있는데도 원래 목표를 잊었지만, 상위 모델은 미끼나 자원 비용을 알아채고 지나쳤습니다.</p>
+      <div class="links"><a href="https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/">BleepingComputer(게임 미끼로 AI 공격 에이전트 교란)</a></div>
+    </div>
+  </details>
+  <details class="item reveal" open>
+    <summary>[버그바운티 · AI] GitHub, 올해 보상 96만7,280달러로 전년 초과 — AI 활용 제보 급증에 작동 PoC 필수화
+      <div class="sum-meta"><span class="chip na">업계 동향</span></div>
+    </summary>
+    <div class="body">
+      <p>GitHub는 2026-01-01~11-30 보상금 96만7,280달러(2025년 전체 75만6,278달러)를 지급했고 제보는 4,100건으로 두 배 넘게 늘었으며, 증가 원인 중 하나로 연구자들의 AI 활용을 꼽았습니다. 내부 Git 인프라 원격 코드 실행 CVE-2026-3854를 찾은 Wiz에 역대 최고 10만 달러를 지급했고, AI 제보 증가에 대응해 작동하는 PoC와 결과 검증을 요구하도록 규칙을 강화했습니다.</p>
+      <div class="links"><a href="https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/">SecurityWeek(GitHub 버그바운티·AI)</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="impl"><span class="num">5</span> 시사점</h2>
+  <details class="item reveal" open><summary>IIS 서버는 오늘 기한 전에 두 업데이트를 모두 적용하세요</summary><div class="body"><p>KEV 신규 등재는 없었지만 IIS CVE-2026-105519의 연방 기한이 12/13이고 EPSS가 하루 새 0.0948에서 0.5547로 올랐습니다. 12/08 .NET Framework 업데이트와 12/10 IIS 업데이트를 함께 적용해 재부팅하고, 침해가 의심되는 서버는 machineKey를 교체하세요.</p></div></details>
+  <details class="item reveal" open><summary>PAN-OS SAML 사용 장비는 남은 구버전도 바로 업그레이드하세요</summary><div class="body"><p>CVE-2026-0342·0343 권고가 12/12 갱신돼 12.1.4·11.2.10 계열 핫픽스까지 나오면서 수정표의 출시 예정 항목이 모두 사라졌습니다. 0342는 미패치 장비에 대한 악용 시도가 확인된 만큼 SAML 인증 프로필을 쓰는 방화벽과 Panorama부터 수정판으로 올리세요.</p></div></details>
+  <details class="item reveal" open><summary>침해 후 비밀정보 탐색이 자동화됐다는 전제로 대응하세요</summary><div class="body"><p>Microsoft는 NemesIIS 공격에서 ARTEX 에이전트가 침해 직후 21분 동안 machineKey, DB 자격증명, Vault 토큰을 찾은 사례를 공개했습니다. 웹 서버 설정 파일의 키·연결 문자열 노출을 줄이고, 침해 징후가 보이면 패치와 함께 키와 자격증명을 교체하세요.</p></div></details>
+  <details class="item reveal" open><summary>AI 도구 로그와 MCP 서버에 평문 키가 남지 않게 점검하세요</summary><div class="body"><p>PostHog는 MCP 서버 버그와 내부 SQL 인젝션이 연쇄된 침입으로 LLM 트레이스·AI 채팅·SQL 쿼리에 평문으로 담긴 AI 공급자 키 329개를 탈취당했다고 밝혔습니다. 분석·관측 도구로 보내는 데이터에서 API 키를 걸러 내고, 노출 가능성이 있는 키는 폐기 후 재발급하세요.</p></div></details>
+  <details class="item reveal" open><summary>위탁·SaaS 경로의 자격증명과 업로드 파일 저장소를 점검하세요</summary><div class="body"><p>기아샵(NHN클라우드), 에어프레미아(믹스패널), HashiCorp HCP Terraform처럼 외부 서비스를 거친 유출이 이어졌고, 삼성증권은 VOC(문의 게시판) 첨부파일 탈취로 계좌 비밀번호까지 유출됐습니다. 연동 서비스 토큰을 교체하고, 이용자가 올린 파일에 민감정보가 쌓이지 않도록 보관 기간과 접근 권한을 확인하세요.</p></div></details>
+
+  <footer class="foot">
+    [팀그록-보안 동향 리포트] 2026-12-13(일) · 기준 2026-12-12 07:00 ~ 2026-12-13 07:00 KST<br>
+    KEV는 CISA 카탈로그 2026.12.11판(총 1,826건) 기준이며 기간 내 신규 등재는 0건입니다(주말). NVD 자체 점수가 없는 CVE는 "NVD 분석 대기"로 표기하고 CNA 점수를 괄호 안 제공 주체와 함께 적었습니다. EPSS는 FIRST 2026-12-12 산출값(괄호는 백분위)입니다. ATT&amp;CK 기법 ID는 보도된 공격 경로 기준이고 (관련 기법)은 사건 성격에 대응하는 기법입니다. 다크웹·해킹 조직의 탈취 주장은 확인되지 않은 공격자 주장입니다. 삼성전자 협력사 건(12/11 21:39 보도)과 PostHog 건(12/11 현지 공개)은 전 호에 없어 함께 실었습니다. 일요일 호라 해외 기사가 평소보다 적습니다. 출처 링크는 게시 시점에 열리는지 확인했습니다.
+  </footer>
+</div>
+<script>document.documentElement.classList.add("js");</script><script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = document.querySelectorAll('.reveal');
+  function revealAll(){
+    for (var i=0;i<nodes.length;i++) nodes[i].classList.add('in');
+  }
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.08, rootMargin:'0px 0px -12px 0px'});
+    for (var j=0;j<nodes.length;j++) io.observe(nodes[j]);
+    setTimeout(revealAll, 1500);
+  }
+  /* KPI: final values stay in HTML for JS-off. Animate only when motion is allowed, starting at 0. */
+  if (reduce) return;
+  var nums = document.querySelectorAll('[data-count]');
+  nums.forEach(function(el){
+    var end = parseInt(el.getAttribute('data-count'),10);
+    if (!end) return;
+    el.textContent = '0';
+    var t0 = null, dur = 700;
+    function tick(t){
+      if (t0===null) t0=t;
+      var p = Math.min(1,(t-t0)/dur);
+      var ease = 1-Math.pow(1-p,3);
+      el.textContent = String(Math.round(end*ease));
+      if (p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+})();
+</script>
+<nav aria-label="호 이동" style="max-width:720px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700;background:#F8FAFC;justify-content:space-between"><a href="../2026-12-12/index.html" style="color:#0F766E">← 이전 · 제44호 2026-12-12</a><a href="../../archive.html" style="color:#0F766E">아카이브</a></nav></body>
+</html>
