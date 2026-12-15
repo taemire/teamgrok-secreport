@@ -5,7 +5,14 @@
     <link>https://taemire.github.io/teamgrok-secreport/</link>
     <description>공개 출처 기반 매일 보안 브리핑</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 15 Dec 2026 06:58:09 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 06:58:18 +0900</lastBuildDate>
+    <item>
+      <title>[팀그록-보안 동향 리포트] 2026-12-16(수)</title>
+      <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-16/</link>
+      <guid>https://taemire.github.io/teamgrok-secreport/issues/2026-12-16/</guid>
+      <pubDate>Wed, 16 Dec 2026 07:00:00 +0900</pubDate>
+      <description>KEV 신규 2건(vCenter vmdir 인증 우회·ONLYOFFICE ViewState RCE, 기한 12/18) · Citrix SVM을 AI 에이전트 추정 공격자가 악용 · NemesIIS 자가 전파 웜·트렌드마이크로 침해 · 법무부 K-ETA·한미약품 유출 · 사이버 위기경보 &quot;주의&quot; 상향</description>
+    </item>
     <item>
       <title>[팀그록-보안 동향 리포트] 2026-12-15(화)</title>
       <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-15/</link>
