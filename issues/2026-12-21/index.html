@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-12-21(월)</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="긴급 알림 · Mitel KEV 8건 오늘(12/21) 마감 · LiteLLM AI 프록시 CVSS 9.9 키 탈취 · 국내외 대규모 유출 연쇄"><link rel="icon" type="image/svg+xml" href="../../favicon.svg"><link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-12-21/"><style>.js .reveal,.js .reveal.in{opacity:1!important;transform:none!important}</style>
+<style>
+:root{
+  --teal:#0F766E;--teal2:#14B8A6;--teal-ink:#115E59;--teal-soft:#F0FDFA;--teal-line:#99F6E4;
+  --ink:#1E293B;--muted:#475569;--faint:#475569;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;
+  --crit:#BE123C;--crit-bg:#FFF1F2;--warn:#B45309;--warn-bg:#FFFBEB;--ok:#0F766E;--ok-bg:#F0FDFA;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,118,110,.06);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{
+  font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.65;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  font-size:16px;
+}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:var(--teal);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline;color:var(--teal-ink)}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 16px 48px}
+.hero{
+  background:linear-gradient(160deg,#0F766E 0%,#0D9488 55%,#14B8A6 100%);
+  color:#fff;padding:28px 16px 32px;margin:0 -16px 20px;position:relative;overflow:hidden;
+}
+.hero svg.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:18px}
+.kicker{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;opacity:.9;margin-bottom:10px}
+.mark{width:22px;height:22px;flex:0 0 22px}
+h1{font-size:1.28rem;line-height:1.35;font-weight:800;letter-spacing:-.02em;word-break:keep-all}.nowrap{white-space:nowrap}
+.hero .meta{margin-top:10px;font-size:.78rem;line-height:1.55;opacity:.92;font-weight:500}
+.alert{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--crit-bg);border:1px solid #FECDD3;color:#9F1239;
+  border-radius:var(--radius);padding:12px 14px;margin:0 0 18px;box-shadow:var(--shadow);
+}
+.alert strong{display:block;font-size:.92rem}
+.alert p{font-size:.8rem;margin-top:2px;word-break:keep-all}
+.alert .dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--crit);margin-top:7px;box-shadow:0 0 0 4px rgba(190,18,60,.15)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(min-width:560px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 10px 11px;
+  text-align:center;box-shadow:var(--shadow);min-width:0;
+}
+.kpi .n{font-size:1.85rem;font-weight:800;letter-spacing:-.03em;color:var(--teal);line-height:1;font-variant-numeric:tabular-nums}
+.kpi .l{margin-top:5px;font-size:.68rem;color:var(--muted);font-weight:700;line-height:1.35;word-break:keep-all}
+.kpi.warn .n{color:var(--warn)}
+.kpi.crit .n{color:var(--crit)}
+.kpi.span2{grid-column:span 1}
+@media(max-width:559px){.kpi.span2{grid-column:span 2}}
+h2.sec{
+  display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;margin:28px 0 12px;
+  letter-spacing:-.02em;word-break:keep-all;
+}
+h2.sec .num{
+  flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:var(--teal);color:#fff;
+  font-size:.75rem;display:flex;align-items:center;justify-content:center;font-weight:800;
+}
+.chart-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:8px}
+@media(min-width:620px){.chart-grid{grid-template-columns:220px 1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 14px 12px;box-shadow:var(--shadow);min-width:0;
+}
+.card h3{font-size:.78rem;font-weight:800;color:var(--teal-ink);letter-spacing:.04em;margin-bottom:10px;text-transform:uppercase}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:grid;grid-template-columns:max-content minmax(0,1fr) 1.6em;align-items:center;gap:8px;font-size:.72rem}
+.bar-row .lab{color:var(--muted);font-weight:700;white-space:nowrap;overflow:visible;font-size:.68rem}
+.bar-row .track{height:8px;background:#E2E8F0;border-radius:99px;overflow:hidden;min-width:0}
+.bar-row .fill{display:block;height:8px;border-radius:99px;background:#0F766E;width:var(--w,0%);transform-origin:left center}
+.bar-row .v{font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.cvss-list{display:flex;flex-direction:column;gap:9px}
+.cvss-item{min-width:0}
+.cvss-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.75rem;margin-bottom:4px}
+.cvss-top .cve{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cvss-top .sc{font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.cvss-track{height:8px;background:#F1F5F9;border-radius:99px;overflow:hidden}
+.cvss-fill{display:block;height:8px;border-radius:99px;width:var(--w,0%);background:#BE123C;transform-origin:left center}
+.cvss-fill.v95{background:#C2410C}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.chip{display:inline-block;font-size:.62rem;font-weight:700;padding:2px 6px;border-radius:99px;background:#F1F5F9;color:var(--muted);letter-spacing:.01em;line-height:1.4}
+.chip.kev{background:#FFF1F2;color:var(--crit)}
+.chip.exploit{background:#FFF7ED;color:#C2410C}
+.chip.cvss{background:#F0FDFA;color:var(--teal-ink)}
+.chip.epss{background:#ECFEFF;color:#0E7490}
+.chip.att{background:#F1F5F9;color:#334155;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.6rem}
+.chip.due{background:#FFF1F2;color:var(--crit)}
+.chip.na{background:#F8FAFC;color:var(--faint)}
+.tops{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
+.top{
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);
+  border-radius:10px;padding:10px 12px;box-shadow:var(--shadow);min-width:0;
+}
+.top.urgent{border-left-color:var(--crit)}
+.top .t{font-size:.88rem;font-weight:800;word-break:keep-all;line-height:1.4}
+.top .s{font-size:.75rem;color:var(--muted);margin-top:3px;word-break:keep-all}
+.item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;
+  box-shadow:var(--shadow);min-width:0;overflow:hidden;
+}
+.item>summary{
+  list-style:none;cursor:pointer;padding:12px 36px 12px 14px;position:relative;
+  font-weight:700;font-size:.9rem;line-height:1.4;word-break:keep-all;
+}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary::after{
+  content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;margin-top:-5px;
+  border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);
+  transform:rotate(45deg);transition:transform .2s ease;
+}
+.item[open]>summary::after{transform:rotate(225deg);margin-top:-2px}
+.item .sum-meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.item .body{padding:0 14px 14px;font-size:.84rem;color:#334155;border-top:1px solid #F1F5F9;padding-top:10px;word-break:keep-all}
+.item .body p+p{margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:.78rem}
+.links a{background:var(--teal-soft);padding:3px 8px;border-radius:6px;font-weight:700}
+.note{font-size:.78rem;color:var(--muted);margin-top:6px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+nav.toc a{
+  font-size:.72rem;font-weight:700;background:#fff;border:1px solid var(--line);
+  padding:5px 9px;border-radius:99px;color:var(--teal-ink);box-shadow:0 1px 1px rgba(15,23,42,.04);
+}
+.foot{margin-top:28px;padding:16px 0 8px;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted);word-break:keep-all}
+/* motion */
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .bar-row .fill,.js .cvss-fill{animation:grow .9s ease both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(190,18,60,.15)}50%{box-shadow:0 0 0 7px rgba(190,18,60,.08)}}
+.alert .dot{animation:pulse 1.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.js .reveal,.js .reveal.in{opacity:1;transform:none;transition:none}
+  .bar-row .fill,.cvss-fill{animation:none;transform:none}
+  .alert .dot{animation:none}
+  .item>summary::after{transition:none}
+}
+</style>
+</head>
+<body><nav aria-label="사이트" style="max-width:720px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700;background:#F8FAFC"><a href="../../index.html" style="color:#0F766E">← 팀그록 보안 동향 홈</a><a href="../../archive.html" style="color:#0F766E">아카이브·검색</a></nav>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span>DAILY SECURITY BRIEFING</span>
+    </div>
+    <h1>[팀그록-보안 동향 리포트] <span class="nowrap">2026-12-21(월)</span></h1>
+    <div class="meta">기준: 2026-12-20 07:00 ~ 2026-12-21 07:00 KST · CISA KEV 2026.12.18판 기준(주말 신규 0건 · 오늘 12/21 마감 8건)</div>
+    <svg class="wave" viewBox="0 0 1440 24" preserveAspectRatio="none" aria-hidden="true"><path fill="#F8FAFC" d="M0,24 L0,10 C320,24 640,0 960,12 C1200,20 1340,8 1440,14 L1440,24 Z"/></svg>
+  </header>
+
+  <div class="alert reveal">
+    <span class="dot" aria-hidden="true"></span>
+    <div>
+      <strong>긴급 알림 · Mitel KEV 8건 오늘(12/21) 마감 · LiteLLM AI 프록시 CVSS 9.9 키 탈취 · 국내외 대규모 유출 연쇄</strong>
+      <p>CISA KEV 주말 신규는 0건이나 Mitel MiCollab·MiVoice 8건이 오늘(12/21), PAN-OS(CVE-2026-0342)가 12/24 패치 마감입니다. LiteLLM 프록시 5건(최고 9.9)과 NHN클라우드·웅진씽크빅·일본 노지마(1,848만건) 침해를 우선 점검하세요.</p>
+    </div>
+  </div>
+
+  <section class="kpis" aria-label="핵심 지표">
+    <div class="kpi reveal"><div class="n" data-count="0">0</div><div class="l">신규 KEV (24h)<br>오늘 마감 8건</div></div>
+    <div class="kpi crit reveal"><div class="n" data-count="4">4</div><div class="l">핵심 취약점·권고<br>최고 CVSS 9.9</div></div>
+    <div class="kpi warn reveal"><div class="n" data-count="5">5</div><div class="l">해외 침해·유출<br>일본 4건·ICS 1건</div></div>
+    <div class="kpi warn reveal"><div class="n" data-count="5">5</div><div class="l">국내 유출·사고<br>클라우드·플랫폼</div></div>
+    <div class="kpi span2 reveal"><div class="n" data-count="2">2</div><div class="l">엔드포인트·AI<br>자동 익스플로잇·MCP</div></div>
+  </section>
+
+  <div class="chart-grid">
+    <div class="card reveal">
+      <h3>항목 구성</h3>
+      <div class="bars">
+        <div class="bar-row"><span class="lbl">취약점·권고</span><div class="track"><span class="fill" style="--w:80%;width:80%"></span></div><span class="val">4</span></div>
+        <div class="bar-row"><span class="lbl">해외 침해</span><div class="track"><span class="fill warn" style="--w:100%;width:100%"></span></div><span class="val">5</span></div>
+        <div class="bar-row"><span class="lbl">국내 유출</span><div class="track"><span class="fill warn" style="--w:100%;width:100%"></span></div><span class="val">5</span></div>
+        <div class="bar-row"><span class="lbl">엔드포인트·AI</span><div class="track"><span class="fill" style="--w:40%;width:40%"></span></div><span class="val">2</span></div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <h3>주요 취약점 위험도 (CVSS)</h3>
+      <div class="cvss-list">
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-146868 Mitel MiCollab·MiVoice</span><span class="sc">9.9</span></div>
+          <div class="cvss-track"><span class="cvss-fill v90" style="--w:99%;width:99%"></span></div>
+          <div class="tags"><span class="chip crit">KEV 마감 12/21</span><span class="chip cvss">CNA 3.1 9.9 · NVD 분석 대기</span><span class="chip epss">EPSS 2.10% (82.7%)</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">GHSA-6g5v-v6mm-qqfv LiteLLM 프록시 키 탈취</span><span class="sc">9.9</span></div>
+          <div class="cvss-track"><span class="cvss-fill v90" style="--w:99%;width:99%"></span></div>
+          <div class="tags"><span class="chip crit">AI 게이트웨이</span><span class="chip cvss">GHSA CVSS 9.9 · CVE 미부여</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-146888 Mitel MiCollab 명령 주입</span><span class="sc">9.0</span></div>
+          <div class="cvss-track"><span class="cvss-fill v90" style="--w:90%;width:90%"></span></div>
+          <div class="tags"><span class="chip crit">KEV 마감 12/21</span><span class="chip cvss">CNA 3.1 9.0 · NVD Deferred</span><span class="chip epss">EPSS 3.07% (88.3%)</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-0342 PAN-OS 부적절한 서명 검증</span><span class="sc">8.3</span></div>
+          <div class="cvss-track"><span class="cvss-fill v80" style="--w:83%;width:83%"></span></div>
+          <div class="tags"><span class="chip warn">KEV 마감 12/24</span><span class="chip cvss">CNA 4.0 8.3 · NVD 분석 대기</span><span class="chip epss">EPSS 4.34% (91.7%)</span></div>
+        </div>
+        <div class="cvss-item">
+          <div class="cvss-top"><span class="cve">CVE-2026-144435 F5 AI Guardrails·Red Team</span><span class="sc">6.5</span></div>
+          <div class="cvss-track"><span class="cvss-fill v70" style="--w:65%;width:65%"></span></div>
+          <div class="tags"><span class="chip warn">KEV 마감 12/23</span><span class="chip cvss">CNA 3.1 6.5 · NVD 분석 대기</span><span class="chip epss">EPSS 5.10% (92.8%)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="목차"><a href="#s1">1 취약점</a><a href="#s2">2 침해사고</a><a href="#s3">3 국내</a><a href="#s4">4 엔드포인트·AI</a><a href="#impl">5 시사점</a></nav>
+
+  <h2 class="sec" id="s1"><span class="num">1</span>취약점 (KEV·긴급·벤더 권고)</h2>
+
+  <details class="item reveal" open>
+    <summary>CISA KEV 오늘(12/21) 패치 마감: Mitel MiCollab·MiVoice 실전 악용 8건 상세 공개
+      <div class="sum-meta"><span class="chip crit">KEV 마감 12/21</span><span class="chip cvss">CNA 9.9</span><span class="chip epss">EPSS 3.40%</span><span class="chip attck">T1190</span><span class="chip attck">T1059</span></div>
+    </summary>
+    <div class="body">
+      <p>지난 24시간(주말) CISA KEV 신규 등재는 0건(카탈로그 2026.12.18판, 총 1,861건)이나, 12월 18일 일괄 등재된 <strong>Mitel MiCollab·MiVoice 취약점 8건의 미 연방기관 패치 마감일이 오늘(12/21)</strong>입니다. SecurityWeek는 12월 20일 Mitel이 공개한 8건의 세부 내역을 보도했습니다. 핵심 항목은 임의 파일 업로드 <code>CVE-2026-146868</code>(CNA 3.1 9.9 · NVD 분석 대기 · EPSS 2.10%, 82.7%), AWV 컴포넌트 OS 명령 주입 <code>CVE-2026-146888</code>(CNA 3.1 9.0 · EPSS 3.07%, 88.3%)·<code>CVE-2026-155112</code>(CNA 3.1 8.8 · EPSS 3.21%, 88.9%)·<code>CVE-2026-146859</code>(CNA 3.1 7.2 · EPSS 3.40%, 89.5%), SQL 주입 <code>CVE-2026-146857</code>(CNA 3.1 7.2 · EPSS 1.65%), 하드코딩 자격증명 <code>CVE-2026-146879</code>(CNA 3.1 6.5 · EPSS 1.57%) 등입니다.</p>
+      <div class="links"><a href="https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/">SecurityWeek</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-146868">CVE-2026-146868</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146868">NVD</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-146888">CVE-2026-146888</a></div>
+    </div>
+  </details>
+
+  <details class="item reveal" open>
+    <summary>LiteLLM AI 프록시 취약점 5건 공개 — 최고 CVSS 9.9, AI 공급자 키·마스터 키 탈취 및 RCE
+      <div class="sum-meta"><span class="chip crit">긴급 패치</span><span class="chip cvss">GHSA 9.9·9.8</span><span class="chip attck">T1190</span><span class="chip attck">T1552</span><span class="chip attck">T1059</span></div>
+    </summary>
+    <div class="body">
+      <p>기업 애플리케이션과 OpenAI·Anthropic 등 100개 이상 LLM 공급자를 중계하는 오픈소스 AI 게이트웨이 <strong>LiteLLM 프록시</strong>에서 취약점 5건(CVE 미부여, GHSA 추적)이 공개됐습니다. OX Security는 12월 19일(국내 데일리시큐 12/20 보도) 단일 모델로 제한된 가상 키만으로도 마스터 키와 AI 공급자 API 키를 읽을 수 있는 <code>GHSA-6g5v-v6mm-qqfv</code>(CVSS 9.9), 구버전(1.108.21·1.111.1 미만)에서 인증 없이 악용 가능한 <code>GHSA-pr9m-xfj5-j534</code>(CVSS 9.8), 관리자 계정 생성 후 <code>custom_code</code> 가드레일 샌드박스를 탈출해 서버 명령을 실행하는 <code>GHSA-w3rf-r5cc-8jcg</code>(CVSS 8.8), 무인증 예산 소진 <code>GHSA-9wxp-g93x-vmcv</code>(CVSS 8.2), 공격자 제어 OAuth MCP 서버를 통한 내부·클라우드 메타데이터 SSRF <code>GHSA-p8hg-wgxh-3m7x</code>(CVSS 7.5)를 공개했습니다. 패치 버전은 <code>1.108.33</code>·<code>1.112.9</code>·<code>1.113.7</code>·<code>1.114.1</code>이며, 실전 악용 사례는 아직 보고되지 않았습니다.</p>
+      <div class="links"><a href="https://www.ox.security/blog/litellm-proxy-vulnerabilities-admin-takeover-key-theft/">OX Security</a><a href="https://www.dailysecu.com/news/articleView.html?idxno=210384">데일리시큐</a></div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>Palo Alto Networks PAN-OS KEV(CVE-2026-0342) 패치 마감 임박(12/24)
+      <div class="sum-meta"><span class="chip warn">PANW 권고 · KEV</span><span class="chip cvss">CNA 4.0 8.3</span><span class="chip epss">EPSS 4.34%</span><span class="chip attck">T1190</span><span class="chip attck">T1553</span></div>
+    </summary>
+    <div class="body">
+      <p>Palo Alto Networks <strong>PAN-OS 부적절한 서명 검증 취약점(<code>CVE-2026-0342</code>)</strong>의 CISA KEV 패치 마감일이 12월 24일로 다가왔습니다. CNA CVSS 4.0 점수는 8.3(HIGH, NVD 분석 대기), FIRST EPSS는 4.34%(백분위 91.7%)입니다. 외부 경계 NGFW 운영 환경은 12월 24일 이전 보안 업데이트 적용 여부를 최종 점검해야 합니다.</p>
+      <div class="links"><a href="https://security.paloaltonetworks.com/CVE-2026-0342">PANW Advisory</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-0342">CVE.org</a></div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>F5 AI Guardrails and Red Team KEV(CVE-2026-144435) 12/23 마감 — AI 보안 도구 자체 악용 주의
+      <div class="sum-meta"><span class="chip warn">KEV 마감 12/23</span><span class="chip cvss">CNA 3.1 6.5</span><span class="chip epss">EPSS 5.10%</span><span class="chip attck">T1190</span></div>
+    </summary>
+    <div class="body">
+      <p><strong>F5 AI Guardrails and Red Team 취약점(<code>CVE-2026-144435</code>)</strong>의 CISA KEV 마감일이 12월 23일입니다(CNA 3.1 6.5 · NVD 분석 대기 · EPSS 5.10%, 백분위 92.8%). 같은 날 마감인 Meta WhatsApp(<code>CVE-2026-23871</code>, CNA 3.1 3.5 · EPSS 2.66%)과 함께 AI 보안·협업 도구 운영 환경의 패치 적용 여부를 확인해야 합니다.</p>
+      <div class="links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-144435">CVE-2026-144435</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s2"><span class="num">2</span>침해사고·랜섬웨어·데이터 유출</h2>
+
+  <details class="item reveal" open>
+    <summary>일본 가전유통 대기업 노지마(Nojima) 해킹 — 고객정보 최대 1,848만건·직원 398명 유출
+      <div class="sum-meta"><span class="chip crit">대규모 유출</span><span class="chip attck">T1078</span><span class="chip attck">T1530</span></div>
+    </summary>
+    <div class="body">
+      <p>일본 대형 가전유통 기업 <strong>노지마(Nojima)</strong>의 내부 데이터 분석 시스템에 외부 비인가 접근이 발생해 모바일 회원 정보 최대 1,848만건(이메일·생년월일·성별·우편번호 및 일부 주소·포인트카드 번호)과 직원 398명의 암호화된 비밀번호 등이 유출됐습니다. 12월 16일 탐지·차단 후 18일 공식 공지됐으며, 이름·전화번호·신용카드 정보는 포함되지 않았습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210380">데일리시큐</a></div>
+    </div>
+  </details>
+
+  <details class="item reveal" open>
+    <summary>일본 돈키호테 그룹 전자결제 ‘마지카(majica)’ 해킹 — 74만8,515건·여권·카드·계좌번호 유출
+      <div class="sum-meta"><span class="chip crit">금융·결제 유출</span><span class="chip attck">T1190</span><span class="chip attck">T1005</span></div>
+    </summary>
+    <div class="body">
+      <p>돈키호테 운영사 팬퍼시픽 인터내셔널 홀딩스(PPIH)의 전자화폐 서비스 <strong>마지카(majica)</strong> 서버가 해킹당해 고객 상담 기록 74만8,515건과 회원·거래업체 645개사 정보가 유출됐습니다. 유출 항목에 이름·연락처 외에 여권번호, 신용카드 번호, 은행 계좌번호 등 고위험 금융·신원 정보가 포함됐습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210379">데일리시큐</a></div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>일본 온라인 서점 ‘e-hon’(도한) 해킹 — 회원 약 300만명 개인정보 유출 가능성
+      <div class="sum-meta"><span class="chip warn">대규모 유출</span><span class="chip attck">T1190</span><span class="chip attck">T1005</span></div>
+    </summary>
+    <div class="body">
+      <p>일본 출판 유통사 도한(TOHAN)이 운영하는 온라인 서점 <strong>e-hon</strong>에서 12월 14일 외부 무단 접근으로 회원정보 추출 흔적이 확인됐습니다. 잠재적 피해 대상은 약 300만명이며 이름·주소·전화번호·생년월일·이메일·로그인 비밀번호 등이 포함될 가능성이 있습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210382">데일리시큐</a></div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>일본 도쿄전력(TEPCO) 위탁 법률사무소 해킹 — 핵물질 방호 조사 대상자 정보 유출
+      <div class="sum-meta"><span class="chip warn">공급망·기반시설</span><span class="chip attck">T1199</span><span class="chip attck">T1005</span></div>
+    </summary>
+    <div class="body">
+      <p><strong>도쿄전력홀딩스(TEPCO)</strong>가 업무를 위탁한 나가시마·오노·츠네마츠 법률사무소 시스템이 외부 공격을 받아, 2021년 ‘핵물질 방호에 관한 독립검증위원회’ 설문조사 대상자인 현·퇴직 직원의 이름과 이메일이 유출됐습니다. 국가 핵심 기반시설 관련 외부 전문 수탁기관을 통한 공급망 유출 사례입니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210381">데일리시큐</a></div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>러시아 연계 에너지 ICS 공격 지원 해커, 미국 법원서 징역 100개월 선고
+      <div class="sum-meta"><span class="chip">ICS·사법 조치</span><span class="chip attck">T0886</span><span class="chip attck">T1190</span></div>
+    </summary>
+    <div class="body">
+      <p>미국 법원이 러시아 정부 배후 해킹 조직 <strong>Sector16</strong>과 연계해 2025년 2~10월 미국·유럽 석유·가스 인프라 제어망(ICS) 침해를 지원한 러시아 국적 해커 아르템 블라디미로비치 레벤스키(온라인명 Digit·Digits)에게 징역 100개월을 선고했습니다.</p>
+      <div class="links"><a href="https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/">BleepingComputer</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s3"><span class="num">3</span>국내 소식</h2>
+
+  <details class="item reveal" open>
+    <summary>NHN클라우드, 해킹 사고 공지 13일 만에 정정 — GPU 취약점 내용 삭제·고객사 개인정보 유출 확인
+      <div class="sum-meta"><span class="chip crit">클라우드 침해</span><span class="chip attck">T1078</span><span class="chip attck">T1059</span></div>
+    </summary>
+    <div class="body">
+      <p><strong>NHN클라우드</strong>가 12월 6일 게시한 침해사고 공지를 12월 19일 오후 6시 40분 정정했습니다. 기존에 원인으로 지목했던 엔비디아 GPU 드라이버 취약점·광주 리전 컨테이너 침해 설명을 삭제하고, 외부 비인가 접근으로 <strong>인증정보가 노출</strong>됐으며 일부 시스템에 <strong>악성 스크립트가 업로드·실행</strong>됐고 일부 고객사 개인정보가 실제 유출됐다고 수정했습니다. 최초 침입 시도는 11월 29일 오전 5시 25분경이며, 정확한 침입 경로와 피해 규모는 관계기관과 조사 중입니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210377">데일리시큐</a></div>
+    </div>
+  </details>
+
+  <details class="item reveal" open>
+    <summary>웅진씽크빅 해킹 피해 재확대 — 10개 시스템서 암호화 주민등록번호·계좌·CI/DI 유출
+      <div class="sum-meta"><span class="chip crit">피해 확대</span><span class="chip attck">T1078</span><span class="chip attck">T1005</span></div>
+    </summary>
+    <div class="body">
+      <p><strong>웅진씽크빅</strong>이 12월 19일 오후 6시 9분 추가 공지를 통해 10개 서비스·시스템에서 개인정보 추가 유출을 확인했다고 밝혔습니다. 고객·자녀 학습정보와 임직원·교사 인사정보에 더해 <strong>암호화된 주민등록번호, 계좌정보, 연계정보(CI), 중복가입확인정보(DI)</strong>와 출판 작가·창작자 정보까지 유출 범위가 확대됐습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210374">데일리시큐</a></div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>한국경제신문 영문 플랫폼 ‘KED Global’ 해킹 — 회원·구독자 약 4만8,992건 유출
+      <div class="sum-meta"><span class="chip warn">클라우드 서버 침해</span><span class="chip attck">T1190</span><span class="chip attck">T1505</span></div>
+    </summary>
+    <div class="body">
+      <p>한국경제신문 영문 뉴스 플랫폼 <strong>KED Global</strong>이 12월 7일 오전 4시경부터 클라우드 서버 공격 및 악성 프로그램 설치로 회원 4,699명과 뉴스레터 구독자 4만4,293명(단순 합산 4만8,992건)의 개인정보가 유출됐다고 12월 18일 공지했습니다. 유출 항목에 회원 소속·직책·자산군 등이 포함됐습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210373">데일리시큐</a></div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>팬박스(Fanbox) 해킹 — 기존 회원 전원 유출 대상·관리자 평문 비밀번호까지 노출
+      <div class="sum-meta"><span class="chip crit">평문 비밀번호</span><span class="chip attck">T1190</span><span class="chip attck">T1552.001</span></div>
+    </summary>
+    <div class="body">
+      <p>크리에이터·팬 거래 플랫폼 <strong>팬박스</strong>가 모바일 상품 검색 기능 취약점을 악용한 공격으로 관리자 계정을 도용당해, 12월 3일 이전 가입 회원 전원과 일부 비회원 배송 수령인 개인정보가 유출됐다고 공지했습니다. 특히 <strong>관리자 계정의 암호화되지 않은 평문 비밀번호</strong>가 노출된 것으로 확인됐습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210378">데일리시큐</a></div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>님블바이츠 ‘슈퍼비’ 게임 서버 해킹 — 암호화폐 지갑 주소·채팅·결제정보 유출
+      <div class="sum-meta"><span class="chip warn">게임 서버 침해</span><span class="chip attck">T1190</span><span class="chip attck">T1005</span></div>
+    </summary>
+    <div class="body">
+      <p>국내 게임사 <strong>님블바이츠(Nimblebites)</strong>의 ‘슈퍼비(Super-B)’ 게임 서버가 12월 12~16일 외부 공격을 받아 암호화폐 지갑 주소·채팅·결제정보 등 개인정보가 유출됐습니다. 회사는 12월 18일 안내 대상을 12월 16일까지 계정을 생성한 모든 이용자로 확대했습니다.</p>
+      <div class="links"><a href="https://www.dailysecu.com/news/articleView.html?idxno=210376">데일리시큐</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s4"><span class="num">4</span>엔드포인트·AI 보안</h2>
+
+  <details class="item reveal" open>
+    <summary>UC Berkeley RDI ‘CyberBinGym: PHP2Shell’ — AI 에이전트, 패치 비교만으로 원격 익스플로잇 100% 자동 생성
+      <div class="sum-meta"><span class="chip crit">AI 공격 자동화</span><span class="chip">패치→익스플로잇 1시간 40분</span></div>
+    </summary>
+    <div class="body">
+      <p>UC Berkeley RDI(CyberBinGym 팀, ICLR 2027 채택 논문)가 2026년 10월 공개된 치명적 PHP 취약점(PHP2Shell)의 취약·패치 바이너리만 AI 에이전트에 제공해 원격 익스플로잇 자동 생성 속도를 측정했습니다. <strong>GPT-6.2 Astra(최고 추론)는 19개 시나리오 전 회차에서 100% 성공</strong>(스트립된 바이너리·ASLR 활성·오류 숨김 환경 포함, 힌트 0개)했고, <strong>GPT-5.6 Sol은 최단 1시간 40분·API 비용 50달러</strong>로 작동하는 원격 익스플로잇을 완성했습니다. 반면 공개 스캔 기준 패치 배포 5일 뒤에도 인터넷 노출 PHP 호스트의 <strong>93.6%가 미패치</strong> 상태였습니다.</p>
+      <div class="links"><a href="https://rdi.berkeley.edu/blog/cyberbingym-php2shell">UC Berkeley RDI</a></div>
+    </div>
+  </details>
+
+  <details class="item reveal" open>
+    <summary>CrowdStrike, Falcon Guardian·CrowdStrike MCP로 AI 에이전트 위협 조사 워크플로 공개
+      <div class="sum-meta"><span class="chip">CrowdStrike · AI 보안</span><span class="chip">MCP 연동</span></div>
+    </summary>
+    <div class="body">
+      <p><strong>CrowdStrike</strong>가 12월 18일 자사 블로그를 통해 <strong>Falcon Guardian과 CrowdStrike MCP(Model Context Protocol)</strong>를 연동해 보안 실무자가 AI 어시스턴트로 AI 에이전트 활동 탐색, 보안 경보 조사, 의심 행위 추적을 수행하는 워크플로를 공개했습니다. 기업 내 AI 에이전트 확산에 맞춰 엔드포인트·에이전트 가시성을 MCP 기반으로 통합하는 흐름을 보여줍니다.</p>
+      <div class="links"><a href="https://www.crowdstrike.com/en-us/blog/investigate-ai-threats-falcon-guardian-crowdstrike-mcp/">CrowdStrike Blog</a></div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="impl"><span class="num">5</span> 시사점</h2>
+  <details class="item reveal" open><summary>오늘(12/21)과 이번 주 KEV 마감 자산을 즉시 점검·패치하세요</summary><div class="body"><p>Mitel MiCollab·MiVoice 실전 악용 취약점 8건(CVE-2026-146868·146888 등)이 오늘(12/21) 마감이며, F5 AI Guardrails and Red Team(CVE-2026-144435)은 12월 23일, Palo Alto Networks PAN-OS(CVE-2026-0342)는 12월 24일이 마감입니다. 해당 장비를 운영하는 조직은 패치 적용 상태와 외부 노출 여부를 즉시 확인하세요.</p></div></details>
+  <details class="item reveal" open><summary>LiteLLM 등 AI 게이트웨이·프록시 패치와 API 키 회전을 진행하세요</summary><div class="body"><p>LiteLLM 프록시에서 공개된 5건(GHSA-6g5v-v6mm-qqfv CVSS 9.9, GHSA-pr9m-xfj5-j534 CVSS 9.8 등)은 제한된 가상 키나 무인증 요청으로 마스터 키·AI 공급자 키 탈취 및 명령 실행으로 이어질 수 있습니다. 1.108.33·1.112.9·1.113.7·1.114.1 이상으로 업데이트하고, 외부 노출 이력이 있다면 비인가 관리자 계정 생성 여부와 마스터·공급자 키 교체 및 청구 내역을 점검하세요.</p></div></details>
+  <details class="item reveal" open><summary>클라우드 인증정보·관리자 평문 비밀번호·위탁기관 접근 통제를 전수 점검하세요</summary><div class="body"><p>NHN클라우드(인증정보 노출·악성 스크립트 실행), 웅진씽크빅(10개 시스템 피해 확대), 팬박스(관리자 평문 비밀번호 노출)와 일본 노지마(최대 1,848만건)·돈키호테 마지카(74만8,515건)·도쿄전력 위탁 법률사무소 침해가 잇따랐습니다. 클라우드 자격증명 회전, 평문 비밀번호 제거, 외부 위탁기관 및 내부 분석 시스템 접근 통제를 강화하세요.</p></div></details>
+  <details class="item reveal" open><summary>패치 배포 직후의 N-day 대응 속도를 시간 단위로 단축하고 AI 에이전트 가시성을 확보하세요</summary><div class="body"><p>UC Berkeley RDI(CyberBinGym)는 AI 에이전트가 패치 전후 바이너리 비교만으로 최단 1시간 40분·50달러 비용에 PHP2Shell 원격 익스플로잇을 자동 생성함을 실증했습니다. CrowdStrike가 Falcon Guardian과 CrowdStrike MCP 연동을 공개한 것처럼, 긴급 패치 적용 주기를 앞당기고 AI 에이전트 활동에 대한 모니터링 체계를 갖추세요.</p></div></details>
+
+  <footer class="foot">
+    [팀그록-보안 동향 리포트] 2026-12-21(월) · 기준 2026-12-20 07:00 ~ 2026-12-21 07:00 KST<br>
+    KEV는 CISA 카탈로그 2026.12.18판(총 1,861건, 12/21 06:45 KST 확인) 기준이며 지난 24시간(주말) 신규 등재는 0건입니다. NVD 자체 점수가 없는 CVE는 "NVD 분석 대기" 또는 "NVD Deferred"로 표기하고 CNA 점수를 제공 주체와 함께 적었습니다. EPSS는 FIRST API 조회값(괄호는 백분위)입니다. 지난 24시간 신규 국내 개인정보·전자금융 법령 개정 및 고시는 없어 3-1 항목을 생략했습니다. 모든 출처 링크는 발송 전 실제 기사·권고문·CVE 상세 페이지 열람을 확인했습니다.
+  </footer>
+</div>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = document.querySelectorAll('.reveal');
+  function revealAll(){
+    for (var i=0;i<nodes.length;i++) nodes[i].classList.add('in');
+  }
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.08, rootMargin:'0px 0px -12px 0px'});
+    for (var j=0;j<nodes.length;j++) io.observe(nodes[j]);
+    setTimeout(revealAll, 1500);
+  }
+  if (reduce) return;
+  var nums = document.querySelectorAll('[data-count]');
+  nums.forEach(function(el){
+    var end = parseInt(el.getAttribute('data-count'),10);
+    if (!end) return;
+    el.textContent = '0';
+    var t0 = null, dur = 700;
+    function tick(t){
+      if (t0===null) t0=t;
+      var p = Math.min(1,(t-t0)/dur);
+      var ease = 1-Math.pow(1-p,3);
+      el.textContent = String(Math.round(end*ease));
+      if (p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+})();
+</script>
+<nav aria-label="호 이동" style="max-width:720px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700;background:#F8FAFC;justify-content:space-between"><a href="../2026-12-20/index.html" style="color:#0F766E">← 이전 · 제51호 2026-12-20</a><a href="../../archive.html" style="color:#0F766E">아카이브</a></nav></body>
+</html>
