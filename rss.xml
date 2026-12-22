@@ -5,7 +5,14 @@
     <link>https://taemire.github.io/teamgrok-secreport/</link>
     <description>공개 출처 기반 매일 보안 브리핑</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 22 Dec 2026 06:46:58 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 06:54:23 +0900</lastBuildDate>
+    <item>
+      <title>[팀그록-보안 동향 리포트] 2026-12-23(수)</title>
+      <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-23/</link>
+      <guid>https://taemire.github.io/teamgrok-secreport/issues/2026-12-23/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 +0900</pubDate>
+      <description>긴급 알림 · CISA KEV 신규 2건(ServiceNow CVSS 10.0 · Apple iOS 제로데이, 12/25 마감) · 국내 연쇄 유출</description>
+    </item>
     <item>
       <title>[팀그록-보안 동향 리포트] 2026-12-22(화)</title>
       <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-22/</link>
