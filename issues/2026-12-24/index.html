@@ -4,7 +4,7 @@
 <script>document.documentElement.classList.add("js");</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>[팀그록-보안 동향 리포트] 2026-12-24(목)</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="긴급 알림 · CISA KEV 신규 4건(12/26 마감) · PAN-OS CRITICAL 권고 2건 갱신 · 한국신용카드결제 해킹"><link rel="icon" type="image/svg+xml" href="../../favicon.svg"><link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-12-24/"><style>.js .reveal,.js .reveal.in{opacity:1!important;transform:none!important}</style>
+<title>[팀그록-보안 동향 리포트] 2026-12-24(목)</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="긴급 알림 · CISA KEV 신규 4건(12/26 마감) · PAN-OS CRITICAL 권고 2건 갱신 · 은행연합회·한국신용카드결제 해킹"><link rel="icon" type="image/svg+xml" href="../../favicon.svg"><link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-12-24/"><style>.js .reveal,.js .reveal.in{opacity:1!important;transform:none!important}</style>
 <style>
 :root{
   --teal:#0F766E;--teal2:#14B8A6;--teal-ink:#115E59;--teal-soft:#F0FDFA;--teal-line:#99F6E4;
@@ -148,15 +148,15 @@ nav.toc a{
       <span>DAILY SECURITY BRIEFING</span>
     </div>
     <h1>[팀그록-보안 동향 리포트] 2026-12-24(목)</h1>
-    <div class="meta">기준 기간: 2026-12-23 07:00 ~ 2026-12-24 07:00 KST · CISA KEV 2026.12.23판(총 1,867건, 신규 4건) · NVD·CVE.org·FIRST EPSS·ATT&amp;CK 검증</div>
+    <div class="meta">기준 기간: 2026-12-23 07:00 ~ 2026-12-24 07:00 KST · CISA KEV 2026.12.23판(총 1,867건, 신규 4건) · NVD·CVE.org·FIRST EPSS·ATT&amp;CK 검증<br>12/24 오후 보완: 국내 유출 3건 추가(은행연합회·현대카드 후속·한국전력)</div>
     <svg class="wave" viewBox="0 0 1440 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0,12 C360,26 1080,-2 1440,12 L1440,24 L0,24 Z" fill="#F8FAFC"/></svg>
   </header>
 
   <div class="alert reveal">
     <span class="dot" aria-hidden="true"></span>
     <div>
-      <strong>긴급 알림 · CISA KEV 신규 4건(12/26 마감) · PAN-OS CRITICAL 권고 2건 갱신 · 한국신용카드결제 해킹</strong>
-      <p>Movable Type(CVE-2026-125615 등 2건)과 Quantum CatDV(CVE-2026-156441 등 2건)가 BOD 26-04 3일 마감으로 KEV에 동시 등재됐습니다. Palo Alto Networks는 Brotli·PHP 치명적 취약점(EPSS 100%)의 PAN-OS 패치 상태를 갱신했고, 국내에서는 한국신용카드결제 해킹으로 카드번호·의료기관 환자정보 유출이 확인됐습니다.</p>
+      <strong>긴급 알림 · CISA KEV 신규 4건(12/26 마감) · PAN-OS CRITICAL 권고 2건 갱신 · 은행연합회·한국신용카드결제 해킹</strong>
+      <p>Movable Type(CVE-2026-125615 등 2건)과 Quantum CatDV(CVE-2026-156441 등 2건)가 BOD 26-04 3일 마감으로 KEV에 동시 등재됐습니다. Palo Alto Networks는 Brotli·PHP 치명적 취약점(EPSS 100%)의 PAN-OS 패치 상태를 갱신했고, 국내에서는 한국신용카드결제 해킹으로 카드번호·의료기관 환자정보 유출이 확인됐습니다. 은행연합회에서는 대출모집인 5만9천여 명의 주민등록번호 등이 유출됐습니다.</p>
     </div>
   </div>
 
@@ -164,7 +164,7 @@ nav.toc a{
     <div class="kpi crit reveal"><div class="n" data-count="4">4</div><div class="l">신규 KEV (24h)<br>12/26 긴급 마감</div></div>
     <div class="kpi crit reveal"><div class="n" data-count="7">7</div><div class="l">핵심 취약점·권고<br>PAN-OS 2 · 제로데이</div></div>
     <div class="kpi warn reveal"><div class="n" data-count="6">6</div><div class="l">해외 침해·유출<br>Casio·DigiCert·방산</div></div>
-    <div class="kpi warn reveal"><div class="n" data-count="3">3</div><div class="l">국내 유출·규제<br>KOCES·효성FMS·공시</div></div>
+    <div class="kpi warn reveal"><div class="n" data-count="6">6</div><div class="l">국내 유출·규제<br>은행연합회·현대카드·한전</div></div>
     <div class="kpi span2 reveal"><div class="n" data-count="3">3</div><div class="l">엔드포인트·AI<br>OSS 2.1만건·악성스킬</div></div>
   </section>
 
@@ -174,7 +174,7 @@ nav.toc a{
       <div class="bars">
         <div class="bar-row"><span class="lab">취약점·권고</span><div class="track"><span class="fill crit" style="--w:100%;width:100%"></span></div><span class="v">7</span></div>
         <div class="bar-row"><span class="lab">해외 침해</span><div class="track"><span class="fill warn" style="--w:86%;width:86%"></span></div><span class="v">6</span></div>
-        <div class="bar-row"><span class="lab">국내·규제</span><div class="track"><span class="fill warn" style="--w:43%;width:43%"></span></div><span class="v">3</span></div>
+        <div class="bar-row"><span class="lab">국내·규제</span><div class="track"><span class="fill warn" style="--w:86%;width:86%"></span></div><span class="v">6</span></div>
         <div class="bar-row"><span class="lab">엔드포인트·AI</span><div class="track"><span class="fill" style="--w:43%;width:43%"></span></div><span class="v">3</span></div>
       </div>
     </div>
@@ -208,7 +208,7 @@ nav.toc a{
   <nav class="toc" aria-label="목차">
     <a href="#s1">1. 취약점 (KEV 4 · PANW 2)</a>
     <a href="#s2">2. 침해사고·유출 (6)</a>
-    <a href="#s3">3. 국내·규제 (3)</a>
+    <a href="#s3">3. 국내·규제 (6)</a>
     <a href="#s4">4. 엔드포인트·AI (3)</a>
     
   <a href="#impl">5 시사점</a></nav>
@@ -474,6 +474,61 @@ nav.toc a{
 
   <details class="item reveal" open>
     <summary>
+      <div class="title">[국내 유출] 은행연합회 해킹…대출모집인 5만9천여 명 주민등록번호 등 유출</div>
+      <div class="tags">
+        <span class="chip crit">금융</span>
+        <span class="chip warn">주민등록번호</span>
+        <span class="chip">12/24 11:11 보도 · 발행 후 추가</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>은행연합회가 대출모집인 조회 시스템이 외부 침해를 당해 대출모집인 5만9천여 명의 개인정보가 유출됐다고 12월 24일 밝혔습니다. 22일 오전 보안관제 시스템에서 이상 징후를 인지했고, 공격에 쓰인 IP를 차단한 뒤 관계기관에 신고하고 당사자에게 개별 통지했습니다.</p>
+      <p>유출 항목은 성명, <strong>주민등록번호</strong>, 휴대전화번호, 대출모집인 등록번호, 계약 금융회사 등이며, 일부는 등록심사 증빙서류에 적힌 내용도 포함됐습니다. 은행연합회는 현재까지 2차 피해는 확인되지 않았다고 밝혔습니다.</p>
+      <div class="links">
+        <a href="https://www.yna.co.kr/view/AKR20261224070500002" target="_blank" rel="noopener">연합뉴스</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">[국내 후속] 현대카드 가맹점주 정보 유출…KBS "암호화된 계좌번호도 해독"</div>
+      <div class="tags">
+        <span class="chip crit">금융</span>
+        <span class="chip warn">암호 해독 보도</span>
+        <span class="chip">누락 보완</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p><strong>KBS 보도(12/23)</strong>: 유출 정보는 가맹점주 이름·휴대전화번호·계좌번호 등 약 154만 건이며, 해커가 암호화된 계좌번호를 이미 해독했다고 전했습니다. 가맹점 조회 페이지에서 브라우저 개발자 도구(F12)를 열고 상호를 검색하면 점주 정보가 드러났고, 한국전력을 해킹한 해커와 같은 인물이라고 보도했습니다.</p>
+      <p><strong>회사 설명</strong>: 현대카드는 앞서 유출 규모를 가맹점주 약 80만 명으로 밝혔고, 계좌번호 등은 암호화돼 피해 우려가 없다고 설명했습니다. KBS 취재 이후 암호가 풀린 사실을 파악해 경위를 조사 중이라고 밝혔습니다. 정태영 부회장은 22일 공식 사과하고, 꼭 필요한 경로만 허용하는 방식으로 보안 체계를 바꾸겠다고 했습니다.</p>
+      <div class="links">
+        <a href="https://n.news.naver.com/article/056/0012319238" target="_blank" rel="noopener">KBS</a>
+        <a href="https://biz.heraldcorp.com/article/10977208" target="_blank" rel="noopener">헤럴드경제</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">[국내 후속] 한국전력, 지난달 해킹으로 비공개 군사자료 6건 유출 인정</div>
+      <div class="tags">
+        <span class="chip crit">공공·국방</span>
+        <span class="chip warn">전자조달시스템</span>
+        <span class="chip">누락 보완</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>한국전력이 지난달 해킹으로 파일명에 군 관련 단어가 든 자료 466건이 유출됐고, 이 가운데 6건이 비공개 군사자료라고 12월 23일 밝혔습니다. 공군과 함께 추진하는 전력 사업의 수전설비 배치도 5건과 전기설비 설계도면 1건입니다. 나머지 460건은 입찰 공고문 등 일반 입찰 자료라고 설명했습니다.</p>
+      <p>한국전력은 지난달 고객서비스플랫폼(한전ON)과 전자조달시스템(SRM)이 공격받아 약 152만 명의 개인정보가 유출됐다고 발표한 바 있습니다. 이번에 입찰 업무의 보안성 검토가 미흡했다고 사과하고, 해외 IP 접속 차단과 AI 기반 이상행위 탐지를 도입했다고 밝혔습니다.</p>
+      <div class="links">
+        <a href="https://www.alphabiz.co.kr/news/articleView.html?idxno=205380" target="_blank" rel="noopener">알파경제</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal" open>
+    <summary>
       <div class="title">[국내 유출] 한국신용카드결제(KOCES) 해킹…신용카드번호 복호화 함수 실행·의료기관 환자정보 유출</div>
       <div class="tags">
         <span class="chip crit">지급결제·의료</span>
@@ -584,9 +639,10 @@ nav.toc a{
   <details class="item reveal" open><summary>제로데이 악용 보안 장비와 노출 관리 콘솔의 접근 통제를 즉시 강화하세요</summary><div class="body"><p>실전 제로데이 악용이 경고된 Trellix HX 어플라이언스(CVE-2026-13403 등 3건)와 공개 패치가 아직 나오지 않은 MongoDB Ops Manager(CVE-2026-155101), Grafana SQL Expressions(CVE-2026-142621)를 점검하세요. W3C의 32시간 SSH 측면 이동 사례처럼 외부 노출 관리 인터페이스를 내부망으로 격리하고 자가 등록·익명 Viewer 설정을 비활성화하세요.</p></div></details>
   <details class="item reveal" open><summary>결제대행·외주 RPA·제3자 웹 스크립트 공급망과 복호화 권한을 전면 감사하세요</summary><div class="body"><p>국내 한국신용카드결제(KOCES) 스마트RPA 관리자 계정 탈취·카드번호 복호화 함수 실행 사고와 효성에프엠에스 여파, 해외 Casio(Yotpo 135만 건)·DigiCert(QuickFetch 카드 스키머) 침해가 잇따랐습니다. 외주 운영 시스템의 관리자 MFA와 복호화 함수 호출 감사 로그를 강화하고, 결제 페이지의 제3자 스크립트 무결성(SRI·CSP)을 상시 검증하세요.</p></div></details>
   <details class="item reveal" open><summary>AI 에이전트 기반 공격 자동화와 악성 AI 스킬 위협에 선제 대응하세요</summary><div class="body"><p>항공우주·방산 공급사 130여 곳을 노린 AI 에이전트 공격 캠페인과 InfraTrust 보고서의 엣지 장비 대상 AI 탐색 급증, 국내 누리랩이 분석한 tRPC 위장 악성 AI 스킬(이미지 은닉·시스템 정보 12개 항목 유출)이 동시 확인됐습니다. Anthropic OSS Scanner(2개월간 21,337건 패치)처럼 방어 측도 자동화 취약점 점검을 도입하고, 개발 단말의 외부 AI 스킬 검증과 2027년 상장사 정보보호 공시 확대 대비 체계를 정비하세요.</p></div></details>
+  <details class="item reveal" open><summary>외부에 열린 조회·조달 시스템의 개인정보 노출을 점검하세요</summary><div class="body"><p>은행연합회 대출모집인 조회 시스템, 현대카드 가맹점 조회 페이지, 한국전력 전자조달시스템에서 유출이 잇따랐습니다. 조회 페이지가 화면에 보이지 않는 개인정보까지 응답에 담는지 확인하고, 대량 조회 탐지를 적용하세요. KBS는 현대카드의 암호화된 계좌번호가 해독됐다고 보도했으므로, 암호화된 정보도 유출되면 해독될 수 있다고 보고 키 관리를 점검하세요.</p></div></details>
 
   <footer class="foot">
-    <p>[팀그록-보안 동향 리포트] 2026-12-24(목) · 기준: 2026-12-23 07:00 ~ 2026-12-24 07:00 KST · 데이터 출처: CISA KEV(2026.12.23), NVD, CVE.org, FIRST EPSS, MITRE ATT&amp;CK, Palo Alto Networks(보안 권고·Unit 42), BleepingComputer, The Hacker News, SecurityWeek, The Record, 데일리시큐.</p>
+    <p>[팀그록-보안 동향 리포트] 2026-12-24(목) · 기준: 2026-12-23 07:00 ~ 2026-12-24 07:00 KST · 데이터 출처: CISA KEV(2026.12.23), NVD, CVE.org, FIRST EPSS, MITRE ATT&amp;CK, Palo Alto Networks(보안 권고·Unit 42), BleepingComputer, The Hacker News, SecurityWeek, The Record, 데일리시큐, 연합뉴스, KBS, 헤럴드경제, 알파경제.</p>
   </footer>
 </div>
 <script>
