@@ -5,7 +5,14 @@
     <link>https://taemire.github.io/teamgrok-secreport/</link>
     <description>공개 출처 기반 매일 보안 브리핑</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 24 Dec 2026 12:06:37 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 06:46:02 +0900</lastBuildDate>
+    <item>
+      <title>[팀그록-보안 동향 리포트] 2026-12-25(금)</title>
+      <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-25/</link>
+      <guid>https://taemire.github.io/teamgrok-secreport/issues/2026-12-25/</guid>
+      <pubDate>Fri, 25 Dec 2026 07:00:00 +0900</pubDate>
+      <description>긴급 알림 · PaperCut AI 지원 제로데이 · 미패치 Windows SMB 취약점 · 국내 금융·의료·공공 연쇄 유출</description>
+    </item>
     <item>
       <title>[팀그록-보안 동향 리포트] 2026-12-24(목)</title>
       <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-24/</link>
