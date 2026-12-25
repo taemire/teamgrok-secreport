@@ -5,7 +5,14 @@
     <link>https://taemire.github.io/teamgrok-secreport/</link>
     <description>공개 출처 기반 매일 보안 브리핑</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 25 Dec 2026 06:46:02 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 06:51:51 +0900</lastBuildDate>
+    <item>
+      <title>[팀그록-보안 동향 리포트] 2026-12-26(토)</title>
+      <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-26/</link>
+      <guid>https://taemire.github.io/teamgrok-secreport/issues/2026-12-26/</guid>
+      <pubDate>Sat, 26 Dec 2026 07:00:00 +0900</pubDate>
+      <description>긴급 알림 · 관세청 86만 명 AI 해킹 추정 · 네이버클라우드 공공 NKS 침해 · Debian/Ubuntu anacron 백도어 &amp; Adminer Pre-Auth RCE</description>
+    </item>
     <item>
       <title>[팀그록-보안 동향 리포트] 2026-12-25(금)</title>
       <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-25/</link>
