@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-12-27(일)</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="긴급 알림 · 네이버클라우드 전체 고객 STS 임시 인증키 비활성화 · 대학 연쇄 침해와 교육부 긴급 권고 · Orlando Health ARTEX 공격"><link rel="icon" type="image/svg+xml" href="../../favicon.svg"><link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-12-27/"><style>.js .reveal,.js .reveal.in{opacity:1!important;transform:none!important}</style>
+<style>
+:root{
+  --teal:#0F766E;--teal2:#14B8A6;--teal-ink:#115E59;--teal-soft:#F0FDFA;--teal-line:#99F6E4;
+  --ink:#1E293B;--muted:#475569;--faint:#475569;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;
+  --crit:#BE123C;--crit-bg:#FFF1F2;--warn:#B45309;--warn-bg:#FFFBEB;--ok:#0F766E;--ok-bg:#F0FDFA;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,118,110,.06);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{
+  font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.65;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  font-size:16px;
+}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:var(--teal);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline;color:var(--teal-ink)}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.82em;background:#F1F5F9;padding:1px 5px;border-radius:4px;color:#0F172A}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 16px 48px}
+.hero{
+  background:linear-gradient(160deg,#0F766E 0%,#0D9488 55%,#14B8A6 100%);
+  color:#fff;padding:28px 16px 32px;margin:0 -16px 20px;position:relative;overflow:hidden;
+}
+.hero svg.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:18px}
+.kicker{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;opacity:.9;margin-bottom:10px}
+.mark{width:22px;height:22px;flex:0 0 22px}
+h1{font-size:1.28rem;line-height:1.35;font-weight:800;letter-spacing:-.02em;word-break:keep-all}.nowrap{white-space:nowrap}
+.hero .meta{margin-top:10px;font-size:.78rem;line-height:1.55;opacity:.92;font-weight:500}
+.alert{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--crit-bg);border:1px solid #FECDD3;color:#9F1239;
+  border-radius:var(--radius);padding:12px 14px;margin:0 0 18px;box-shadow:var(--shadow);
+}
+.alert strong{display:block;font-size:.92rem}
+.alert p{font-size:.8rem;margin-top:2px;word-break:keep-all}
+.alert .dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--crit);margin-top:7px;box-shadow:0 0 0 4px rgba(190,18,60,.15)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(min-width:560px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 10px 11px;
+  text-align:center;box-shadow:var(--shadow);min-width:0;
+}
+.kpi .n{font-size:1.85rem;font-weight:800;letter-spacing:-.03em;color:var(--teal);line-height:1;font-variant-numeric:tabular-nums}
+.kpi .l{margin-top:5px;font-size:.68rem;color:var(--muted);font-weight:700;line-height:1.35;word-break:keep-all}
+.kpi.warn .n{color:var(--warn)}
+.kpi.crit .n{color:var(--crit)}
+.kpi.span2{grid-column:span 1}
+@media(max-width:559px){.kpi.span2{grid-column:span 2}}
+h2.sec{
+  display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;margin:28px 0 12px;
+  letter-spacing:-.02em;word-break:keep-all;
+}
+h2.sec .num{
+  flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:var(--teal);color:#fff;
+  font-size:.75rem;display:flex;align-items:center;justify-content:center;font-weight:800;
+}
+h3.subsec{font-size:.9rem;font-weight:800;color:var(--teal-ink);margin:14px 0 8px;letter-spacing:-.01em}
+.chart-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:8px}
+@media(min-width:620px){.chart-grid{grid-template-columns:220px 1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 14px 12px;box-shadow:var(--shadow);min-width:0;
+}
+.card h3{font-size:.78rem;font-weight:800;color:var(--teal-ink);letter-spacing:.04em;margin-bottom:10px;text-transform:uppercase}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:grid;grid-template-columns:72px minmax(0,1fr) 1.6em;align-items:center;gap:8px;font-size:.72rem}
+.bar-row .lab{color:var(--muted);font-weight:700;white-space:nowrap;overflow:visible;font-size:.68rem}
+.bar-row .track{height:8px;background:#E2E8F0;border-radius:99px;overflow:hidden;min-width:0}
+.bar-row .fill{display:block;height:8px;border-radius:99px;background:#0F766E;width:var(--w,0%);transform-origin:left center}
+.bar-row .fill.warn{background:#D97706}
+.bar-row .fill.crit{background:#BE123C}
+.bar-row .v{font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.cvss-list{display:flex;flex-direction:column;gap:9px}
+.cvss-item{min-width:0}
+.cvss-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.75rem;margin-bottom:4px}
+.cvss-top .cve{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cvss-top .sc{font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.cvss-track{height:8px;background:#F1F5F9;border-radius:99px;overflow:hidden}
+.cvss-fill{display:block;height:8px;border-radius:99px;width:var(--w,0%);background:#BE123C;transform-origin:left center}
+.cvss-fill.v90{background:#BE123C}
+.cvss-fill.v80{background:#C2410C}
+.cvss-fill.v70{background:#D97706}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.chip{display:inline-block;font-size:.62rem;font-weight:700;padding:2px 6px;border-radius:99px;background:#F1F5F9;color:var(--muted);letter-spacing:.01em;line-height:1.4}
+.chip.crit,.chip.kev,.chip.due{background:#FFF1F2;color:var(--crit)}
+.chip.warn,.chip.exploit{background:#FFF7ED;color:#C2410C}
+.chip.cvss{background:#F0FDFA;color:var(--teal-ink)}
+.chip.epss{background:#ECFEFF;color:#0E7490}
+.chip.att,.chip.attck{background:#F1F5F9;color:#334155;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.6rem}
+.item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;
+  box-shadow:var(--shadow);min-width:0;overflow:hidden;
+}
+.item>summary{
+  list-style:none;cursor:pointer;padding:12px 36px 12px 14px;position:relative;
+  font-weight:700;font-size:.9rem;line-height:1.4;word-break:keep-all;
+}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary::after{
+  content:"";position:absolute;right:14px;top:18px;width:8px;height:8px;
+  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+  transform:rotate(45deg);transition:transform .2s ease;
+}
+.item[open]>summary::after{transform:rotate(-135deg);top:22px}
+.item .body{padding:0 14px 14px;font-size:.84rem;color:#334155;border-top:1px solid #F1F5F9;padding-top:10px;word-break:keep-all}
+.item .body p+p{margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:.78rem}
+.links a{background:var(--teal-soft);padding:3px 8px;border-radius:6px;font-weight:700}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+nav.toc a{
+  font-size:.72rem;font-weight:700;background:#fff;border:1px solid var(--line);
+  padding:5px 9px;border-radius:99px;color:var(--teal-ink);box-shadow:0 1px 1px rgba(15,23,42,.04);
+}
+.foot{margin-top:28px;padding:16px 0 8px;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted);word-break:keep-all}
+/* motion */
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .bar-row .fill,.js .cvss-fill{animation:grow .9s ease both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(190,18,60,.15)}50%{box-shadow:0 0 0 7px rgba(190,18,60,.08)}}
+.alert .dot{animation:pulse 1.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.js .reveal,.js .reveal.in{opacity:1;transform:none;transition:none}
+  .bar-row .fill,.cvss-fill{animation:none;transform:none}
+  .alert .dot{animation:none}
+  .item>summary::after{transition:none}
+}
+</style>
+</head>
+<body><nav aria-label="사이트" style="max-width:720px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700;background:#F8FAFC"><a href="../../index.html" style="color:#0F766E">← 팀그록 보안 동향 홈</a><a href="../../archive.html" style="color:#0F766E">아카이브·검색</a></nav>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2L4 5.5v6.1c0 5.05 3.41 9.77 8 10.9 4.59-1.13 8-5.85 8-10.9V5.5L12 2z" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="1.6"/>
+        <path d="M9 12l2 2 4.5-4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>DAILY SECURITY BRIEFING</span>
+    </div>
+    <h1>[팀그록-보안 동향 리포트] 2026-12-27(일)</h1>
+    <div class="meta">기준 기간: 2026-12-26 07:00 ~ 2026-12-27 07:00 KST · CISA KEV 2026.12.23판(총 1,867건, 지난 24h 신규 0건 · 12/30 기한 4건) · NVD·CVE.org·FIRST EPSS·ATT&amp;CK 검증</div>
+    <svg class="wave" viewBox="0 0 1440 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0,12 C360,26 1080,-2 1440,12 L1440,24 L0,24 Z" fill="#F8FAFC"/></svg>
+  </header>
+
+  <div class="alert reveal">
+    <span class="dot" aria-hidden="true"></span>
+    <div>
+      <strong>긴급 알림 · 네이버클라우드 전체 고객 STS 임시 인증키 비활성화 · 대학 연쇄 침해와 교육부 긴급 권고 · Orlando Health ARTEX 공격</strong>
+      <p>네이버클라우드는 공공기관용 NKS 침해 이후 민간·금융·공공 클라우드 전체 고객의 기존 STS 임시 인증키를 일괄 비활성화하고 계정관리 API 일부를 제한했습니다. 국내에서는 GIST AI 플랫폼(329명), 중원대 학사 DB(주민등록번호 포함 유출 추정), 나주다 스쿨(7,017명), 디케이테크인 재침해가 확인됐고, 교육부는 전국 대학에 악성 해외 IP 접속 제한을 권고했습니다. 해외에서는 미국 Orlando Health가 AI 해킹 도구 ARTEX 공격으로 IT 시스템을 오프라인 전환했으며, 일본 디지털청 전자민원 시스템(약 30만 명) 침해가 공개됐습니다. CISA KEV 신규 등재는 없고, 12/30 기한 Grafana <code>CVE-2025-4123</code>(EPSS 98.81%)이 우선 조치 대상입니다.</p>
+    </div>
+  </div>
+
+  <section class="kpis" aria-label="핵심 지표">
+    <div class="kpi reveal"><div class="n" data-count="0">0</div><div class="l">신규 KEV (24h)<br>12/30 기한 4건</div></div>
+    <div class="kpi reveal"><div class="n" data-count="2">2</div><div class="l">취약점 · 벤더 권고<br>KEV 기한 임박 · 벤더 현황</div></div>
+    <div class="kpi warn reveal"><div class="n" data-count="7">7</div><div class="l">해외 침해 · 유출<br>Orlando Health · 일본 디지털청</div></div>
+    <div class="kpi crit reveal"><div class="n" data-count="7">7</div><div class="l">국내 침해 · 유출<br>네이버클라우드 후속 · 대학</div></div>
+    <div class="kpi span2 reveal"><div class="n" data-count="2">2</div><div class="l">엔드포인트 · AI 보안<br>北 AI 활용 · ARTEX</div></div>
+  </section>
+
+  <div class="chart-grid">
+    <div class="card reveal">
+      <h3>항목 구성</h3>
+      <div class="bars">
+        <div class="bar-row"><span class="lab">취약점·권고</span><div class="track"><span class="fill" style="--w:29%;width:29%"></span></div><span class="v">2</span></div>
+        <div class="bar-row"><span class="lab">해외 침해</span><div class="track"><span class="fill warn" style="--w:100%;width:100%"></span></div><span class="v">7</span></div>
+        <div class="bar-row"><span class="lab">국내 소식</span><div class="track"><span class="fill crit" style="--w:100%;width:100%"></span></div><span class="v">7</span></div>
+        <div class="bar-row"><span class="lab">AI·엔드포인트</span><div class="track"><span class="fill" style="--w:29%;width:29%"></span></div><span class="v">2</span></div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <h3>위험도 · 핵심 수치</h3>
+      <div class="cvss-list">
+        <div class="cvss-item"><div class="cvss-top"><span class="cve"><code>CVE-2024-3157</code> Chromium · 12/30 기한</span><span class="sc">9.6 CRITICAL</span></div><div class="cvss-track"><span class="cvss-fill v90" style="--w:96%;width:96%"></span></div></div>
+        <div class="cvss-item"><div class="cvss-top"><span class="cve"><code>CVE-2025-4123</code> Grafana · EPSS 98.81%</span><span class="sc">7.6 HIGH</span></div><div class="cvss-track"><span class="cvss-fill v70" style="--w:76%;width:76%"></span></div></div>
+        <div class="cvss-item"><div class="cvss-top"><span class="cve"><code>CVE-2025-54249</code> AEM · EPSS 28.87%</span><span class="sc">6.5 MEDIUM</span></div><div class="cvss-track"><span class="cvss-fill v70" style="--w:65%;width:65%"></span></div></div>
+        <div class="cvss-item"><div class="cvss-top"><span class="cve"><code>CVE-2024-25608</code> Liferay · EPSS 2.06%</span><span class="sc">6.1 MEDIUM</span></div><div class="cvss-track"><span class="cvss-fill v70" style="--w:61%;width:61%"></span></div></div>
+      </div>
+      <div class="tags" style="margin-top:10px"><span class="chip crit">일본 디지털청 약 30만 명</span><span class="chip warn">스미토모생명 약 2.9만 명</span><span class="chip warn">나주다 스쿨 7,017명</span><span class="chip">GIST 329명</span></div>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="목차">
+    <a href="#s1">1. 취약점 (2)</a>
+    <a href="#s2">2. 해외 침해·유출 (7)</a>
+    <a href="#s3">3. 국내 소식 (7)</a>
+    <a href="#s4">4. 엔드포인트·AI (2)</a>
+    
+  <a href="#impl">5 시사점</a></nav>
+
+  <h2 class="sec" id="s1"><span class="num">1</span>취약점 · KEV · 벤더 보안 권고</h2>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">[CISA KEV 현황] 지난 24시간 신규 등재 없음 · 12/30 조치 기한 4건(Grafana EPSS 98.81%) 임박</div>
+      <div class="tags">
+        <span class="chip ">KEV 2026.12.23판</span>
+        <span class="chip warn">총 1,867건 · 신규 0건</span>
+        <span class="chip due">12/30 기한 4건</span>
+      </div>
+    </summary>
+    <div class="body">
+      <div class="cvss-list" style="margin-bottom:10px"><div class="cvss-item"><div class="cvss-top"><span class="cve"><code>CVE-2024-3157</code> Chromium</span><span class="sc">9.6 CRITICAL</span></div><div class="cvss-track"><span class="cvss-fill v90" style="--w:96%;width:96%"></span></div></div><div class="cvss-item"><div class="cvss-top"><span class="cve"><code>CVE-2025-4123</code> Grafana</span><span class="sc">7.6 HIGH</span></div><div class="cvss-track"><span class="cvss-fill v70" style="--w:76%;width:76%"></span></div></div><div class="cvss-item"><div class="cvss-top"><span class="cve"><code>CVE-2025-54249</code> Adobe Experience Manager</span><span class="sc">6.5 MEDIUM</span></div><div class="cvss-track"><span class="cvss-fill v70" style="--w:65%;width:65%"></span></div></div><div class="cvss-item"><div class="cvss-top"><span class="cve"><code>CVE-2024-25608</code> Liferay</span><span class="sc">6.1 MEDIUM</span></div><div class="cvss-track"><span class="cvss-fill v70" style="--w:61%;width:61%"></span></div></div></div>
+      <p>지난 24시간 동안 CISA KEV 카탈로그에 새로 등재된 CVE는 없습니다(최신판 <code>2026.12.23</code>, 총 1,867건). 12월 23일 등재된 Quantum CatDV Server(<code>CVE-2026-156441</code>·<code>CVE-2026-156442</code>)와 Six Apart Movable Type(<code>CVE-2026-125615</code>·<code>CVE-2026-144980</code>) 4건은 조치 기한(2026-12-26)이 지났으므로 패치 완료 여부를 확인해야 합니다.</p>
+      <p>12월 30일 조치 기한이 다가오는 4건(12월 16일 등재)은 EPSS 기준 우선순위가 다음과 같습니다. ① Grafana <code>CVE-2025-4123</code>: 클라이언트 경로 탐색과 오픈 리다이렉트를 결합한 XSS, NVD CVSS 7.6 HIGH, EPSS <strong>98.81%</strong>(백분위 99.9)로 실제 악용 가능성이 가장 높게 평가됩니다. ② Adobe Experience Manager <code>CVE-2025-54249</code>: SSRF, CVSS 6.5 MEDIUM, EPSS 28.87%. ③ Liferay Portal·DXP <code>CVE-2024-25608</code>: 오픈 리다이렉트, CVSS 6.1 MEDIUM, EPSS 2.06%. ④ Google Chromium <code>CVE-2024-3157</code>: 컴포지팅 영역 경계 밖 쓰기, CVSS 9.6 CRITICAL, EPSS 1.89%. CVSS가 가장 높은 Chromium보다 EPSS가 높은 Grafana·AEM을 먼저 조치하는 편이 합리적입니다. 네 건 모두 CVE.org에서 PUBLISHED 상태로 확인했습니다.</p>
+      <div class="links">
+        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV 카탈로그</a>
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-4123" target="_blank" rel="noopener">NVD CVE-2025-4123</a>
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-54249" target="_blank" rel="noopener">NVD CVE-2025-54249</a>
+        <a href="https://www.cve.org/CVERecord?id=CVE-2024-3157" target="_blank" rel="noopener">CVE.org CVE-2024-3157</a>
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-25608" target="_blank" rel="noopener">NVD CVE-2024-25608</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">주요 벤더(PANW·CrowdStrike·Cato·Zscaler) 제품 보안 권고 현황</div>
+      <div class="tags">
+        <span class="chip ">PANW</span>
+        <span class="chip ">CrowdStrike</span>
+        <span class="chip ">Cato</span>
+        <span class="chip ">Zscaler</span>
+        <span class="chip cvss">신규 고위험 권고 없음</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>지난 24시간 동안 Palo Alto Networks 보안 권고 페이지에는 12월 19일 이후 새 권고가 올라오지 않았고, CrowdStrike의 신규 보안 권고·블로그도 12월 23일 이후 확인되지 않았습니다. Zscaler와 Cato Networks도 웹 검색에서 신규 제품 보안 권고가 확인되지 않았습니다. 12월 30일 기한 KEV 4건 가운데 Grafana·AEM처럼 인터넷에 노출되는 웹 서비스는 NGFW·SASE 경계에서 외부 노출 여부와 패치 상태를 함께 점검하는 것이 좋습니다.</p>
+      <div class="links">
+        <a href="https://security.paloaltonetworks.com/" target="_blank" rel="noopener">PANW 보안 권고</a>
+        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV</a>
+      </div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s2"><span class="num">2</span>침해사고 · 랜섬웨어 · 데이터 유출 (해외)</h2>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">美 Orlando Health, AI 해킹 도구 ARTEX 공격으로 IT 시스템 오프라인…토요일 '공격 봉쇄' 판단</div>
+      <div class="tags">
+        <span class="chip crit">AI 공격 도구 ARTEX</span>
+        <span class="chip warn">의료기관 시스템 중단</span>
+        <span class="chip attck">T1190</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>미국 플로리다 의료기관 Orlando Health는 최근 IT 장애가 전 세계 조직을 겨냥한 AI 기반 해킹 도구 ARTEX의 사이버 공격 때문이라고 확인했습니다(BleepingComputer, 12/27 01:49 KST). 기관은 12월 20일 저녁부터 환자와 직원, 시스템을 보호하기 위해 일부 기술 시스템을 의도적으로 오프라인으로 전환했고, 복구에 며칠에서 수 주가 걸릴 수 있다고 밝혔습니다. 응급실은 모두 운영 중이지만 현장은 종이와 수기 업무로 전환됐고, 영상검사 환자는 종이 처방을 지참하도록 안내됐습니다.</p>
+      <p>MyChart 환자 포털은 일부 복구됐지만 예약·결제·처방 재발급은 아직 이용할 수 없습니다. 성탄절 업데이트에서는 직원 비밀번호 재설정을 요구했고, EHR 업체 Epic이 크롬북 400대를 지원했습니다. 토요일 업데이트에서 기관은 공격이 봉쇄된 것으로 판단하며 시스템 보안 검증을 진행 중이라고 밝혔습니다. 침입 경로와 환자·직원 데이터 접근·탈취 여부는 공개하지 않았습니다. ARTEX는 2026년 7월 오픈소스로 공개된 AI 모의해킹 프레임워크로, 취약점 탐색·악용, 권한 상승, 데이터 탈취를 AI 에이전트로 자동화합니다. FBI는 11월 여러 공격자가 ARTEX를 악용한다고 경고했고, 이달 들어 AI 공격 속도에 맞춰 사고 대응을 자동화하라고 다시 권고했습니다.</p>
+      <div class="links">
+        <a href="https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/" target="_blank" rel="noopener">BleepingComputer</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">[후속] Coinbase, 성탄절 입금 처리 버그 악용 확인…온체인 관측 8,600만 달러 이상 vs 회사 발표 '소액'</div>
+      <div class="tags">
+        <span class="chip warn">비즈니스 로직 결함</span>
+        <span class="chip ">후속 보도</span>
+        <span class="chip attck">T1190</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p><strong>회사 발표</strong>: Coinbase는 성탄절에 플랫폼 버그가 악용돼 회사 자금이 탈취됐다고 확인했습니다. Coinbase Support는 X에서 시스템·계정 접근은 없었고 '소액의 회사 현금'이 빠져나갔으며 버그는 패치했고 이용자 자금과 회사 운영에는 영향이 없다고 밝혔습니다. CSO Jeff Lunglhofer는 입금 처리 버그가 악용됐다고 설명했습니다.</p>
+      <p><strong>온체인 분석 보도</strong>: Lookonchain은 같은 행위자로 추정되는 40개 지갑이 8,600만 달러 이상(USDC 8,000만 개 초과, cbBTC 115.5개)을 Coinbase에서 출금했다고 보고했습니다. 어제 호에서 전한 약 8,000만~8,560만 달러 추정보다 관측 규모가 커졌습니다. Coinbase는 탈취 금액과 이 출금들이 해당 버그와 연관되는지를 밝히지 않았습니다. BleepingComputer는 관측된 8,600만 달러가 모두 이번 악용과 관련 있다면 9월 30일 기준 회사 현금·현금성 자산 86억 달러의 약 1%에 해당한다고 계산했습니다.</p>
+      <div class="links">
+        <a href="https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/" target="_blank" rel="noopener">BleepingComputer</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">이탈리아 결제사 Nexi, 약 4만2천 건 거래의 카드정보 노출…일부 CVV 포함</div>
+      <div class="tags">
+        <span class="chip warn">결제 데이터 침해</span>
+        <span class="chip ">약 4.2만 건</span>
+        <span class="chip attck">T1213</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>이탈리아 결제 그룹 Nexi는 12월 10일 시스템 무단 접근을 탐지했으며, 이로 인해 '제한된 수'의 이용자 결제 거래 데이터와 카드정보가 탈취됐다고 밝혔습니다. 일부 사례에서는 CVV까지, 더 적은 사례에서는 연락처까지 접근됐습니다. 12월 25일 후속 발표에서 Nexi는 영향 범위가 약 4만2천 건의 거래 관련 카드정보이며, 이는 그룹이 연간 처리하는 약 420억 건의 0.0001%라고 설명했습니다. 회사는 스마트폰 앱 알림·생체인증 같은 강력한 결제 인증 덕분에 해당 데이터만으로는 인증이 필요한 거래를 완료할 수 없다고 밝혔고, 부정거래 탐지·모니터링을 강화하고 이탈리아 개인정보 감독기관 등에 신고했습니다.</p>
+      <div class="links">
+        <a href="https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html" target="_blank" rel="noopener">The Hacker News</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">호주 패션몰 Supré, WebRTC 스키머로 이용자 3만2천 명 이상 카드정보 탈취 가능성</div>
+      <div class="tags">
+        <span class="chip warn">웹 스키밍 · WebRTC</span>
+        <span class="chip ">3.2만 명 이상</span>
+        <span class="chip attck">T1056.003</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>호주 패션 소매업체 Supré는 최근 드러난 스키밍 공격으로 이용자 3만2천 명 이상의 신용카드 정보가 탈취됐을 수 있다고 밝혔습니다. ABC News에 따르면 스키머는 11월 10일부터 12월 24일까지 결제 페이지에 있었고, 현재는 제거됐습니다. Ohey와 Sansec은 이 침해를 KghRtc(일명 QuickFetch) 공격자의 소행으로 보고 있으며, 스키머는 WebRTC를 이용해 카드정보를 빼냈습니다.</p>
+      <p>이 공격들은 웹사이트 자체를 직접 뚫기보다 jsDelivr 같은 오픈소스 CDN, 접근성 위젯, 광고·분석 스크립트, 악성 Google Tag Manager 컨테이너를 통해 스키머를 전달합니다. 연구자 Matt Kirkland에 따르면 KghRtc 로더는 HTTPS 위에서 WebRTC 세션을 맺고 TURN 릴레이 자격증명을 받은 뒤 데이터 채널로 카드 탈취 스크립트를 내려받고, RSA-1024로 암호화한 카드·기프트카드 입력값을 같은 경로로 보냅니다. 이 때문에 탈취 트래픽이 일반 웹 로그에 남지 않습니다. Electrolux도 호주 웹사이트에서 RTCGnaw 연계 스키머를 발견해 온라인 결제 게이트웨이를 비활성화했습니다.</p>
+      <div class="links">
+        <a href="https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html" target="_blank" rel="noopener">The Hacker News</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">일본 디지털청 전자민원 시스템 침해…미제출 신청서 포함 약 30만 명 개인정보 유출 가능성</div>
+      <div class="tags">
+        <span class="chip crit">정부 시스템 침해</span>
+        <span class="chip ">약 30만 명</span>
+        <span class="chip attck">T1190</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>일본 디지털청은 행정 포털 '마이나포털'과 연결된 전자민원 시스템에서 외부인의 무단 접근을 확인했다고 12월 25일 밝혔습니다. 개인정보가 유출됐을 가능성이 있는 사람은 약 30만 명이며, 신청서를 작성하다 제출하지 않아 시스템에 남은 자료도 조사 대상에 포함됐습니다. 디지털청은 12월 19일 신청 시스템의 오류 여러 건을 감지해 조사에 들어갔고, 무단 접근 확인 당일 외부 접근을 차단하고 지방자치단체 전자신청과 법인설립 원스톱 서비스를 중단했습니다. 최초 침입 시점과 경로는 공개되지 않았습니다.</p>
+      <p>유출 가능성이 있는 정보는 이름·주소·이메일·전화번호 등이며, 이 가운데 마이넘버가 포함된 경우는 약 9,000명, 계좌번호가 포함된 경우는 약 1만1,000명입니다. 디지털청은 25일까지 2차 피해를 확인하지 못했고, 2027년 1월 중 서비스를 복구할 계획입니다.</p>
+      <div class="links">
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210505" target="_blank" rel="noopener">데일리시큐</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">일본 스미토모생명 위탁 개발 사이트 침해…Vitality 회원 약 2만9천 명 정보 유출, 9천 명 포인트 무단 교환</div>
+      <div class="tags">
+        <span class="chip warn">위탁 시스템 침해</span>
+        <span class="chip ">약 2.9만 명</span>
+        <span class="chip attck">T1078</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>일본 스미토모생명은 건강관리 프로그램 '바이탈리티(Vitality)'의 포인트 전용 사이트에서 회원 약 2만9,000명의 정보가 유출됐고, 이 가운데 약 9,000명은 보유 포인트가 전자상품권 등으로 무단 교환됐다고 12월 25일 밝혔습니다. 회사는 12월 20일 외부 업체가 개발·유지보수를 맡은 사이트의 로그인 인증 기능에서 무단 접근을 확인했고, 당일 유출과 포인트 무단 교환이 드러나 사이트 운영을 중단했습니다. 유출 항목은 회원번호, 포인트 잔액, 교환 이력(교환 일시·금액·교환처·기프트코드)이며, 이름·주소·전화번호·신용카드 정보는 해당 사이트에 보관하지 않았다고 설명했습니다. 무단 교환된 포인트는 모두 복구됐습니다.</p>
+      <div class="links">
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210508" target="_blank" rel="noopener">데일리시큐</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">일본골프협회 웹사이트 서버 무단 접근…선수 약 1만2,400명 주소·연락처·상금 계좌정보 유출</div>
+      <div class="tags">
+        <span class="chip warn">웹 서버 침해</span>
+        <span class="chip ">약 1.24만 명</span>
+        <span class="chip attck">T1190</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>일본골프협회는 공식 웹사이트 서버에서 무단 접근이 확인돼 프로·아마추어 골프 선수 약 1만2,400명의 개인정보가 유출됐다고 12월 25일 밝혔습니다(교도통신). 유출된 정보는 경기관리 시스템에 등록된 주소·전화번호·이메일 등이며, 경기 상금 지급에 쓰이는 은행 계좌 정보도 포함된 것으로 파악됐습니다. 협회는 신용카드 정보와 계정 비밀번호는 유출되지 않았다고 설명했고, 현재 웹사이트 운영을 중단한 채 보안 점검과 개인정보 관리 체계 개선을 진행하고 있습니다.</p>
+      <div class="links">
+        <a href="https://www.boannews.com/news/articleView.html?idxno=148247" target="_blank" rel="noopener">보안뉴스</a>
+      </div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s3"><span class="num">3</span>국내 소식 · 침해사고 · 정보유출</h2>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">[후속] 네이버클라우드, 민간·금융·공공 전체 고객 대상 STS 임시 인증키 일괄 비활성화…계정관리 API 제한</div>
+      <div class="tags">
+        <span class="chip crit">클라우드 공급망 후속</span>
+        <span class="chip warn">전체 고객 긴급 조치</span>
+        <span class="chip attck">T1078.004</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p><strong>회사 발표</strong>: 데일리시큐가 네이버클라우드 공식 홈페이지를 확인한 결과, 회사는 12월 25일 고객 계정과 클라우드 자원 보호를 위한 긴급 보안조치를 공지했습니다. 기존에 발급된 보안 토큰 서비스(STS) 임시 인증키를 일괄 비활성화하고, 접근키 생성·하위 계정 생성·하위 계정 수정·하위 계정 비밀번호 재설정 API를 별도 안내 시까지 제한했습니다. 해당 기능은 관리 콘솔로 계속 이용할 수 있고 신규 STS 임시 인증키 발급도 가능하며, 기존 접근키는 계속 쓸 수 있지만 보안조치 대상 키는 개별 안내할 방침입니다. 접근키 유출이 의심되면 신규 키로 교체하고 기존 키를 즉시 비활성화하라고 권고했습니다.</p>
+      <p><strong>언론 보도</strong>: 데일리시큐는 이 조치가 침해가 발생한 공공기관용 클라우드에 그치지 않고 민간·금융·공공 클라우드 전체 고객에게 적용됐다는 점에 주목했습니다. 다만 전체 고객 대상 조치가 모든 고객사의 침해나 인증정보 유출을 뜻하지는 않으며, 배경과 실제 침해 범위는 추가 조사가 필요하다고 전했습니다. 네이버클라우드가 12월 24일 공지한 검색 API 비정상 대량 호출과 이번 사고의 직접적인 연관성도 확인되지 않았습니다. 앞서 알려진 바로는 12월 22일 공공기관용 관리형 쿠버네티스(NKS)에서 침해가 발생해 일부 고객사 관리자 이메일·전화번호가 유출됐습니다.</p>
+      <div class="links">
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210498" target="_blank" rel="noopener">데일리시큐 (단독 후속)</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">[후속] 네이버클라우드 침해 인지 다음 날 연세대 해킹 정황…최소 40개 대학 도입 이력, 연관성은 미확인</div>
+      <div class="tags">
+        <span class="chip warn">대학 클라우드 후속</span>
+        <span class="chip ">연관성 미확인</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>데일리시큐는 네이버클라우드가 침해사고를 인지한 다음 날인 12월 24일 연세대학교 대표 홈페이지에서 외부 비정상 접근 정황이 확인됐다며 두 사고의 공격 경로와 클라우드 인프라 영향 범위에 대한 조사가 필요하다고 보도했습니다. 데일리시큐가 네이버클라우드 공식 고객사례와 정부 디지털서비스 이용지원시스템 자료를 분석한 결과, 국내 최소 40개 대학의 네이버클라우드 인프라·관련 서비스 도입 이력이 확인됐습니다. 네이버클라우드는 2021년 연세대 온라인 교육 플랫폼을 포함해 전국 90여 개 대학의 LMS를 구축했다고 발표한 바 있습니다.</p>
+      <p>다만 연세대 학사정보시스템에 실제 적용된 클라우드 사업자는 추가 확인이 필요하고, 연세대를 포함해 네이버클라우드 침해와 대학 해킹 사이의 직접적인 연관성은 아직 확인되지 않았습니다. 기사에서는 NHN클라우드 침해로 숭실대 학생·교직원·졸업생 등 3만1,718명의 개인정보가 유출된 사례를 클라우드 사업자 인프라 침해가 이용 기관의 개인정보 유출로 이어진 경우로 함께 언급했습니다.</p>
+      <div class="links">
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210499" target="_blank" rel="noopener">데일리시큐 (단독 후속)</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">GIST 슈퍼컴퓨팅센터 AI 플랫폼(OpenHPC) 해킹…이용자 329명 개인정보 유출, DB 외부 반출 여부 조사 중</div>
+      <div class="tags">
+        <span class="chip crit">AI·HPC 플랫폼 침해</span>
+        <span class="chip ">329명</span>
+        <span class="chip attck">T1213</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>광주과학기술원(GIST)은 슈퍼컴퓨팅센터 AI 플랫폼(OpenHPC)에 대한 외부의 불법 접근으로 탈퇴 회원을 포함한 이용자 329명의 개인정보가 유출됐다고 12월 24일 홈페이지에 공지했습니다. 공격자는 12월 20일 오후 5시 45분부터 6시 15분까지 약 30분간 플랫폼에 무단 접근해 회원정보 DB를 복사했습니다. 유출 항목은 이름, 아이디, 비밀번호 변환값, 휴대전화번호, 이메일, 소속 등이며 이용자별로 다를 수 있습니다. 복사된 DB가 외부로 반출됐는지는 조사 중이고, 침투 경로와 악용된 취약점은 공개되지 않았습니다.</p>
+      <p>GIST는 21일 침해 정황을 확인하고 의심 접속 차단, 의심 계정 비활성화, 권한 회수, 관리자 인증정보와 서버 인증키 교체를 했으며, 22일 피해 시스템 전체 네트워크를 차단하고 개인정보보호위원회 등에 신고했습니다. 데일리시큐는 플랫폼 작업공간 이용자에게 관련 항목과 대응 방법을 개별 통지하고 있다고 전하며, AI 학습 데이터·연구자료·소스코드 등 작업공간 자산에 대한 비인가 접근 여부도 조사 대상이 될 것으로 봤습니다. 현재까지 연구자산 유출은 확인되지 않았습니다.</p>
+      <div class="links">
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210497" target="_blank" rel="noopener">데일리시큐</a>
+        <a href="https://www.boannews.com/news/articleView.html?idxno=148249" target="_blank" rel="noopener">보안뉴스</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">[단독] 카카오 자회사 디케이테크인 재침해…스마트민원행정 시연용 서비스·마을방송 관리자 비밀번호 유출</div>
+      <div class="tags">
+        <span class="chip crit">관리자 인증정보 유출</span>
+        <span class="chip warn">약 한 달 만에 재침해</span>
+        <span class="chip attck">T1552</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>카카오의 IT 솔루션 자회사 디케이테크인이 외부 해킹으로 스마트민원행정 서비스와 스마트마을방송 관리자 시스템에서 개인정보가 유출됐습니다. 11월 카카오워크 침해사고에 이어 약 한 달 만입니다. 회사 안내문에 따르면 12월 21일 스마트민원행정 시연용(데모) 버전과 스마트마을방송 관리자 시스템에 대한 불법 접근으로 유출 사실을 확인했고, 24일 공식 공지했습니다. 시연용 서비스에서는 이용자의 이름·생년월일·휴대전화번호·카카오톡 채널 이용자 식별값·지역 정보가, 마을방송 관리자 시스템에서는 성명·아이디·이메일·휴대전화번호·부서·직위·비밀번호와 일부 관리자의 권한그룹·유선전화번호가 유출됐습니다.</p>
+      <p>관리자 인증정보와 함께 부서·직위·권한그룹 정보가 유출돼 계정 도용과 공공기관 관계자 사칭 공격에 주의가 필요하다는 지적입니다. 회사는 관리자들에게 같은 비밀번호를 쓰는 다른 서비스의 비밀번호 변경과, 서비스 재개 후 비밀번호 교체·접속 기록·방송 및 설정 변경 이력 확인을 권고했습니다. 공격 시점, 침투 경로, 피해 인원, 비밀번호 암호화 여부는 안내문에 공개되지 않았습니다. 스마트마을방송은 재난·행정정보 전달에 쓰이는 서비스이지만, 양평군 소속 관리자나 주민 정보의 유출 여부는 확인되지 않았습니다.</p>
+      <div class="links">
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210500" target="_blank" rel="noopener">데일리시큐 (단독)</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">중원대학교 학사 DB 외부 조회 흔적…주민등록번호·계좌번호·보호자 정보 등 유출 추정</div>
+      <div class="tags">
+        <span class="chip crit">학사 DB 침해</span>
+        <span class="chip warn">주민등록번호 포함</span>
+        <span class="chip attck">T1213</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>중원대학교는 외부 해킹으로 학사 데이터베이스에 보관하던 개인정보가 유출된 것으로 추정된다고 밝혔습니다. 대학은 12월 22일 오전 10시 37분 학사 DB 접근 기록을 점검하던 중 외부 서버에서 개인정보를 조회한 기록을 발견했고, 24일 총장 명의 안내문과 사과문을 게시했습니다. 유출 가능성이 있는 항목은 이름, 주민등록번호, 휴대전화·일반전화, 이메일, 주소, 계좌번호, 보호자 정보(이름·관계·전화번호), 사진, 아이디, 비밀번호 등입니다. 대학은 공격자 IP와 관련 시스템 통신을 차단하고 로그를 확보해 원인을 조사 중이며, 교육부와 개인정보보호위원회에 신고했습니다. 공격 시점, 침투 경로, 실제 유출 여부와 피해 인원, 비밀번호 암호화 여부는 공개되지 않았습니다.</p>
+      <div class="links">
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210502" target="_blank" rel="noopener">데일리시큐</a>
+        <a href="https://www.boannews.com/news/articleView.html?idxno=148246" target="_blank" rel="noopener">보안뉴스</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">주식교육 플랫폼 '나주다 스쿨' 해킹…강좌 게시판 검색 기능 취약점 악용, 회원 7,017명 개인정보 유출</div>
+      <div class="tags">
+        <span class="chip warn">웹 취약점 악용</span>
+        <span class="chip ">7,017명</span>
+        <span class="chip attck">T1190</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>온라인 주식·금융교육 플랫폼 '나주다 스쿨'을 운영하는 나인뷰는 외부 해킹으로 회원 7,017명의 개인정보가 유출됐다고 밝혔습니다. 12월 17일 오후 10시 35분부터 18일 오전 11시 사이 공격자가 홈페이지 강좌 게시판 검색 기능의 보안 취약점을 악용해 회원 DB를 무단 조회한 것으로 파악됐으며, 회사는 21일 유출 사실을 공지했습니다. 유출 대상은 회원 7,016명과 분리 보관 중이던 1명을 합친 7,017명이며, 2022~2026년 현금영수증 발급용으로 수집한 회원 6,787명의 연락처 7,055건도 포함됐습니다. 유출 항목은 이름·아이디·닉네임·이메일·생년월일·현금영수증 발급용 연락처 등 12개이고, 비밀번호·카드번호·자동결제 정보·은행 계좌정보는 유출되지 않았다고 회사는 밝혔습니다.</p>
+      <p>나인뷰는 악용된 취약점을 차단하고 같은 유형의 홈페이지 코드 198곳을 전수점검해 보완했으며, DB 접근 권한 축소, DB 접속 비밀번호 교체, 로그인 시도 제한, Tor 접속 차단 등을 진행하고 있습니다. 악용된 취약점의 구체적 유형은 공개하지 않았습니다. 회사는 유출 보상·수강료 환불·투자 리딩방 초대 등을 빙자한 연락에 응하지 말라고 회원들에게 당부했습니다.</p>
+      <div class="links">
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210503" target="_blank" rel="noopener">데일리시큐</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">교육부, 전국 대학에 긴급 보안권고…악성 행위 확인된 해외 IP 접속 제한 요청</div>
+      <div class="tags">
+        <span class="chip warn">정부 보안권고</span>
+        <span class="chip ">랜섬웨어·웹셸</span>
+        <span class="chip attck">T1505.003</span>
+        <span class="chip attck">T1486</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>연세대·경희대 등 대학을 겨냥한 공격이 잇따르자 교육부는 12월 25일 오후 9시경 내부 정보공유시스템을 통해 전국 대학과 한국대학교육협의회에 사이버 공격에 악용된 해외 IP의 대학 대표 홈페이지 및 주요 정보시스템 접속을 제한하도록 권고한 것으로 파악됐습니다. 25일 오후 6시 기준 수도권 주요 대학 등에서 해외 IP를 이용한 랜섬웨어 및 웹셸 공격이 확인된 데 따른 조치입니다. 모든 해외 IP를 일괄 차단하도록 강제하는 것은 아니며, 조치 여부는 각 대학이 자율적으로 판단합니다. 교육부는 국가 사이버위기 경보 '주의' 단계를 고려해 연휴 기간 집중 모니터링과 신속한 대응을 당부했습니다. 데일리시큐는 해외 IP 차단만으로는 국내 서버·VPN·탈취 계정을 이용한 공격을 막기 어렵다며 웹 취약점, 관리자 계정·권한, 외부 위탁업체 보안관리 점검이 필요하다고 지적했습니다.</p>
+      <div class="links">
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210501" target="_blank" rel="noopener">데일리시큐</a>
+      </div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="s4"><span class="num">4</span>엔드포인트 · AI 보안 이슈</h2>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">北 연계 해커, 사회공학 공격 전반에 생성형 AI 활용…18개월간 4억 달러 넘는 가상화폐 탈취</div>
+      <div class="tags">
+        <span class="chip crit">AI 활용 공격</span>
+        <span class="chip warn">4억 달러 이상</span>
+        <span class="chip attck">T1566</span>
+        <span class="chip attck">T1588.007</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>월스트리트저널(WSJ)은 12월 25일(현지시간) 북한 해킹 조직과 연결된 서버에서 확보한 자료를 분석해, 이들이 생성형 AI를 범죄 활동 전반을 지원하는 핵심 수단으로 활용했다고 보도했습니다(보안뉴스 인용). 분석 대상은 피해자 1,400여 명에게서 빼낸 파일과 해커들의 약 1년 치 검색 기록, 웹사이트 방문 내역, AI 챗봇 대화 기록(제미나이·챗GPT·클로드·그록 포함)입니다. 해커들은 AI로 악성코드 개발을 지원받고, 침투 후 탈취 파일에서 가상화폐 지갑·금융정보 등 가치 있는 자료를 선별했으며, 피해자의 심리적 특성을 분석하는 도구까지 개발했습니다. AI 서비스의 안전장치를 피하는 방법도 연구했고, 기록에는 AI가 악성코드 관련 요청을 거부한 흔적도 있었습니다.</p>
+      <p>이들은 피해자 계정을 탈취한 뒤 피해자로 위장해 지인들을 가짜 화상통화로 유인하고 악성코드를 심게 하는 '페이스스틸러' 작전을 벌였고, 통화 중 몰래 녹화한 영상을 후속 범행에 활용했습니다. 북한 연계 해킹 조직들은 18개월 동안 4억 달러가 넘는 가상화폐를 탈취한 것으로 파악됐습니다. FBI는 지난달 페이스스틸러 기반 시설을 무력화했다고 밝혔지만, WSJ이 조사한 서버는 이달 12일에야 멈췄고 마지막 일주일 동안 50명 이상의 새 피해자가 발생한 것으로 알려졌습니다.</p>
+      <div class="links">
+        <a href="https://www.boannews.com/news/articleView.html?idxno=148250" target="_blank" rel="noopener">보안뉴스 (WSJ 인용)</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">AI 공격 도구 ARTEX의 실제 피해 확산…의료기관 업무 중단과 대응 자동화 요구</div>
+      <div class="tags">
+        <span class="chip warn">AI 공격 자동화</span>
+        <span class="chip ">ARTEX</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>Orlando Health가 ARTEX 공격으로 시스템을 오프라인 전환한 사례는 오픈소스 AI 모의해킹 프레임워크가 실제 의료기관 업무 중단으로 이어진 경우입니다. BleepingComputer에 따르면 ARTEX와 연계된 최근 공격에는 보안업체 Barracuda, 미 법무부 침해와 미국 반도체 제조사·연방기관·언론사를 겨냥한 캠페인이 포함됩니다. ThreatLocker CEO Danny Jenkins는 최근 며칠 사이 자사에 대한 공격 시도가 지난 몇 년보다 많았고 서버에서 차단된 익스플로잇 경보가 약 30배 늘었다며, 공격 자체보다 몇 분 안에 수천 건이 몰리는 속도가 우려된다고 말했습니다. 그는 시스템 강화, 네트워크 포트 접근 제한, 제로트러스트 원칙을 우선하라고 권고했습니다. 어제 호에서 다룬 Intruder 연구는 사전 AI 모의해킹과 패치 검증으로 ARTEX가 찾은 치명·고위험 취약점이 29건에서 1건으로 줄었다고 보고한 바 있습니다.</p>
+      <div class="links">
+        <a href="https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/" target="_blank" rel="noopener">BleepingComputer</a>
+      </div>
+    </div>
+  </details>
+
+  <h2 class="sec" id="impl"><span class="num">5</span> 시사점</h2>
+  <details class="item reveal" open><summary>12월 30일 기한 KEV는 EPSS 순으로 조치하세요</summary><div class="body"><p>12월 30일 조치 기한이 다가오는 KEV 4건 가운데 Grafana CVE-2025-4123은 CVSS 7.6이지만 EPSS가 98.81%로 가장 높고, CVSS 9.6인 Chromium CVE-2024-3157의 EPSS는 1.89%입니다. EPSS가 높은 Grafana와 Adobe Experience Manager(CVE-2025-54249, 28.87%)부터 패치하고, 기한이 지난 12월 23일 등재 4건의 패치 완료 여부도 확인하세요.</p></div></details>
+  <details class="item reveal" open><summary>클라우드 인증정보와 관리자 계정을 점검하세요</summary><div class="body"><p>네이버클라우드는 공공기관용 관리형 쿠버네티스 침해 이후 민간·금융·공공 클라우드 전체 이용 기관의 기존 STS 임시 인증키를 일괄 비활성화하고 접근키·하위 계정 관리 API 일부를 제한했습니다. 클라우드 이용 기관은 접근키 발급 이력, 권한 변경 내역, 관리자 계정 접속 기록을 점검하고, 유출이 의심되는 접근키는 교체하세요.</p></div></details>
+  <details class="item reveal" open><summary>대학·교육기관 웹 서버의 웹셸과 학사 DB 접근 기록을 확인하세요</summary><div class="body"><p>교육부는 해외 IP를 이용한 랜섬웨어·웹셸 공격이 확인됐다며 전국 대학에 악성 해외 IP 접속 제한을 권고했고, 중원대학교는 외부 서버에서 학사 DB를 조회한 흔적을 발견했습니다. 해외 IP 차단에 더해 웹 취약점, 웹셸 존재 여부, 관리자 계정과 접근권한, DB 접근 기록을 함께 점검하세요.</p></div></details>
+  <details class="item reveal" open><summary>AI 공격 자동화에 맞춰 사전 점검과 대응을 자동화하세요</summary><div class="body"><p>미국 Orlando Health는 AI 해킹 도구 ARTEX 공격으로 일부 IT 시스템을 오프라인으로 전환했고, WSJ은 북한 연계 해커가 생성형 AI로 악성코드 개발과 탈취 자료 선별, 피해자 분석까지 수행했다고 보도했습니다. 인터넷에 노출된 서비스는 자동화된 취약점 점검과 패치 후 재검증을 정례화하고, 가짜 화상통화 같은 AI 기반 사회공학에 대한 확인 절차를 마련하세요.</p></div></details>
+  <details class="item reveal" open><summary>결제 페이지의 제3자 스크립트와 위탁 시스템 인증을 점검하세요</summary><div class="body"><p>호주 Supré에서는 제3자 스크립트를 통해 전달된 WebRTC 스키머로 이용자 3만2천 명 이상의 카드정보가 탈취됐을 가능성이 제기됐고, 일본 스미토모생명은 외부 업체가 개발·유지보수한 포인트 사이트의 로그인 인증 기능 무단 접근으로 약 9,000명의 포인트가 무단 교환됐습니다. 결제 페이지 외부 스크립트의 무결성을 점검하고, 위탁 운영 사이트의 인증 기능과 포인트·결제 처리 이상 탐지를 확인하세요.</p></div></details>
+
+  <footer class="foot">
+    <p>[팀그록-보안 동향 리포트] 2026-12-27(일) · 기준: 2026-12-26 07:00 ~ 2026-12-27 07:00 KST · 데이터 출처: CISA KEV(2026.12.23), NVD, CVE.org, FIRST EPSS, MITRE ATT&amp;CK, Palo Alto Networks, CrowdStrike, BleepingComputer, The Hacker News, 데일리시큐, 보안뉴스.</p>
+  </footer>
+</div>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = document.querySelectorAll('.reveal');
+  function revealAll(){
+    for (var i=0;i<nodes.length;i++) nodes[i].classList.add('in');
+  }
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.08, rootMargin:'0px 0px -12px 0px'});
+    for (var j=0;j<nodes.length;j++) io.observe(nodes[j]);
+    setTimeout(revealAll, 1500);
+  }
+  if (reduce) return;
+  var nums = document.querySelectorAll('[data-count]');
+  nums.forEach(function(el){
+    var end = parseInt(el.getAttribute('data-count'),10);
+    if (!end) return;
+    el.textContent = '0';
+    var t0 = null, dur = 700;
+    function tick(t){
+      if (t0===null) t0=t;
+      var p = Math.min(1,(t-t0)/dur);
+      var ease = 1-Math.pow(1-p,3);
+      el.textContent = String(Math.round(end*ease));
+      if (p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+})();
+</script>
+<nav aria-label="호 이동" style="max-width:720px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700;background:#F8FAFC;justify-content:space-between"><a href="../2026-12-26/index.html" style="color:#0F766E">← 이전 · 제57호 2026-12-26</a><a href="../../archive.html" style="color:#0F766E">아카이브</a></nav></body>
+</html>
