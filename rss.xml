@@ -5,7 +5,14 @@
     <link>https://taemire.github.io/teamgrok-secreport/</link>
     <description>공개 출처 기반 매일 보안 브리핑</description>
     <language>ko</language>
-    <lastBuildDate>Sun, 27 Dec 2026 06:51:28 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 07:00:42 +0900</lastBuildDate>
+    <item>
+      <title>[팀그록-보안 동향 리포트] 2026-12-28(월)</title>
+      <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-28/</link>
+      <guid>https://taemire.github.io/teamgrok-secreport/issues/2026-12-28/</guid>
+      <pubDate>Mon, 28 Dec 2026 07:00:00 +0900</pubDate>
+      <description>긴급 알림 · 토스 보안 솔루션 공급망 침해 · 삼성전자 협력사 해킹 · 연세대 개인정보 유출 확인 · Vodafone·Rogers 고객정보 유출</description>
+    </item>
     <item>
       <title>[팀그록-보안 동향 리포트] 2026-12-27(일)</title>
       <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-27/</link>
