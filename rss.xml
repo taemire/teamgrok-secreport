@@ -5,7 +5,14 @@
     <link>https://taemire.github.io/teamgrok-secreport/</link>
     <description>공개 출처 기반 매일 보안 브리핑</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 29 Dec 2026 06:54:37 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 06:57:04 +0900</lastBuildDate>
+    <item>
+      <title>[팀그록-보안 동향 리포트] 2026-12-30(수)</title>
+      <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-30/</link>
+      <guid>https://taemire.github.io/teamgrok-secreport/issues/2026-12-30/</guid>
+      <pubDate>Wed, 30 Dec 2026 07:00:00 +0900</pubDate>
+      <description>긴급 알림 · KEV 신규 4건 · Citrix 단말 관리 클라우드 침해 · ByteDance UI-TARS 악용 · 카카오클라우드·법무부 유출</description>
+    </item>
     <item>
       <title>[팀그록-보안 동향 리포트] 2026-12-29(화)</title>
       <link>https://taemire.github.io/teamgrok-secreport/issues/2026-12-29/</link>
