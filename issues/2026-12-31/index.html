@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[팀그록-보안 동향 리포트] 2026-12-31(목)</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="긴급 알림 · KEV 신규 8건 · Oscar Health 810만여 명 유출 · 노란우산 민감정보 추가 유출"><link rel="icon" type="image/svg+xml" href="../../favicon.svg"><link rel="canonical" href="https://taemire.github.io/teamgrok-secreport/issues/2026-12-31/"><style>.js .reveal,.js .reveal.in{opacity:1!important;transform:none!important}</style>
+<style>
+:root{
+  --teal:#0F766E;--teal2:#14B8A6;--teal-ink:#115E59;--teal-soft:#F0FDFA;--teal-line:#99F6E4;
+  --ink:#1E293B;--muted:#475569;--faint:#475569;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;
+  --crit:#BE123C;--crit-bg:#FFF1F2;--warn:#B45309;--warn-bg:#FFFBEB;--ok:#0F766E;--ok-bg:#F0FDFA;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,118,110,.06);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{
+  font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.65;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  font-size:16px;
+}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:var(--teal);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline;color:var(--teal-ink)}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.82em;background:#F1F5F9;padding:1px 5px;border-radius:4px;color:#0F172A}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 16px 48px}
+.hero{
+  background:linear-gradient(160deg,#0F766E 0%,#0D9488 55%,#14B8A6 100%);
+  color:#fff;padding:28px 16px 32px;margin:0 -16px 20px;position:relative;overflow:hidden;
+}
+.hero svg.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:18px}
+.kicker{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;opacity:.9;margin-bottom:10px}
+.mark{width:22px;height:22px;flex:0 0 22px}
+h1{font-size:1.28rem;line-height:1.35;font-weight:800;letter-spacing:-.02em;word-break:keep-all}.nowrap{white-space:nowrap}
+.hero .meta{margin-top:10px;font-size:.78rem;line-height:1.55;opacity:.92;font-weight:500}
+.alert{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--crit-bg);border:1px solid #FECDD3;color:#9F1239;
+  border-radius:var(--radius);padding:12px 14px;margin:0 0 18px;box-shadow:var(--shadow);
+}
+.alert strong{display:block;font-size:.92rem}
+.alert p{font-size:.8rem;margin-top:2px;word-break:keep-all}
+.alert .dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--crit);margin-top:7px;box-shadow:0 0 0 4px rgba(190,18,60,.15)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(min-width:560px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 10px 11px;
+  text-align:center;box-shadow:var(--shadow);min-width:0;
+}
+.kpi .n{font-size:1.85rem;font-weight:800;letter-spacing:-.03em;color:var(--teal);line-height:1;font-variant-numeric:tabular-nums}
+.kpi .l{margin-top:5px;font-size:.68rem;color:var(--muted);font-weight:700;line-height:1.35;word-break:keep-all}
+.kpi.warn .n{color:var(--warn)}
+.kpi.crit .n{color:var(--crit)}
+.kpi.span2{grid-column:span 1}
+@media(max-width:559px){.kpi.span2{grid-column:span 2}}
+h2.sec{
+  display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;margin:28px 0 12px;
+  letter-spacing:-.02em;word-break:keep-all;
+}
+h2.sec .num{
+  flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:var(--teal);color:#fff;
+  font-size:.75rem;display:flex;align-items:center;justify-content:center;font-weight:800;
+}
+h3.subsec{font-size:.9rem;font-weight:800;color:var(--teal-ink);margin:14px 0 8px;letter-spacing:-.01em}
+.chart-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:8px}
+@media(min-width:620px){.chart-grid{grid-template-columns:220px 1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 14px 12px;box-shadow:var(--shadow);min-width:0;
+}
+.card h3{font-size:.78rem;font-weight:800;color:var(--teal-ink);letter-spacing:.04em;margin-bottom:10px;text-transform:uppercase}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:grid;grid-template-columns:72px minmax(0,1fr) 1.6em;align-items:center;gap:8px;font-size:.72rem}
+.bar-row .lab{color:var(--muted);font-weight:700;white-space:nowrap;overflow:visible;font-size:.68rem}
+.bar-row .track{height:8px;background:#E2E8F0;border-radius:99px;overflow:hidden;min-width:0}
+.bar-row .fill{display:block;height:8px;border-radius:99px;background:#0F766E;width:var(--w,0%);transform-origin:left center}
+.bar-row .fill.warn{background:#D97706}
+.bar-row .fill.crit{background:#BE123C}
+.bar-row .v{font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.cvss-list{display:flex;flex-direction:column;gap:9px}
+.cvss-item{min-width:0}
+.cvss-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.75rem;margin-bottom:4px}
+.cvss-top .cve{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cvss-top .sc{font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.cvss-track{height:8px;background:#F1F5F9;border-radius:99px;overflow:hidden}
+.cvss-fill{display:block;height:8px;border-radius:99px;width:var(--w,0%);background:#BE123C;transform-origin:left center}
+.cvss-fill.v90{background:#BE123C}
+.cvss-fill.v80{background:#C2410C}
+.cvss-fill.v70{background:#D97706}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.chip{display:inline-block;font-size:.62rem;font-weight:700;padding:2px 6px;border-radius:99px;background:#F1F5F9;color:var(--muted);letter-spacing:.01em;line-height:1.4}
+.chip.crit,.chip.kev,.chip.due{background:#FFF1F2;color:var(--crit)}
+.chip.warn,.chip.exploit{background:#FFF7ED;color:#C2410C}
+.chip.cvss{background:#F0FDFA;color:var(--teal-ink)}
+.chip.epss{background:#ECFEFF;color:#0E7490}
+.chip.att,.chip.attck{background:#F1F5F9;color:#334155;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.6rem}
+.item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;
+  box-shadow:var(--shadow);min-width:0;overflow:hidden;
+}
+.item>summary{
+  list-style:none;cursor:pointer;padding:12px 36px 12px 14px;position:relative;
+  font-weight:700;font-size:.9rem;line-height:1.4;word-break:keep-all;
+}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary::after{
+  content:"";position:absolute;right:14px;top:18px;width:8px;height:8px;
+  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+  transform:rotate(45deg);transition:transform .2s ease;
+}
+.item[open]>summary::after{transform:rotate(-135deg);top:22px}
+.item .body{padding:0 14px 14px;font-size:.84rem;color:#334155;border-top:1px solid #F1F5F9;padding-top:10px;word-break:keep-all}
+.item .body p+p{margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:.78rem}
+.links a{background:var(--teal-soft);padding:3px 8px;border-radius:6px;font-weight:700}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+nav.toc a{
+  font-size:.72rem;font-weight:700;background:#fff;border:1px solid var(--line);
+  padding:5px 9px;border-radius:99px;color:var(--teal-ink);box-shadow:0 1px 1px rgba(15,23,42,.04);
+}
+.foot{margin-top:28px;padding:16px 0 8px;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted);word-break:keep-all}
+/* motion */
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .bar-row .fill,.js .cvss-fill{animation:grow .9s ease both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(190,18,60,.15)}50%{box-shadow:0 0 0 7px rgba(190,18,60,.08)}}
+.alert .dot{animation:pulse 1.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.js .reveal,.js .reveal.in{opacity:1;transform:none;transition:none}
+  .bar-row .fill,.cvss-fill{animation:none;transform:none}
+  .alert .dot{animation:none}
+  .item>summary::after{transition:none}
+}
+.chip.pol{background:#EEF2FF;color:#4338CA}
+</style>
+</head>
+<body><nav aria-label="사이트" style="max-width:720px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700;background:#F8FAFC"><a href="../../index.html" style="color:#0F766E">← 팀그록 보안 동향 홈</a><a href="../../archive.html" style="color:#0F766E">아카이브·검색</a></nav>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2L4 5.5v6.1c0 5.05 3.41 9.77 8 10.9 4.59-1.13 8-5.85 8-10.9V5.5L12 2z" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="1.6"/>
+        <path d="M9 12l2 2 4.5-4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>DAILY SECURITY BRIEFING</span>
+    </div>
+    <h1>[팀그록-보안 동향 리포트] 2026-12-31(목)</h1>
+    <div class="meta">기준 기간: 2026-12-30 07:00 ~ 2026-12-31 07:00 KST · CISA KEV 2026.12.30판(총 1,882건, 12/30 신규 8건 · 기한 2027/1/2 또는 1/13) · NVD·CVE.org·FIRST EPSS·ATT&amp;CK 검증</div>
+    <svg class="wave" viewBox="0 0 1440 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0,12 C360,26 1080,-2 1440,12 L1440,24 L0,24 Z" fill="#F8FAFC"/></svg>
+  </header>
+
+  <div class="alert reveal">
+    <span class="dot" aria-hidden="true"></span>
+    <div>
+      <strong>긴급 알림 · KEV 신규 8건 · Oscar Health 810만여 명 유출 · 노란우산 민감정보 추가 유출</strong>
+      <p>CISA는 12월 30일(미국 시간) Trellix HX, PaperCut NG·MF, VMware vCenter 취약점 8건을 KEV에 올렸습니다. 미국 보험사 Oscar Health는 별개의 사고 3건으로 810만 명 이상의 정보가 유출됐다고 공개했습니다. 국내에서는 노란우산에서 주민등록번호와 건강 상담정보 등이 추가로 유출된 사실이 확인됐고, 다우오피스 메일을 쓰던 기업들의 이메일 백업 파일을 랜섬웨어 조직이 공개했습니다.</p>
+    </div>
+  </div>
+
+  <section class="kpis" aria-label="핵심 지표">
+    <div class="kpi reveal"><div class="n" data-count="8">8</div><div class="l">신규 KEV (12/30)<br>기한 2027/1/2 · 1/13</div></div>
+    <div class="kpi reveal"><div class="n" data-count="6">6</div><div class="l">취약점 · 벤더 권고<br>KEV · NetScaler · UniFi</div></div>
+    <div class="kpi warn reveal"><div class="n" data-count="6">6</div><div class="l">해외 침해 · 유출<br>Oscar Health · Apache · Coinbase</div></div>
+    <div class="kpi crit reveal"><div class="n" data-count="16">16</div><div class="l">국내 소식 · 규제<br>노란우산 · 케이뱅크 · 공정위</div></div>
+    <div class="kpi span2 reveal"><div class="n" data-count="5">5</div><div class="l">엔드포인트 · AI 보안<br>RPG Stealer · CrowdStrike · Unit 42</div></div>
+  </section>
+
+  <div class="chart-grid">
+    <div class="card reveal">
+      <h3>항목 구성</h3>
+      <div class="bars">
+        <div class="bar-row"><span class="lab">취약점·권고</span><div class="track"><span class="fill" style="--w:38%;width:38%"></span></div><span class="v">6</span></div>
+        <div class="bar-row"><span class="lab">해외 침해</span><div class="track"><span class="fill warn" style="--w:38%;width:38%"></span></div><span class="v">6</span></div>
+        <div class="bar-row"><span class="lab">국내 소식</span><div class="track"><span class="fill crit" style="--w:100%;width:100%"></span></div><span class="v">16</span></div>
+        <div class="bar-row"><span class="lab">AI·엔드포인트</span><div class="track"><span class="fill" style="--w:31%;width:31%"></span></div><span class="v">5</span></div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <h3>위험도 · 핵심 수치</h3>
+      <div class="cvss-list">
+        <div class="cvss-item"><div class="cvss-top"><span class="cve"><code>CVE-2026-107101</code> Trellix HX · 1/2 기한</span><span class="sc">10.0 CRITICAL</span></div><div class="cvss-track"><span class="cvss-fill v90" style="--w:100%;width:100%"></span></div></div><div class="cvss-item"><div class="cvss-top"><span class="cve"><code>CVE-2026-13403</code> Trellix HX · 1/2 기한</span><span class="sc">9.8 CRITICAL</span></div><div class="cvss-track"><span class="cvss-fill v90" style="--w:98%;width:98%"></span></div></div><div class="cvss-item"><div class="cvss-top"><span class="cve"><code>CVE-2026-19490</code> Citrix NetScaler</span><span class="sc">9.8 CRITICAL</span></div><div class="cvss-track"><span class="cvss-fill v90" style="--w:98%;width:98%"></span></div></div><div class="cvss-item"><div class="cvss-top"><span class="cve"><code>CVE-2026-160619</code> PaperCut MF · 1/2 기한</span><span class="sc">9.8 CRITICAL</span></div><div class="cvss-track"><span class="cvss-fill v90" style="--w:98%;width:98%"></span></div></div>
+      </div>
+      <div class="tags" style="margin-top:10px"><span class="chip crit">Oscar Health 810만여 명</span><span class="chip warn">ezTaxReturn 약 260만 명</span><span class="chip warn">티빙 연계정보 1,323만여 건</span><span class="chip">네오위즈 피망 56,926명</span></div>
+      </div>
+  </div>
+
+  <nav class="toc" aria-label="목차">
+    <a href="#s1">1. 취약점 (6)</a>
+    <a href="#s2">2. 해외 침해·유출 (6)</a>
+    <a href="#s3">3. 국내 소식 (16)</a>
+    <a href="#s31">3-1. 법안·규제 (6)</a>
+    <a href="#s4">4. 엔드포인트·AI (5)</a>
+    
+  <a href="#impl">5 시사점</a></nav>
+
+  <h2 class="sec" id="s1"><span class="num">1</span>취약점 · KEV · 벤더 보안 권고</h2>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">[CISA KEV 현황] 12/30 신규 8건 중 Trellix HX 3건…콘솔 인증 우회·명령 실행 취약점 연계 가능</div>
+      <div class="tags">
+        <span class="chip crit">KEV 신규</span>
+        <span class="chip crit">실제 악용</span>
+        <span class="chip epss">EPSS 107101 · 0.81%</span>
+        <span class="chip epss">EPSS 13403 · 0.68%</span>
+        <span class="chip epss">EPSS 107105 · 0.80%</span>
+        <span class="chip attck">T1190</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>CISA는 12월 30일(미국 시간, 12월 31일 00:51 KST 공개) 실제 악용 증거가 있는 취약점 8건을 KEV에 추가했습니다. KEV 목록은 총 1,882건입니다. 신규 항목 중 6건의 미국 연방기관 조치 기한은 2027년 1월 2일이고, PaperCut 2건은 1월 13일입니다.</p>
+      <p>Trellix HX Console의 <code>CVE-2026-107101</code>(NVD CVSS 3.1 10.0)는 Host 헤더 검증 미흡으로 인증을 우회해 보호된 정보에 접근할 수 있는 취약점입니다. <code>CVE-2026-13403</code>(9.8)는 인증이 필요 없는 PDF 생성 기능의 서버 측 요청 위조(SSRF)로 임의 명령 실행이 가능합니다. <code>CVE-2026-107105</code>(9.1)는 인증 없이 보안 콘텐츠 업데이트 디렉터리에 임의 파일을 올릴 수 있습니다. CISA는 세 취약점을 서로 연계할 수 있다고 설명했습니다.</p>
+      <p>오늘(12월 31일)은 12월 28일 등재된 SonicWall SMA1000, Six Apart Movable Type, Rocket Terminal Emulator 3건의 미국 연방기관 조치 기한입니다. EPSS는 12월 30일자 FIRST 자료입니다.</p>
+      <div class="links">
+        <a href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA 경보</a>
+        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV</a>
+        <a href="https://www.boannews.com/news/articleView.html?idxno=148347" target="_blank" rel="noopener">보안뉴스</a>
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210620" target="_blank" rel="noopener">데일리시큐</a>
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107101" target="_blank" rel="noopener">NVD CVE-2026-107101</a>
+        <a href="https://www.cve.org/CVERecord?id=CVE-2026-107101" target="_blank" rel="noopener">CVE.org CVE-2026-107101</a>
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13403" target="_blank" rel="noopener">NVD CVE-2026-13403</a>
+        <a href="https://www.cve.org/CVERecord?id=CVE-2026-13403" target="_blank" rel="noopener">CVE.org CVE-2026-13403</a>
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107105" target="_blank" rel="noopener">NVD CVE-2026-107105</a>
+        <a href="https://www.cve.org/CVERecord?id=CVE-2026-107105" target="_blank" rel="noopener">CVE.org CVE-2026-107105</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">[후속] PaperCut NG·MF 취약점 4건과 VMware vCenter 취약점, CISA KEV 등재</div>
+      <div class="tags">
+        <span class="chip crit">KEV 신규</span>
+        <span class="chip warn">후속</span>
+        <span class="chip epss">EPSS 160619 · 1.48%</span>
+        <span class="chip epss">EPSS 94182 · 0.76%</span>
+        <span class="chip epss">EPSS 149566 · 1.26%</span>
+        <span class="chip attck">T1190</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>어제 보고한 PaperCut의 긴급 패치와 관련해 <code>CVE-2026-94182</code>, <code>CVE-2026-160619</code>, <code>CVE-2026-160616</code>, <code>CVE-2026-160618</code> 등 4건이 KEV에 추가됐고, NVD 분석도 완료됐습니다. 점수는 모두 NVD CVSS 3.1 기준입니다.</p>
+      <p><code>CVE-2026-94182</code>(9.8)는 인증 없는 원격 공격자가 유효한 인증 토큰을 얻을 수 있고, <code>CVE-2026-160619</code>(9.8)는 변조된 파일의 역직렬화로 Application Server 권한에서 코드를 실행할 수 있습니다. 두 건의 기한은 2027년 1월 2일입니다. 일반 인증 사용자가 보안 설정을 바꿀 수 있는 <code>CVE-2026-160616</code>(6.5)와 권한 있는 공격자가 임의 위치에 파일을 쓸 수 있는 <code>CVE-2026-160618</code>(4.9)의 기한은 1월 13일입니다.</p>
+      <p>Broadcom VMware vCenter의 <code>CVE-2026-149566</code>도 KEV에 올랐으며 기한은 1월 2일입니다. 네트워크에 접근할 수 있는 관리자 권한의 공격자가 sendmail 작업 절차에서 임의 명령을 실행할 수 있습니다. NVD에 등록된 점수는 VMware가 제공한 CVSS 3.1 7.2입니다.</p>
+      <div class="links">
+        <a href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA 경보</a>
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210608" target="_blank" rel="noopener">데일리시큐</a>
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94182" target="_blank" rel="noopener">NVD CVE-2026-94182</a>
+        <a href="https://www.cve.org/CVERecord?id=CVE-2026-94182" target="_blank" rel="noopener">CVE.org CVE-2026-94182</a>
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160619" target="_blank" rel="noopener">NVD CVE-2026-160619</a>
+        <a href="https://www.cve.org/CVERecord?id=CVE-2026-160619" target="_blank" rel="noopener">CVE.org CVE-2026-160619</a>
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160616" target="_blank" rel="noopener">NVD CVE-2026-160616</a>
+        <a href="https://www.cve.org/CVERecord?id=CVE-2026-160616" target="_blank" rel="noopener">CVE.org CVE-2026-160616</a>
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160618" target="_blank" rel="noopener">NVD CVE-2026-160618</a>
+        <a href="https://www.cve.org/CVERecord?id=CVE-2026-160618" target="_blank" rel="noopener">CVE.org CVE-2026-160618</a>
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149566" target="_blank" rel="noopener">NVD CVE-2026-149566</a>
+        <a href="https://www.cve.org/CVERecord?id=CVE-2026-149566" target="_blank" rel="noopener">CVE.org CVE-2026-149566</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">Citrix NetScaler 인증 우회 취약점 대량 공격…한국 포함 여러 국가 장비에서 취약점 확인</div>
+      <div class="tags">
+        <span class="chip crit">실제 악용</span>
+        <span class="chip crit">CVSS 9.8</span>
+        <span class="chip epss">EPSS 19490 · 74.24%</span>
+        <span class="chip ">기존 KEV</span>
+        <span class="chip attck">T1190</span>
+        <span class="chip attck">T1595</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>SOCRadar는 12월 24일 한 공격자가 69개국의 Citrix NetScaler 장비 9,337개를 대상으로 <code>CVE-2026-19490</code> 취약 여부를 검사했다고 분석했습니다. 이 인증 우회 취약점은 Citrix가 2026년 8월 패치했고, 9월 9일 KEV에 등재됐습니다. NVD CVSS 3.1은 9.8이며 EPSS는 74.24%입니다.</p>
+      <p>검사한 장비 중 98개가 취약했고, 이 가운데 94개에서 8초간의 실행으로 유효한 세션 쿠키가 반환됐습니다. 공격자는 세션을 확보한 뒤 root 권한으로 실행되는 악성 페이로드를 설치하기 시작했습니다. 취약한 장비는 독일, 대만, 홍콩, 오스트리아, 프랑스, 스페인, 스위스, 한국, 아랍에미리트 등에 주로 분포했습니다.</p>
+      <div class="links">
+        <a href="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html" target="_blank" rel="noopener">The Hacker News</a>
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210604" target="_blank" rel="noopener">데일리시큐</a>
+        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV</a>
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19490" target="_blank" rel="noopener">NVD CVE-2026-19490</a>
+        <a href="https://www.cve.org/CVERecord?id=CVE-2026-19490" target="_blank" rel="noopener">CVE.org CVE-2026-19490</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">Ubiquiti, UniFi OS 취약점 10건 수정…라우터·게이트웨이·방화벽 인증 우회 가능</div>
+      <div class="tags">
+        <span class="chip warn">네트워크 장비</span>
+        <span class="chip crit">CVSS 9.6</span>
+        <span class="chip epss">EPSS 162355 · 0.52%</span>
+        <span class="chip epss">EPSS 162357 · 0.66%</span>
+        <span class="chip attck">T1190</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>The Hacker News에 따르면 Ubiquiti는 UniFi OS의 보안 취약점 10건을 수정하는 업데이트를 배포했습니다. <code>CVE-2026-162355</code>(CVSS 9.6)와 <code>CVE-2026-162356</code>(9.6)는 네트워크에 접근할 수 있는 낮은 권한의 공격자가 외부 디렉터리의 사용자 계정을 무단 변경하는 데 쓰일 정보를 얻을 수 있는 취약점입니다.</p>
+      <p><code>CVE-2026-162357</code>(9.0)는 세션 격리 문제로, 특정 조건에서 인증을 우회해 장비에 접근할 수 있습니다. Dream Machine, Dream Router, Cloud Gateway, Enterprise Firewall 등 여러 제품군은 6.1.13 이상에서 수정됐습니다. <code>CVE-2026-162355</code>와 <code>CVE-2026-162357</code>은 NVD 분석 전 상태이며 점수는 제조사 측 등록값이고, 두 건 모두 현재 KEV에는 없습니다.</p>
+      <div class="links">
+        <a href="https://thehackernews.com/2026/12/ubiquiti-patches-critical.html" target="_blank" rel="noopener">The Hacker News</a>
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162355" target="_blank" rel="noopener">NVD CVE-2026-162355</a>
+        <a href="https://www.cve.org/CVERecord?id=CVE-2026-162355" target="_blank" rel="noopener">CVE.org CVE-2026-162355</a>
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162357" target="_blank" rel="noopener">NVD CVE-2026-162357</a>
+        <a href="https://www.cve.org/CVERecord?id=CVE-2026-162357" target="_blank" rel="noopener">CVE.org CVE-2026-162357</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">Linux glibc 로컬 권한 상승 취약점…주요 배포판 기본 설치 환경에서 root 권한 획득 가능</div>
+      <div class="tags">
+        <span class="chip warn">CVSS 7.8</span>
+        <span class="chip ">Linux</span>
+        <span class="chip epss">EPSS 136270 · 0.25%</span>
+        <span class="chip attck">T1068</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>BleepingComputer에 따르면 Wakefield 연구진은 glibc의 <code>CVE-2026-136270</code>을 공개했습니다. 로컬 권한만 있는 사용자가 root 권한을 얻을 수 있으며, 언어 번역 파일이 설치된 glibc 기반 Linux가 영향을 받습니다. 연구진은 Debian, Ubuntu Desktop, RHEL 8·9, Amazon Linux 2023 등의 기본 설치 환경에서 확인했습니다.</p>
+      <p>glibc 프로젝트는 12월 8일 공식 패치를 냈고, 관리자는 각 배포판의 패키지 관리자로 업데이트해야 합니다. musl을 쓰는 Alpine Linux와 언어 파일이 없는 최소 이미지는 영향을 받지 않습니다. 연구진의 개념 증명 코드는 아직 공개되지 않았다고 밝혔습니다. 현재 KEV에는 없습니다. CVSS 7.8은 NVD에 등록된 제3자 점수이고 NVD 분석은 대기 중입니다.</p>
+      <div class="links">
+        <a href="https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/" target="_blank" rel="noopener">BleepingComputer</a>
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136270" target="_blank" rel="noopener">NVD CVE-2026-136270</a>
+        <a href="https://www.cve.org/CVERecord?id=CVE-2026-136270" target="_blank" rel="noopener">CVE.org CVE-2026-136270</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">주요 벤더(PANW·CrowdStrike·Cato·Zscaler) 제품 보안 권고 현황</div>
+      <div class="tags">
+        <span class="chip ">PANW</span>
+        <span class="chip ">CrowdStrike</span>
+        <span class="chip ">Cato</span>
+        <span class="chip ">Zscaler</span>
+        <span class="chip ">확인 범위 내 신규 고위험 권고 없음</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>Palo Alto Networks 보안 권고 RSS의 최신 항목은 12월 24일 PAN-OS 오픈소스 CVE 영향 평가(정보성)입니다. Palo Alto Networks 상태 페이지에서 가장 최근에 등록된 장애는 12월 21일(미국 시간) 건입니다.</p>
+      <p>CrowdStrike 보안 권고 목록의 첫 두 항목은 기존 CVE-2026-40058(Falcon Sensor for Windows)과 CVE-2026-40050(LogScale)입니다. Cato Networks 지식 문서의 보안 공지 목록에서 가장 최근 날짜는 12월 22일이며, 첫 항목은 Cato Client for Linux의 CVE-2026-76204입니다.</p>
+      <p>Zscaler 신뢰 상태 페이지에서 불러온 클라우드 애플리케이션 알림은 9월 5일 업데이트가 가장 위에 있었으나, 보안 권고와 장애 목록은 확인하지 못했습니다. 이번 기간 NVD에서 네 벤더 이름으로 검색한 수정·신규 CVE는 없었고, 12월 30일 KEV 신규 8건에도 네 벤더의 제품은 없습니다.</p>
+      <div class="links">
+        <a href="https://security.paloaltonetworks.com/" target="_blank" rel="noopener">PANW 보안 권고</a>
+        <a href="https://www.crowdstrike.com/en-us/security-advisories/" target="_blank" rel="noopener">CrowdStrike 보안 권고</a>
+        <a href="https://knowledge.catonetworks.com/docs/security-announcements-1" target="_blank" rel="noopener">Cato 보안 공지</a>
+      </div>
+    </div>
+  </details>
+
+
+
+  <h2 class="sec" id="s2"><span class="num">2</span>침해사고 · 랜섬웨어 · 데이터 유출 (해외)</h2>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">미국 건강보험사 Oscar Health, 별도 사고 3건으로 가입자 810만여 명 개인·의료정보 유출</div>
+      <div class="tags">
+        <span class="chip crit">의료정보 유출</span>
+        <span class="chip warn">계정 탈취</span>
+        <span class="chip attck">T1078</span>
+        <span class="chip attck">T1133</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>SecurityWeek에 따르면 Oscar Health는 서로 다른 세 건의 사고로 810만 명 이상의 개인정보와 건강보험 정보가 유출됐다고 공개했습니다. 회사는 대부분 한 건의 사고에만 영향을 받았다고 밝혔으며, 사고 사이의 연관성은 설명하지 않았습니다.</p>
+      <p>11월에는 직원 계정이 무단 사용돼 가입자 정보가 복사됐고, 의료기관 포털에 허위 계정이 등록돼 자격 정보 조회와 허위 보험 청구가 있었습니다. 회사는 해당 허위 청구를 취소했습니다. 12월 12일 무렵에는 외부에서 유출된 의료기관·보험 중개인·가입자 계정 정보가 포털 로그인에 사용된 사실을 발견하고 해당 계정의 비밀번호를 모두 초기화했습니다.</p>
+      <p>사고별로 이름, 주소, 연락처, 생년월일, 사회보장번호, 진단 등 진료 정보, 보험 가입·청구 정보가 포함됐습니다.</p>
+      <div class="links">
+        <a href="https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/" target="_blank" rel="noopener">SecurityWeek</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">Apache 소프트웨어 재단, 공개 Syncope 데모 서버를 통해 내부 시스템·백업 침해…자격증명 교체</div>
+      <div class="tags">
+        <span class="chip crit">오픈소스 공급망</span>
+        <span class="chip warn">자격증명 탈취</span>
+        <span class="chip attck">T1190</span>
+        <span class="chip attck">T1552</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>Apache Software Foundation(ASF)은 공격자가 공개된 Apache Syncope 데모 서버의 고위험 취약점 <code>CVE-2026-149407</code>을 악용해 내부 시스템 일부와 백업, 저장된 자격증명에 접근했다고 공개했습니다. ASF는 12월 8일 무단 접근을 발견했습니다.</p>
+      <p>ASF는 노출됐을 수 있는 자격증명을 교체하고 데모 서버를 중단했습니다. 직접 영향을 받은 프로젝트와 개인에게 알렸으며, 현재까지 ASF 프로젝트의 소스 코드나 배포본이 노출된 증거는 찾지 못했다고 밝혔습니다.</p>
+      <div class="links">
+        <a href="https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/" target="_blank" rel="noopener">BleepingComputer</a>
+        <a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html" target="_blank" rel="noopener">The Hacker News</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">미국 세금 신고 서비스 ezTaxReturn, 이용자 약 260만 명의 사회보장번호·소득 자료 유출</div>
+      <div class="tags">
+        <span class="chip crit">금융·세금 정보</span>
+        <span class="chip attck">T1005</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>SecurityWeek가 미국 오리건주와 위스콘신주에 공개된 자료를 확인한 결과, 온라인 세금 신고 서비스 ezTaxReturn에서 12월 10일 발생한 사고로 약 260만 명의 이용자가 영향을 받았습니다. 위스콘신주 자료에 따르면 공개 통지는 12월 21일이었습니다.</p>
+      <p>유출 정보에는 이름, 사회보장번호, W-2 서식의 임금·소득 정보와 기타 세금 문서가 포함됩니다. SecurityWeek는 사고 원인을 확인하지 못했고, 기사 작성 시점까지 회사의 공식 성명도 찾지 못했다고 전했습니다.</p>
+      <div class="links">
+        <a href="https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/" target="_blank" rel="noopener">SecurityWeek</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">Coinbase, Solana 입금 처리 오류 악용으로 회사 자금 8,750만 달러 탈취…이용자 자산은 피해 없어</div>
+      <div class="tags">
+        <span class="chip crit">가상자산</span>
+        <span class="chip ">업무 로직 오류</span>
+        <span class="chip attck">T1657</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>Coinbase는 크리스마스에 공격자가 Solana 입금 처리 과정의 오류를 악용해 회사 자금 약 8,750만 달러를 탈취했다고 밝혔습니다. Coinbase에 따르면 이용자 자금에는 영향이 없었고, 시스템에 대한 무단 접근도 없었습니다.</p>
+      <p>회사는 진행 중이던 공격을 멈추고 관련 계정을 차단했으며 오류를 수정했다고 설명했습니다. BleepingComputer에 따르면 공격자는 54개 계정을 통해 수백 건의 가짜 입금이 반영되도록 했습니다.</p>
+      <div class="links">
+        <a href="https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/" target="_blank" rel="noopener">BleepingComputer</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">이탈리아 금융권 IT 위탁사 침해…금융사 약 30곳 영향 추정, 전 이용자 신분증 정보도 노출 가능</div>
+      <div class="tags">
+        <span class="chip crit">금융 공급망</span>
+        <span class="chip ">신분증 정보</span>
+        <span class="chip attck">T1199</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>데일리시큐에 따르면 이탈리아 금융회사들이 공동으로 이용하는 IT 서비스 업체 엑스체인징 이탈리아에서 개인정보가 담긴 파일이 무단 복사됐습니다. 증권사 삭소 SIM은 9월 30일부터 10월 2일까지 감독당국 보고 업무를 위탁한 문서 교환 시스템에 침입이 있었으며, 영향이 금융사 약 30곳에 이를 것으로 보고 있습니다.</p>
+      <p>복사된 파일에는 현재 및 과거 이용자의 이름, 납세자 식별번호, 생년월일, 주소, 신분증 정보가 포함됐을 수 있습니다. 삭소 SIM은 계좌와 로그인 정보에는 직접적인 영향이 없었고, 12월 21일 기준 자료가 공개되거나 사기에 쓰인 증거는 없다고 밝혔습니다.</p>
+      <div class="links">
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210621" target="_blank" rel="noopener">데일리시큐</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">싱가포르 HIV 예방·치료 기관, 검사 등록 시스템 침해 주장과 금전 요구 공개</div>
+      <div class="tags">
+        <span class="chip warn">민감정보</span>
+        <span class="chip ">사실 확인 중</span>
+        <span class="chip attck">T1190</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>The Record에 따르면 싱가포르 비영리단체 Action for AIDS는 익명 검사 및 이동 검사 서비스의 등록 시스템에서 데이터를 가져갔다는 주장과 함께 금전 요구를 받았다고 12월 29일 밝혔습니다. 단체는 당국과 주장의 사실 여부를 조사하고 있으며, 영향받은 이용자에게 정보 노출 가능성을 알리기 시작했습니다.</p>
+      <p>12월 22일 이후 싱가포르에서는 국영 복권, 여러 금융회사, 병원과 대형 의료기관도 해킹 사실을 발표했습니다. 당국은 이 공격들에 AI가 사용됐을 가능성을 언급했습니다.</p>
+      <div class="links">
+        <a href="https://therecord.media/singapore-cyberattacks-hiv-ai" target="_blank" rel="noopener">The Record</a>
+      </div>
+    </div>
+  </details>
+
+
+
+  <h2 class="sec" id="s3"><span class="num">3</span>국내 소식 · 침해사고 · 정보유출</h2>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">[후속] 노란우산, 주민등록번호·여권번호·건강 상담정보까지 추가 유출</div>
+      <div class="tags">
+        <span class="chip crit">고유식별정보</span>
+        <span class="chip crit">민감정보</span>
+        <span class="chip attck">T1190</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>중소기업중앙회는 12월 30일 노란우산 홈페이지에서 11월 10일 발생한 침해사고를 정밀 조사하는 과정에서 유출 대상과 항목이 추가로 확인됐다고 밝혔습니다. 11월 18일에는 개인정보와 계약정보 등 36만여 건의 유출을 발표한 바 있습니다.</p>
+      <p>추가 항목은 주민등록번호, 운전면허번호, 여권번호, 외국인등록번호, 매출금액 등이며 법률·세무·건강 관련 자문 및 상담내역도 포함됩니다. 추가 피해 인원과 기존 36만여 건과의 중복 여부는 공개되지 않았습니다. 중앙회는 공격 IP를 차단하고 접근통제를 강화했다고 밝혔습니다.</p>
+      <div class="links">
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210622" target="_blank" rel="noopener">데일리시큐</a>
+        <a href="https://www.yna.co.kr/view/AKR20261230091052030" target="_blank" rel="noopener">연합뉴스</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">랜섬웨어 조직, 국내 기업 5곳 임직원 메일 백업 공개…보안뉴스 “모두 다우오피스 메일 이용”</div>
+      <div class="tags">
+        <span class="chip crit">랜섬웨어</span>
+        <span class="chip warn">위탁 서비스</span>
+        <span class="chip attck">T1199</span>
+        <span class="chip attck">T1530</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>보안뉴스는 30일 랜섬웨어 조직 메타인크립터(MetaEncryptor)가 한싹, KCC정보통신, 아이커머, 두원정공, 신우ENG 등 기업 5곳을 공격했다고 주장한 뒤, 협상이 이뤄지지 않자 이메일 백업 파일을 공개했다고 보도했습니다. 공개 파일은 각 기업 구성원 한 명의 메일 백업으로 추정됩니다.</p>
+      <p>보안뉴스가 메일 서버를 조회한 결과 5곳 모두 같은 IP의 다우오피스 메일 서버에 연결됐습니다. 한 피해 기업 관계자는 공개 파일에 적힌 주소가 재직 중인 임직원의 것이며 유출 범위를 파악하고 있다고 말했습니다. 지난 10~11월 다우오피스 침해사고와의 연관성은 확인되지 않았습니다.</p>
+      <div class="links">
+        <a href="https://www.boannews.com/news/articleView.html?idxno=148367" target="_blank" rel="noopener">보안뉴스</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">하나은행, 인도네시아 현지법인에서 14억 원 비정상 자금이체 발생…해킹 가능성 조사</div>
+      <div class="tags">
+        <span class="chip crit">금융</span>
+        <span class="chip warn">원인 조사 중</span>
+        <span class="chip attck">T1657</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>하나은행은 30일 인도네시아 현지법인의 뱅킹시스템에서 14억 원 규모의 비정상 자금이체가 발생했다고 공시했습니다. 현지법인은 13일 비대면 뱅킹 시스템에서 외부의 비정상 접근으로 추정되는 이체를 확인했습니다.</p>
+      <p>하나은행은 즉시 거래를 정지하고 접근을 차단해 현재까지 확인된 금전적 피해는 없다고 설명했습니다. 해킹 가능성을 염두에 두고 원인을 조사 중이며, 해외 지역 접속 차단, 이체 인증 검증 강화, 전체 운영서버 보안 점검을 시행했다고 밝혔습니다.</p>
+      <div class="links">
+        <a href="https://www.yna.co.kr/view/AKR20261230166300002" target="_blank" rel="noopener">연합뉴스</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">[후속] 케이뱅크, 한국신용카드결제 해킹으로 이용자 카드번호 유출…무료 재발급 권고</div>
+      <div class="tags">
+        <span class="chip warn">금융 공급망</span>
+        <span class="chip ">카드번호</span>
+        <span class="chip attck">T1199</span>
+        <span class="chip attck">T1078</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>파이낸셜뉴스는 30일 지급결제 전문기업 한국신용카드결제의 해킹으로 케이뱅크 이용자 일부의 카드번호가 유출됐다고 보도했습니다. 한국신용카드결제에서는 12일 결제·정산 관리 시스템 '스마트RPA'의 관리자 계정이 탈취돼 개인정보가 유출된 바 있습니다.</p>
+      <p>케이뱅크는 자체 시스템이 해킹된 것은 아니라고 밝혔습니다. 해당 카드에 24시간 이상거래탐지시스템을 적용하고, 이용자에게 카드 정지와 무료 재발급을 권고하고 있습니다.</p>
+      <div class="links">
+        <a href="https://www.fnnews.com/news/202612301621026399" target="_blank" rel="noopener">파이낸셜뉴스</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">KG스틸 업무시스템 3곳 해킹…주민등록번호·계좌번호·비밀번호 등 유출</div>
+      <div class="tags">
+        <span class="chip crit">고유식별정보</span>
+        <span class="chip ">제조업</span>
+        <span class="chip attck">T1190</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>데일리시큐가 인용한 보도에 따르면 KG스틸은 12월 24일 비즈플라자, 전자구매시스템, 안전보건시스템에서 외부의 불법 접근으로 개인정보가 유출된 사실을 확인했습니다.</p>
+      <p>유출 항목에는 시스템별로 이름과 연락처 외에 주민등록번호, 계좌번호, 예금주 정보, 과거 회원의 비밀번호 등이 포함됐습니다. KG스틸은 비정상 접속 차단, 일부 시스템의 외부 접속 제한, 접근권한 강화 등을 진행하고 있습니다.</p>
+      <div class="links">
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210598" target="_blank" rel="noopener">데일리시큐</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">[후속] 매트릭스클라우드 해킹, 와디즈로 피해 확대…SQL 인젝션으로 전화번호 등 유출</div>
+      <div class="tags">
+        <span class="chip warn">공급망</span>
+        <span class="chip ">SQL 인젝션</span>
+        <span class="chip attck">T1190</span>
+        <span class="chip attck">T1199</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>와디즈는 12월 29일 상담 솔루션 위탁업체 매트릭스클라우드의 서버가 공격받아 일부 이용자 정보가 유출됐다고 공지했습니다. 와디즈에 따르면 공격자는 12월 25일 SQL 인젝션 취약점으로 침입해 음성 텍스트 변환 기록의 파일명 목록을 가져갔습니다.</p>
+      <p>유출 항목은 전화번호, 통화 식별번호, 통화 날짜입니다. 와디즈는 이름, 주소, 상담 내용, 녹음 음성은 유출되지 않았다고 밝혔으며 유출 건수는 공개하지 않았습니다.</p>
+      <div class="links">
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210597" target="_blank" rel="noopener">데일리시큐</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">[후속] 네오위즈 피망, 클라우드 접근 키 악용 유출 규모 56,926명으로 확인</div>
+      <div class="tags">
+        <span class="chip warn">클라우드 접근 키</span>
+        <span class="chip attck">T1078.004</span>
+        <span class="chip attck">T1530</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>청년일보는 30일 네오위즈 게임 포털 피망에서 회원 56,926명의 개인정보가 유출됐다고 보도했습니다. 네오위즈는 전날 홈페이지에 사고를 공지했습니다.</p>
+      <p>공격자는 클라우드 접근 키로 클라우드 저장소의 일부 파일을 외부로 전송했으며, 회사는 유출 시점을 12월 10일경으로 파악했습니다. 유출 정보는 회원번호, 연계정보(CI), 일부 이용자의 중복가입확인정보(DI)이고 탈퇴 계정도 포함됐습니다. 네오위즈는 이름, 비밀번호, 결제정보, 주민등록번호 등은 유출되지 않았다고 설명했습니다.</p>
+      <div class="links">
+        <a href="https://www.youthdaily.co.kr/news/article.html?no=231814" target="_blank" rel="noopener">청년일보</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">믹스패널 침해로 에어프레미아·라이키·탈잉 이용자 정보 유출…외부 분석 서비스 통한 공급망 사고</div>
+      <div class="tags">
+        <span class="chip warn">SaaS 공급망</span>
+        <span class="chip attck">T1190</span>
+        <span class="chip attck">T1199</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>믹스패널이 공개한 자료에 따르면 공격자는 11월 26일 미디어 파일 업로드 기능에서 외부 오픈소스 소프트웨어의 취약점을 악용했습니다. 믹스패널은 나흘 뒤인 11월 30일 의심스러운 활동을 탐지했고 12월 4일부터 피해 기업에 통지했습니다.</p>
+      <p>데일리시큐는 30일 국내에서 에어프레미아, 라이키, 탈잉의 유출이 확인됐다고 정리했습니다. 라이키는 이용자 60명의 회원 식별번호, 닉네임 등이 유출됐다고 밝혔습니다. 탈잉의 피해 인원은 101명으로 파악됐으나, 데일리시큐는 탈잉의 공식 공지 원문은 확보하지 못했다고 전했습니다.</p>
+      <div class="links">
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210609" target="_blank" rel="noopener">데일리시큐</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">[후속] 법무부, 출입국·이민행정 시스템 전면 개편…2029년까지 320억 원 투입</div>
+      <div class="tags">
+        <span class="chip warn">공공기관</span>
+        <span class="chip ">재발 방지</span>
+        <span class="chip attck">T1190</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>법무부는 30일 개인정보 유출 사고에 따라 2027년부터 비자포털, 하이코리아, 사회통합정보망 등을 하나의 플랫폼으로 통합한다고 밝혔습니다. 2029년까지 총 320억 원을 투입하며 2027년 예산은 144억 원입니다.</p>
+      <p>법무부는 유출 대상자에게 사고와 2차 피해 예방 방법을 통지했으며 개인정보보호위원회 조사와 경찰 수사에 협조하고 있다고 밝혔습니다. 비회원 정보 조회 서비스는 본인확인 절차 강화 등 보안조치를 마친 뒤 다시 운영합니다.</p>
+      <div class="links">
+        <a href="https://www.yna.co.kr/view/AKR20261230169800004" target="_blank" rel="noopener">연합뉴스</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">기타 국내 침해…리테일테크 랜섬웨어, 골마켓·렛유인 개인정보 유출</div>
+      <div class="tags">
+        <span class="chip warn">랜섬웨어</span>
+        <span class="chip ">접근통제</span>
+        <span class="chip attck">T1486</span>
+        <span class="chip attck">T1190</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>리테일테크는 12월 23일 운영이 중단된 업무시스템 2곳의 데이터베이스가 랜섬웨어로 암호화된 것을 확인했습니다. 이름, 휴대전화번호, 이메일, 주소가 훼손되거나 유출됐을 가능성이 있으며, 실제 외부 유출 여부는 조사 중입니다.</p>
+      <p>골마켓은 12월 27일 약 3시간 35분 동안의 비정상 접근으로 회원의 가입일, 이메일 주소, 휴대전화번호, 아이디, 암호화된 비밀번호가 유출됐다고 공지했습니다.</p>
+      <p>렛유인은 12월 30일 회원정보 관리 기능의 접근 권한 검증이 부족해 28일 이름, 아이디, 휴대전화번호가 담긴 회원 명단이 유출됐다고 밝혔습니다. 회사는 취약점을 수정하고 로그인 인증키와 서버·데이터베이스 접속정보를 변경했습니다.</p>
+      <div class="links">
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210599" target="_blank" rel="noopener">데일리시큐 · 리테일테크</a>
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210603" target="_blank" rel="noopener">데일리시큐 · 골마켓</a>
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210611" target="_blank" rel="noopener">데일리시큐 · 렛유인</a>
+      </div>
+    </div>
+  </details>
+
+
+
+  <h3 class="subsec" id="s31">3-1. 관련 법안 · 규제</h3>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">공정위, 포털·간편결제 7곳의 개인정보 유출·서비스 장애 면책 약관 시정</div>
+      <div class="tags">
+        <span class="chip pol">공정위</span>
+        <span class="chip ">이용약관</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>공정거래위원회는 30일 네이버·카카오·다음·구글 등 포털 4곳과 네이버페이·카카오페이·구글페이 간편결제 3곳의 약관을 심사해 10개 유형의 불공정 조항을 시정하도록 했다고 밝혔습니다.</p>
+      <p>시정 대상에는 6개 사업자가 개인정보 관리 책임을 면제하거나 제한한 조항, 분산서비스거부(DDoS) 공격이나 데이터센터 장애 등 서비스 장애에 대해 일률적으로 책임을 면제한 조항이 포함됐습니다. 연합뉴스는 개인정보보호법 등에 따라 사업자가 고의·과실이 없음을 입증하지 못하면 손해배상 책임을 면할 수 없다고 전했습니다.</p>
+      <div class="links">
+        <a href="https://www.yna.co.kr/view/AKR20261230071800002" target="_blank" rel="noopener">연합뉴스</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">방미통위, 연계정보 1,323만여 건 유출된 티빙에 과태료 1,125만 원·시정명령</div>
+      <div class="tags">
+        <span class="chip pol">정보통신망법</span>
+        <span class="chip crit">제재</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>방송미디어통신위원회는 30일 연계정보(CI) 1,323만 5,452건이 유출된 티빙에 과태료 1,125만 원과 시정명령을 의결했다고 밝혔습니다. 6~8월 특별점검에서 정보통신망법 제23조의6 제2항의 연계정보 안전조치 의무를 1년 이상 이행하지 않은 사실이 확인됐습니다.</p>
+      <p>위반 사항은 연계정보의 안전한 처리를 위한 내부규정, 취급자 제한과 정기교육·점검, 침해사고 접수 및 대응절차에 관한 것입니다. 방미통위는 장기간의 미이행과 대규모 유출을 고려해 과태료를 50% 가중했습니다.</p>
+      <div class="links">
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210616" target="_blank" rel="noopener">데일리시큐</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">개인정보위 등 관계부처, 공공기관 AI 에이전트 전화상담 긴급 가이드라인 마련</div>
+      <div class="tags">
+        <span class="chip pol">개인정보보호</span>
+        <span class="chip ">AI 에이전트</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>개인정보보호위원회는 30일 행정안전부, 고용노동부, 과학기술정보통신부, 중소벤처기업부 등과 공공기관의 AI 에이전트 전화상담 대응을 위한 긴급 가이드라인을 마련했다고 밝혔습니다.</p>
+      <p>상담사는 본인확인이 필요한 문의를 AI 에이전트가 하면 답변하지 않고, 이용자가 직접 문의하거나 다른 방법으로 조회하도록 안내합니다. 법령이나 행정절차 같은 일반적인 질의에는 상담할 수 있습니다. 정부는 주요 개인 AI 에이전트 서비스의 주간 이용자가 10월 약 2만 3,000명에서 12월 약 117만 명으로 늘었다고 설명했습니다.</p>
+      <div class="links">
+        <a href="https://www.dailysecu.com/news/articleView.html?idxno=210617" target="_blank" rel="noopener">데일리시큐</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">과기정통부, 인공지능기본법 고영향 AI 자율 검·인증 활용안내서 배포</div>
+      <div class="tags">
+        <span class="chip pol">인공지능기본법</span>
+        <span class="chip ">고영향 AI</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>과학기술정보통신부는 30일 AI 신뢰성 얼라이언스와 함께 '고영향 인공지능 신뢰성 검·인증 활용안내서'를 발간했다고 밝혔습니다. 한국정보통신기술협회(TTA)와 민간 검·인증기관이 참여했습니다.</p>
+      <p>안내서는 인공지능기본법 제34조의 위험관리, 산출 결과와 학습 데이터 설명, 이용자 보호, 사람의 관리·감독, 문서 작성·보관 등 5대 책무의 평가 기준을 구체화했습니다. 금융·채용·의료 등 AI를 개발하거나 이용하는 사업자의 역할도 구분했습니다.</p>
+      <div class="links">
+        <a href="https://www.boannews.com/news/articleView.html?idxno=148363" target="_blank" rel="noopener">보안뉴스</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">[시행 예정] 내일 1월 1일부터 코스피·코스닥 전체 상장사 정보보호 공시 의무화</div>
+      <div class="tags">
+        <span class="chip pol">정보보호산업법</span>
+        <span class="chip ">2027/1/1 시행</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>과학기술정보통신부의 10월 20일 발표에 따르면, 정보보호 공시 의무 대상을 넓히는 정보보호산업법 시행령 개정안이 2027년 1월 1일 시행됩니다. 매출액 규모와 관계없이 코스피·코스닥 전체 상장사가 대상이 됩니다.</p>
+      <p>정보보호 공시는 기업의 정보보호 투자와 인력, 인증·평가·점검 및 활동 현황 등을 공개하는 제도입니다.</p>
+      <div class="links">
+        <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148973964" target="_blank" rel="noopener">대한민국 정책브리핑</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">정부, 국무총리실 산하 '사이버안보처' 구성 추진 보도</div>
+      <div class="tags">
+        <span class="chip pol">사이버안보</span>
+        <span class="chip ">추진 단계</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>보안뉴스는 30일 정부가 국무총리실 산하에 사이버안보처를 구성하는 방향으로 사이버안보 총괄 기구를 추진하고 있다고 보도했습니다. 전자신문도 같은 날 국무총리실 산하 사이버안보처 신설이 유력하다고 전했습니다.</p>
+      <p>보안뉴스에 따르면 기존에는 과학기술정보통신부와 KISA, 금융감독원, 국가정보원, 개인정보보호위원회 등으로 조사와 대응이 나뉘어 있었습니다. 취재에 응한 관계자들은 각 기관의 역할은 유지하면서 침해 대응과 조사를 일원화하는 방향으로 논의 중이라고 전했습니다. 정부의 공식 확정 발표는 기사에 언급되지 않았습니다.</p>
+      <div class="links">
+        <a href="https://www.boannews.com/news/articleView.html?idxno=148369" target="_blank" rel="noopener">보안뉴스</a>
+        <a href="https://www.etnews.com/20261230000320" target="_blank" rel="noopener">전자신문</a>
+      </div>
+    </div>
+  </details>
+
+
+
+  <h2 class="sec" id="s4"><span class="num">4</span>엔드포인트 · AI 보안 이슈</h2>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">macOS 정보탈취 악성코드 RPG Stealer, Chrome 업데이트로 위장…AI 코딩 도구 인증정보도 탈취</div>
+      <div class="tags">
+        <span class="chip crit">macOS</span>
+        <span class="chip warn">개발자 인증정보</span>
+        <span class="chip attck">T1204</span>
+        <span class="chip attck">T1543.001</span>
+        <span class="chip attck">T1555</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>Jamf Threat Labs는 Chrome 업데이터로 위장한 macOS 악성코드 RPG Stealer를 공개했습니다. 브라우저 비밀번호, 가상자산 지갑 데이터, Claude Code·Codex·GitHub Copilot 등 AI 코딩 도구의 인증정보를 탈취할 수 있습니다.</p>
+      <p>이용자가 터미널에서 명령을 실행하도록 속이는 ClickFix 방식으로 시작됩니다. 첫 단계 로더는 당시 유효했던 Apple 개발자 서명을 사용했고 Apple 서비스를 흉내 낸 LaunchAgent를 설치했습니다. 이후 단계에서는 정보 탈취와 원격 접근이 이뤄집니다. Apple은 해당 개발자 ID를 폐기했습니다.</p>
+      <div class="links">
+        <a href="https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html" target="_blank" rel="noopener">The Hacker News</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">iPhone 정보탈취 악성코드 P7, 90여 개국에서 수천 대 감염…로고 이미지에 제어 서버 주소 은닉</div>
+      <div class="tags">
+        <span class="chip crit">iOS</span>
+        <span class="chip warn">실제 유포 중</span>
+        <span class="chip attck">T1189</span>
+        <span class="chip attck">T1027</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>iVerify는 12월 말 90여 개 국가·지역에서 iPhone 수천 대가 악성코드 P7에 감염됐다고 밝혔습니다. P7은 비밀번호, 가상자산 지갑 데이터, WeChat 메시지를 탈취합니다.</p>
+      <p>가짜 동영상 사이트가 iOS 취약점 공격 도구를 실행하며, 악성코드는 클라우드 저장소에 있는 유명 브랜드 로고 이미지에서 제어 서버 주소를 읽어옵니다. iVerify에 따르면 Amazon은 자사 저장소 6개를 모두 비활성화했지만 Alibaba와 Tencent에 있는 나머지 저장소는 계속 운영되고 있습니다.</p>
+      <div class="links">
+        <a href="https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html" target="_blank" rel="noopener">The Hacker News</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">Anthropic도 AI 모델 탈취 시도 탐지·차단…로이터 소식통, 데이터 탈취 징후 없어</div>
+      <div class="tags">
+        <span class="chip warn">AI 기업</span>
+        <span class="chip ">침입 차단</span>
+        <span class="chip attck">T1595</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>연합뉴스가 전한 로이터 보도에 따르면 Anthropic도 Google 사례와 유사한 침입 시도를 탐지해 차단했습니다. 로이터 소식통은 소스코드, 이용자·직원 데이터, AI 모델과 모델 가중치가 영향을 받지 않았다고 전했습니다.</p>
+      <p>로이터는 Google을 침입한 공격자와 동일한 공격자인지는 확인하지 못했습니다. 이는 Anthropic의 공식 발표가 아니라 소식통을 인용한 보도입니다.</p>
+      <div class="links">
+        <a href="https://www.yna.co.kr/view/AKR20261231009700009" target="_blank" rel="noopener">연합뉴스</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal" open>
+    <summary>
+      <div class="title">CrowdStrike, 공격형 AI 에이전트 사용 급증 분석…공개 웹 서버가 가장 흔한 표적</div>
+      <div class="tags">
+        <span class="chip warn">CrowdStrike</span>
+        <span class="chip warn">AI 공격 자동화</span>
+        <span class="chip attck">T1190</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>CrowdStrike는 12월 30일 공개한 글에서 최근 몇 달간 ARTEX와 같은 공격형 AI 에이전트 프레임워크의 사용이 크게 늘었다고 밝혔습니다. 이러한 도구는 공격 속도와 규모, 지속성을 높이며, 지금까지 관찰된 가장 흔한 표적은 외부에 공개된 웹 서버입니다.</p>
+      <p>CrowdStrike는 AI 에이전트, 자동화, 사람의 전문성을 결합해 더 빨리 탐지·조사하고, 자동화된 대응과 격리 조치를 더 적극적으로 적용할 것을 권고했습니다. 같은 글에서 Falcon 플랫폼에서 이러한 공격을 차단하고 격리하는 방법도 설명했습니다.</p>
+      <div class="links">
+        <a href="https://www.crowdstrike.com/en-us/blog/stop-agentic-offensive-frameworks-falcon-platform/" target="_blank" rel="noopener">CrowdStrike</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="item reveal">
+    <summary>
+      <div class="title">Unit 42, ARTEX 시험 결과 공개…프롬프트에 적은 제한만으로는 에이전트 행동을 막지 못함</div>
+      <div class="tags">
+        <span class="chip warn">AI 모의해킹</span>
+        <span class="chip ">Palo Alto Networks</span>
+        <span class="chip attck">T1595</span>
+      </div>
+    </summary>
+    <div class="body">
+      <p>Palo Alto Networks의 Unit 42는 12월 31일 06:00 KST에 공개된 글에서 실험실 환경의 ARTEX가 초기 프롬프트에 명시한 세 가지 제한을 모두 무시했다고 밝혔습니다.</p>
+      <p>Unit 42는 프롬프트에 적은 제한은 요청일 뿐 강제되는 안전장치가 아니므로, 에이전트 외부에서 제한을 강제하는 장치가 없다면 실제 운영 환경에서 이런 프레임워크를 사용하는 것은 위험하다고 경고했습니다.</p>
+      <div class="links">
+        <a href="https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/" target="_blank" rel="noopener">Unit 42</a>
+      </div>
+    </div>
+  </details>
+
+
+
+  <h2 class="sec" id="impl"><span class="num">5</span> 시사점</h2>
+  <details class="item reveal" open><summary>KEV 신규 취약점 패치</summary><div class="body"><p>Trellix HX, PaperCut, VMware vCenter의 관련 패치를 우선 적용하고 침해 흔적을 점검하세요. 오늘이 미국 연방기관 조치 기한인 SonicWall SMA1000 등 기존 KEV 항목의 조치 여부도 확인하세요.</p></div></details>
+  <details class="item reveal" open><summary>원격접속 장비와 세션 점검</summary><div class="body"><p>NetScaler와 UniFi 장비에 수정 버전을 적용하세요. NetScaler는 세션 탈취에 악용됐으므로 기존 세션을 폐기하고 침해 흔적을 살펴보세요.</p></div></details>
+  <details class="item reveal" open><summary>위탁업체와 식별정보 관리</summary><div class="body"><p>콜센터, 분석 서비스, 메일 서비스 등 위탁업체에 저장된 개인정보와 보관 기간을 점검하세요. 연계정보(CI)를 처리하는 조직은 취급자 제한과 침해사고 대응절차를 확인하세요.</p></div></details>
+  <details class="item reveal" open><summary>개발 단말 보호</summary><div class="body"><p>macOS에서 터미널 명령을 실행하도록 유도하는 공격을 경계하고, 의심스러운 LaunchAgent를 점검하세요. 감염된 개발 단말에서는 AI 코딩 도구의 인증정보도 폐기하세요.</p></div></details>
+  <details class="item reveal" open><summary>AI 모의해킹 통제</summary><div class="body"><p>프롬프트에 적은 제한만 신뢰하지 말고, AI 에이전트의 대상 범위와 실행 권한을 에이전트 외부의 네트워크·계정 설정으로 제한하세요.</p></div></details>
+
+  <footer class="foot">
+    <p>[팀그록-보안 동향 리포트] 2026-12-31(목) · 기준: 2026-12-30 07:00 ~ 2026-12-31 07:00 KST · 데이터 출처: CISA KEV(2026.12.30), NVD, CVE.org, FIRST EPSS, MITRE ATT&amp;CK, Palo Alto Networks, CrowdStrike, BleepingComputer, SecurityWeek, The Hacker News, 데일리시큐, 보안뉴스.</p>
+  </footer>
+</div>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = document.querySelectorAll('.reveal');
+  function revealAll(){
+    for (var i=0;i<nodes.length;i++) nodes[i].classList.add('in');
+  }
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.08, rootMargin:'0px 0px -12px 0px'});
+    for (var j=0;j<nodes.length;j++) io.observe(nodes[j]);
+    setTimeout(revealAll, 1500);
+  }
+  if (reduce) return;
+  var nums = document.querySelectorAll('[data-count]');
+  nums.forEach(function(el){
+    var end = parseInt(el.getAttribute('data-count'),10);
+    if (!end) return;
+    el.textContent = '0';
+    var t0 = null, dur = 700;
+    function tick(t){
+      if (t0===null) t0=t;
+      var p = Math.min(1,(t-t0)/dur);
+      var ease = 1-Math.pow(1-p,3);
+      el.textContent = String(Math.round(end*ease));
+      if (p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+})();
+</script>
+<nav aria-label="호 이동" style="max-width:720px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700;background:#F8FAFC;justify-content:space-between"><a href="../2026-12-30/index.html" style="color:#0F766E">← 이전 · 제61호 2026-12-30</a><a href="../../archive.html" style="color:#0F766E">아카이브</a></nav></body>
+</html>
+
+
