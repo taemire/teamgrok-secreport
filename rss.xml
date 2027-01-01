@@ -5,7 +5,14 @@
     <link>https://taemire.github.io/teamgrok-secreport/</link>
     <description>공개 출처 기반 매일 보안 브리핑</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 06:49:48 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 06:53:59 +0900</lastBuildDate>
+    <item>
+      <title>[팀그록-보안 동향 리포트] 2027-01-02(토)</title>
+      <link>https://taemire.github.io/teamgrok-secreport/issues/2027-01-02/</link>
+      <guid>https://taemire.github.io/teamgrok-secreport/issues/2027-01-02/</guid>
+      <pubDate>Sat, 02 Jan 2027 07:00:00 +0900</pubDate>
+      <description>긴급 알림 · Foxit 인증정보 침해 · Nuclei 악성 템플릿 · 오늘 KEV 조치 기한</description>
+    </item>
     <item>
       <title>[팀그록-보안 동향 리포트] 2027-01-01(금)</title>
       <link>https://taemire.github.io/teamgrok-secreport/issues/2027-01-01/</link>
